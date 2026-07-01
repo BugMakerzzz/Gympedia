@@ -1,0 +1,9 @@
+numpy
+pandas
+scikit_learn
+scipy
+matplotlib
+torch
+tensorflow
+rdkit
+tf_keras

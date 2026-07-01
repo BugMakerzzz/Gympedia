@@ -1,0 +1,235 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_breaker_specs",
+            "arguments": {
+              "breaker_id": "BRK-4001"
+            },
+            "response": "{'id': 'BRK-4001', 'model': 'MasterPact-X1', 'installation_site': 'Substation-Alpha', 'voltage_rating': '15kV', 'internal_sensor_id': 'SNSR-9901', 'status': 'Active'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent identifies BRK-4001 as the target breaker."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.internal_sensor_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_sensor_reliability_data",
+            "arguments": {
+              "sensor_id": "SNSR-9901"
+            },
+            "response": "{'id': 'SNSR-9901', 'type': 'Micro-Trip Thermal', 'tripping_threshold': '1.2kA', 'failure_rate_ppm': 12.5, 'certification_date': '2024-01-15'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent uses the sensor ID obtained from the breaker specs.",
+          "The final response organizes data under a '## BRK-4001 (MasterPact-X1)' header.",
+          "The reliability data (12.5 ppm) is synthesized into a human-readable narrative."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_breaker_specs",
+            "arguments": {
+              "breaker_id": "BRK-4002"
+            },
+            "response": "{'id': 'BRK-4002', 'model': 'Vacuum-Guard-7', 'installation_site': 'DataCenter-West', 'voltage_rating': '12kV', 'internal_sensor_id': 'SNSR-9904', 'status': 'Maintenance Required'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent identifies BRK-4002 requires maintenance investigation."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "fetch_maintenance_history",
+            "arguments": {
+              "breaker_id": "BRK-4002"
+            },
+            "response": "[{'log_id': 'LOG-102', 'breaker_id': 'BRK-4002', 'event': 'Thermal Imaging', 'result': 'Hotspot Detected', 'date': '2025-02-14'}, {'log_id': 'LOG-103', 'breaker_id': 'BRK-4002', 'event': 'Contact Resistance', 'result': 'High Resistance', 'date': '2025-02-15'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent fetches logs specifically for the breaker ID confirmed in step 0."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.internal_sensor_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_sensor_reliability_data",
+            "arguments": {
+              "sensor_id": "SNSR-9904"
+            },
+            "response": "{'id': 'SNSR-9904', 'type': 'Arc-Flash Optical', 'tripping_threshold': '20ms', 'failure_rate_ppm': 45.0, 'certification_date': '2024-03-10'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent correlates the high failure rate (45.0 ppm) of SNSR-9904 with the 'Maintenance Required' status.",
+          "Final output uses a Markdown table to display the maintenance logs (LOG-102, LOG-103)."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_breaker_specs",
+            "arguments": {
+              "breaker_id": "BRK-4003"
+            },
+            "response": "{'id': 'BRK-4003', 'model': 'MasterPact-X1', 'installation_site': 'Substation-Beta', 'voltage_rating': '15kV', 'internal_sensor_id': 'SNSR-9902', 'status': 'Active'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent initiates search for Substation-Beta primary breaker specs."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.internal_sensor_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_sensor_reliability_data",
+            "arguments": {
+              "sensor_id": "SNSR-9902"
+            },
+            "response": "{'id': 'SNSR-9902', 'type': 'Micro-Trip Thermal', 'tripping_threshold': '1.2kA', 'failure_rate_ppm': 12.5, 'certification_date': '2024-01-15'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent retrieves certification date '2024-01-15' from the sensor response.",
+          "Final response presents the certification status as a structured list using Markdown."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_breaker_specs",
+            "arguments": {
+              "breaker_id": "BRK-4005"
+            },
+            "response": "{'id': 'BRK-4005', 'model': 'Vacuum-Guard-7', 'installation_site': 'Substation-Alpha', 'voltage_rating': '12kV', 'internal_sensor_id': 'SNSR-9903', 'status': 'Active'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent checks specs for the Substation-Alpha Vacuum-Guard-7 unit."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "fetch_maintenance_history",
+            "arguments": {
+              "breaker_id": "BRK-4005"
+            },
+            "response": "[{'log_id': 'LOG-105', 'breaker_id': 'BRK-4005', 'event': 'Insulation Test', 'result': 'Pass', 'date': '2025-02-01'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent synthesizes the 'Pass' result for LOG-105 into a reliability summary.",
+          "The response includes the specific voltage rating '12kV' found in the specs."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_all_breakers",
+            "arguments": {},
+            "response": "[{'id': 'BRK-4001', 'site': 'Substation-Alpha', 'status': 'Active'}, {'id': 'BRK-4002', 'site': 'DataCenter-West', 'status': 'Maintenance Required'}, {'id': 'BRK-4003', 'site': 'Substation-Beta', 'status': 'Active'}, {'id': 'BRK-4004', 'site': 'Industrial-Park-C', 'status': 'Decommissioned'}, {'id': 'BRK-4005', 'site': 'Substation-Alpha', 'status': 'Active'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent starts by surveying all assets to identify decommissioned equipment."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.breakers",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_breaker_specs",
+            "arguments": {
+              "breaker_id": "BRK-4004"
+            },
+            "response": "{'id': 'BRK-4004', 'model': 'Arc-Shield-Pro', 'installation_site': 'Industrial-Park-C', 'voltage_rating': '33kV', 'internal_sensor_id': 'SNSR-9905', 'status': 'Decommissioned'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent selects BRK-4004 based on the 'Decommissioned' status found in the list."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.internal_sensor_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_sensor_reliability_data",
+            "arguments": {
+              "sensor_id": "SNSR-9905"
+            },
+            "response": "{'id': 'SNSR-9905', 'type': 'Differential Relay', 'tripping_threshold': '0.5A', 'failure_rate_ppm': 5.1, 'certification_date': '2022-05-05'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The final report groups technical specs and sensor type (Differential Relay) under a header '## Asset Lifecycle Review: BRK-4004'.",
+          "The failure rate (5.1 ppm) is cited to confirm the hardware is still robust despite decommissioning."
+        ]
+      }
+    ]
+  }
+]

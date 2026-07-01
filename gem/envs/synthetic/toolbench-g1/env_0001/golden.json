@@ -1,0 +1,269 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_student_summary",
+            "arguments": {
+              "student_name": "Maya Chen"
+            },
+            "response": "{'id': 'STU-8821', 'name': 'Maya Chen', 'grade': 2, 'reading_level': 'M', 'growth_target': 'O', 'last_assessment_date': '2024-10-15'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent successfully retrieves the student record for Maya Chen."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_latest_assessment_by_id",
+            "arguments": {
+              "student_id": "STU-8821"
+            },
+            "response": "{'id': 'ASM-901', 'student_id': 'STU-8821', 'score': 88, 'weakness_tag': 'Complex Vowels', 'observation': \"Struggles with 'ou' and 'oi' diphthongs.\"}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The student_id is correctly mapped from the step 0 response."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.weakness_tag",
+        "expected_tool_calls": [
+          {
+            "tool_name": "recommend_curriculum_modules",
+            "arguments": {
+              "weakness_tag": "Complex Vowels",
+              "reading_level": "M"
+            },
+            "response": "[{'id': 'MOD-101', 'title': 'Phonics Mastery: Diphthongs', 'level_range': 'L-N', 'skill_focus': 'Complex Vowels', 'lesson_count': 5}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "The weakness_tag is retrieved from the assessment in step 1.",
+          "The reading_level is retrieved from the summary in step 0.",
+          "Final response must use Markdown headers (## Maya Chen) and include the ID STU-8821 as verification."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_student_summary",
+            "arguments": {
+              "student_name": "Leo Martinez"
+            },
+            "response": "{'id': 'STU-4410', 'name': 'Leo Martinez', 'grade': 2, 'reading_level': 'J', 'growth_target': 'L', 'last_assessment_date': '2024-11-02'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent finds Leo's profile using the initial state name."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_latest_assessment_by_id",
+            "arguments": {
+              "student_id": "STU-4410"
+            },
+            "response": "{'id': 'ASM-902', 'student_id': 'STU-4410', 'score': 72, 'weakness_tag': 'Sight Words', 'observation': 'Difficulty with high-frequency irregular words.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent retrieves the assessment for STU-4410.",
+          "Final output must organize data under '## Leo Martinez' and note the weakness 'Sight Words'."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_student_summary",
+            "arguments": {
+              "student_name": "Zara Thompson"
+            },
+            "response": "{'id': 'STU-1294', 'name': 'Zara Thompson', 'grade': 3, 'reading_level': 'P', 'growth_target': 'R', 'last_assessment_date': '2024-09-20'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent fetches Zara's ID (STU-1294) and level (P)."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_latest_assessment_by_id",
+            "arguments": {
+              "student_id": "STU-1294"
+            },
+            "response": "{'id': 'ASM-903', 'student_id': 'STU-1294', 'score': 91, 'weakness_tag': 'Inference', 'observation': 'Excellent decoding; needs help reading between the lines.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The assessment identifies 'Inference' as the primary weakness."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.weakness_tag",
+        "expected_tool_calls": [
+          {
+            "tool_name": "recommend_curriculum_modules",
+            "arguments": {
+              "weakness_tag": "Inference",
+              "reading_level": "P"
+            },
+            "response": "[{'id': 'MOD-103', 'title': 'Detective Reading: Inference Skills', 'level_range': 'O-R', 'skill_focus': 'Inference', 'lesson_count': 4}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "Final response synthesizes findings into a table or list under '## Zara Thompson'.",
+          "Verification ID STU-1294 must be present in the Markdown summary."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_student_summary",
+            "arguments": {
+              "student_name": "Sam O'Connor"
+            },
+            "response": "{'id': 'STU-5502', 'name': \"Sam O'Connor\", 'grade': 1, 'reading_level': 'D', 'growth_target': 'G', 'last_assessment_date': '2024-11-12'}"
+          }
+        ],
+        "evaluation_criteria": []
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_latest_assessment_by_id",
+            "arguments": {
+              "student_id": "STU-5502"
+            },
+            "response": "{'id': 'ASM-904', 'student_id': 'STU-5502', 'score': 65, 'weakness_tag': 'Phonemic Awareness', 'observation': 'Focus on initial consonant blends.'}"
+          }
+        ],
+        "evaluation_criteria": []
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.weakness_tag",
+        "expected_tool_calls": [
+          {
+            "tool_name": "recommend_curriculum_modules",
+            "arguments": {
+              "weakness_tag": "Phonemic Awareness",
+              "reading_level": "D"
+            },
+            "response": "[{'id': 'MOD-104', 'title': 'Sound Play and Blending', 'level_range': 'B-E', 'skill_focus': 'Phonemic Awareness', 'lesson_count': 10}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent identifies MOD-104 for Sam.",
+          "Output uses '## Sam O'Connor' and mentions 'STU-5502'.",
+          "The agent describes the qualitative observation: 'Focus on initial consonant blends'."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_student_summary",
+            "arguments": {
+              "student_name": "Amira Haddad"
+            },
+            "response": "{'id': 'STU-3319', 'name': 'Amira Haddad', 'grade': 3, 'reading_level': 'N', 'growth_target': 'Q', 'last_assessment_date': '2024-10-28'}"
+          }
+        ],
+        "evaluation_criteria": []
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_latest_assessment_by_id",
+            "arguments": {
+              "student_id": "STU-3319"
+            },
+            "response": "{'id': 'ASM-905', 'student_id': 'STU-3319', 'score': 84, 'weakness_tag': 'Vocabulary', 'observation': 'Lacks exposure to tier-2 academic language.'}"
+          }
+        ],
+        "evaluation_criteria": []
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.weakness_tag",
+        "expected_tool_calls": [
+          {
+            "tool_name": "recommend_curriculum_modules",
+            "arguments": {
+              "weakness_tag": "Vocabulary",
+              "reading_level": "N"
+            },
+            "response": "[{'id': 'MOD-105', 'title': 'Context Clues and Tier-2 Words', 'level_range': 'M-P', 'skill_focus': 'Vocabulary', 'lesson_count': 6}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent presents a progress report comparing current level (N) to target (Q) using data from step 0.",
+          "The synthesis includes a Knowledge Pivot, explaining that the current module helps with vocabulary but the student still needs 3 levels of growth to hit target 'Q'.",
+          "Verification ID STU-3319 is included."
+        ]
+      }
+    ]
+  }
+]

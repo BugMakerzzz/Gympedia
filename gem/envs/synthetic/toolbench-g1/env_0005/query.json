@@ -1,0 +1,37 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "I'm interested in learning more about the parent body of meteorite sample MET-732. Could you tell me its name and the primary minerals found there?",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "Can you identify the parent body for sample MET-001 and provide details about its region and orbital period?",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "I have two possible sample IDs, MET-UNKNOWN-99 and MET-869. Could you check which one is valid and then give me the details of its parent body, including its mineral composition?",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "Please look up the classification for meteorite MET-445 and provide information about the region and name of its parent body.",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 4,
+    "instruction": "Search the meteorite catalog for sample MET-999 and provide a summary of its parent body, including its name and orbital period.",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  }
+]

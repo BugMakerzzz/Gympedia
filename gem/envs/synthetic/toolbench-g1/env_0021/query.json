@@ -1,0 +1,47 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "I'm looking for assessment details for the story 'The Brave Little Ant'. Can you check if it's in the grade 1 curriculum, and if not, check grade 2?",
+    "skill_path": [
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "Please look up the assessment details for passage TXT-202 and then provide the description for the curriculum standard associated with it.",
+    "skill_path": [
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "Can you provide the definition for standard CCSS.ELA-LITERACY.RL.4.3? If you can't find it directly, please list the grade 4 passages and get the assessment details for 'The Midnight Ride'.",
+    "skill_path": [
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "I need the assessment details for the grade 5 passage 'Understanding Photosynthesis', as well as the definition of the standard it covers.",
+    "skill_path": [
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 4,
+    "instruction": "Please search for any grade 6 passages. If none are available, check grade 2 and provide the assessment details for 'A Day in the Life of a Firefighter'.",
+    "skill_path": [
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  }
+]

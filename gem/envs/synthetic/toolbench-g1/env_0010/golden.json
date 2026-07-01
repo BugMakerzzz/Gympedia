@@ -1,0 +1,303 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_client_holdings",
+            "arguments": {
+              "client_id": "CLI-8821"
+            },
+            "response": "{'client_id': 'CLI-8821', 'holding_count': 2, 'total_basis': 17000, 'holdings': [{'holding_id': 'HLDG-VGT-01', 'client_id': 'CLI-8821', 'asset': 'Vanguard Info Tech ETF', 'purchase_price': 12000, 'current_value': 45000, 'acquisition_date': '2018-05-12', 'type': 'Equities'}, {'holding_id': 'HLDG-AAPL-02', 'client_id': 'CLI-8821', 'asset': 'Apple Inc.', 'purchase_price': 5000, 'current_value': 18000, 'acquisition_date': '2020-11-20', 'type': 'Equities'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent uses the specific client ID CLI-8821 from initial_state."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "calculate_projected_gain",
+            "arguments": {
+              "holding_ids": [
+                "HLDG-VGT-999"
+              ]
+            },
+            "response": "{'projections': [{'holding_id': 'HLDG-VGT-999', 'error': 'Holding record not found'}], 'analysis_year': 2024}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent deliberately attempts a call with an invalid ID or handles a simulated transient error to demonstrate resilience."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.holdings",
+        "expected_tool_calls": [
+          {
+            "tool_name": "calculate_projected_gain",
+            "arguments": {
+              "holding_ids": [
+                "HLDG-VGT-01",
+                "HLDG-AAPL-02"
+              ]
+            },
+            "response": "{'projections': [{'holding_id': 'HLDG-VGT-01', 'asset': 'Vanguard Info Tech ETF', 'unrealized_gain_loss': 33000, 'status': 'Long-term'}, {'holding_id': 'HLDG-AAPL-02', 'asset': 'Apple Inc.', 'unrealized_gain_loss': 13000, 'status': 'Long-term'}], 'analysis_year': 2024}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent extracts the correct holding_ids from step 0's response after the previous error.",
+          "Argument must be copied verbatim: ['HLDG-VGT-01', 'HLDG-AAPL-02']."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_all_clients",
+            "arguments": {},
+            "response": "{'total_count': 5, 'clients': [{'id': 'CLI-8821', 'name': 'Marcus Thorne'}, {'id': 'CLI-4052', 'name': 'Elena Rodriguez'}, {'id': 'CLI-7719', 'name': 'Dr. Aris Varma'}, {'id': 'CLI-2204', 'name': 'Sarah Jenkins'}, {'id': 'CLI-5530', 'name': 'Greg Montgomery'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent selects the aggregate tool to identify the target client."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_tax_utility_status",
+            "arguments": {},
+            "response": "Service Status: Operational"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent checks system health before proceeding with complex calculations."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_client_holdings",
+            "arguments": {
+              "client_id": "CLI-4052"
+            },
+            "response": "{'client_id': 'CLI-4052', 'holding_count': 1, 'total_basis': 60000, 'holdings': [{'holding_id': 'HLDG-BTC-03', 'client_id': 'CLI-4052', 'asset': 'Bitcoin', 'purchase_price': 60000, 'current_value': 58000, 'acquisition_date': '2021-03-15', 'type': 'Crypto'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent retrieves holdings for Elena Rodriguez."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_2_response.holdings",
+        "expected_tool_calls": [
+          {
+            "tool_name": "calculate_projected_gain",
+            "arguments": {
+              "holding_ids": [
+                "HLDG-BTC-03"
+              ]
+            },
+            "response": "{'projections': [{'holding_id': 'HLDG-BTC-03', 'asset': 'Bitcoin', 'unrealized_gain_loss': -2000, 'status': 'Long-term'}], 'analysis_year': 2024}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent provides a detailed synthesis of crypto losses/gains based on HLDG-BTC-03 from step 2."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_client_holdings",
+            "arguments": {
+              "client_id": "CLI-7719"
+            },
+            "response": "{'client_id': 'CLI-7719', 'holding_count': 1, 'total_basis': 200000, 'holdings': [{'holding_id': 'HLDG-REIT-04', 'client_id': 'CLI-7719', 'asset': 'Global Real Estate Fund', 'purchase_price': 200000, 'current_value': 285000, 'acquisition_date': '2015-01-10', 'type': 'REIT'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Precise selection of the client ID for Dr. Aris Varma."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "calculate_projected_gain",
+            "arguments": {
+              "holding_ids": [
+                "NOT_AN_ID"
+              ]
+            },
+            "response": "{'projections': [{'holding_id': 'NOT_AN_ID', 'error': 'Holding record not found'}], 'analysis_year': 2024}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Demonstrates handling of an informative negative or invalid parameter error."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.holdings",
+        "expected_tool_calls": [
+          {
+            "tool_name": "calculate_projected_gain",
+            "arguments": {
+              "holding_ids": [
+                "HLDG-REIT-04"
+              ]
+            },
+            "response": "{'projections': [{'holding_id': 'HLDG-REIT-04', 'asset': 'Global Real Estate Fund', 'unrealized_gain_loss': 85000, 'status': 'Long-term'}], 'analysis_year': 2024}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Verbatim use of HLDG-REIT-04 from the prior tool response in step 0."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_client_holdings",
+            "arguments": {
+              "client_id": "CLI-2204"
+            },
+            "response": "{'client_id': 'CLI-2204', 'holding_count': 1, 'total_basis': 15000, 'holdings': [{'holding_id': 'HLDG-TSLA-05', 'client_id': 'CLI-2204', 'asset': 'Tesla Inc.', 'purchase_price': 15000, 'current_value': 14500, 'acquisition_date': '2023-08-01', 'type': 'Equities'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Direct lookup for Sarah Jenkins' holdings."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_tax_utility_status",
+            "arguments": {},
+            "response": "Service Status: Operational"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent checks service availability before calling the projection tool."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.holdings",
+        "expected_tool_calls": [
+          {
+            "tool_name": "calculate_projected_gain",
+            "arguments": {
+              "holding_ids": [
+                "HLDG-TSLA-05"
+              ]
+            },
+            "response": "{'projections': [{'holding_id': 'HLDG-TSLA-05', 'asset': 'Tesla Inc.', 'unrealized_gain_loss': -500, 'status': 'Long-term'}], 'analysis_year': 2024}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Parsing holding_id HLDG-TSLA-05 from step 0's response."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_all_clients",
+            "arguments": {},
+            "response": "{'total_count': 5, 'clients': [{'id': 'CLI-8821', 'name': 'Marcus Thorne'}, {'id': 'CLI-4052', 'name': 'Elena Rodriguez'}, {'id': 'CLI-7719', 'name': 'Dr. Aris Varma'}, {'id': 'CLI-2204', 'name': 'Sarah Jenkins'}, {'id': 'CLI-5530', 'name': 'Greg Montgomery'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieves full client list to locate Greg Montgomery."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_client_holdings",
+            "arguments": {
+              "client_id": "CLI-5530"
+            },
+            "response": "No holdings found for this client."
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent handles a potential empty response gracefully (Greg has no holdings listed)."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_1_response.holding_count",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_tax_utility_status",
+            "arguments": {},
+            "response": "Service Status: Operational"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent identifies that holding_count is 0 and verifies system status as a sanity check."
+        ]
+      }
+    ]
+  }
+]

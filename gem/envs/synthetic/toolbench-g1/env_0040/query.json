@@ -1,0 +1,42 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "I need to check the unrealized gains for client CL-8801's Bitcoin holding and find out what the tax rates are in the USA.",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "For client CL-2042, can you calculate the gains on his AAPL stock and look up the capital gains tax rates for Canada?",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "Please analyze the gains for Sarah Jenkins (CL-5593) on her SPY holding and fetch the relevant tax rules for the US.",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "Check the unrealized gains for the NVDA position held by client CL-9110 and provide the current tax rates for the UK.",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 4,
+    "instruction": "Could you provide a portfolio summary for client CL-3321 and also retrieve the tax rules for Japan?",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  }
+]

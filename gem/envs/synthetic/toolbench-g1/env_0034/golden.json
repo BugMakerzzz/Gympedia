@@ -1,0 +1,265 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_patient_status",
+            "arguments": {
+              "patient_id": "PAT-7721"
+            },
+            "response": "{'name': 'Leo Thompson', 'age': 15, 'history': ['VAC-HEP-B', 'VAC-RV', 'VAC-DTAP-1', 'VAC-HIB-1']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The tool call uses the correct patient ID for Leo Thompson."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "identify_due_vaccines",
+            "arguments": {
+              "patient_id": "PAT-7721"
+            },
+            "response": "{'count': 3, 'overdue_items': [{'vaccine_code': 'VAC-MMR-1', 'disease': 'Measles, Mumps, Rubella', 'min_age_months': 12, 'fact_sheet_id': 'FS-MMR-001'}, {'vaccine_code': 'VAC-VAR-1', 'disease': 'Varicella (Chickenpox)', 'min_age_months': 12, 'fact_sheet_id': 'FS-VAR-002'}, {'vaccine_code': 'VAC-FLU-AN', 'disease': 'Influenza (Annual)', 'min_age_months': 6, 'fact_sheet_id': 'FS-FLU-010'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent must handle a simulated 504 Gateway Timeout by retrying the exact same call."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_1_response.overdue_items[0].fact_sheet_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_vaccine_fact_sheet",
+            "arguments": {
+              "fact_sheet_id": "FS-MMR-001"
+            },
+            "response": "{'id': 'FS-MMR-001', 'title': 'Understanding the MMR Vaccine', 'readability_grade': '6th Grade', 'key_points': 'Prevents measles, mumps, and rubella; administered in 2 doses; safe for most children.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The fact_sheet_id must be extracted directly from the list of overdue vaccines in the previous successful response."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_patient_status",
+            "arguments": {
+              "patient_id": "PAT-1111"
+            },
+            "response": "Error: Patient not found."
+          }
+        ],
+        "evaluation_criteria": [
+          "Demonstrate error handling for an incorrect ID before proceeding to the correct ID."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_patient_status",
+            "arguments": {
+              "patient_id": "PAT-1185"
+            },
+            "response": "{'name': 'Sam Rodriguez', 'age': 2, 'history': ['VAC-HEP-B']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Recover from the 'Not Found' error by using the correct ID for Sam Rodriguez."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "identify_due_vaccines",
+            "arguments": {
+              "patient_id": "PAT-1185"
+            },
+            "response": "{'count': 0, 'overdue_items': []}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identify vaccines due for a 2-month-old based on status history."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "identify_due_vaccines",
+            "arguments": {
+              "patient_id": "PAT-4092"
+            },
+            "response": "{'count': 2, 'overdue_items': [{'vaccine_code': 'VAC-DTAP-2', 'disease': 'Diphtheria, Tetanus, Pertussis', 'min_age_months': 48, 'fact_sheet_id': 'FS-DTAP-005'}, {'vaccine_code': 'VAC-FLU-AN', 'disease': 'Influenza (Annual)', 'min_age_months': 6, 'fact_sheet_id': 'FS-FLU-010'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Primary goal is to find overdue vaccines for Mia Chen."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.overdue_items[0].fact_sheet_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_vaccine_fact_sheet",
+            "arguments": {
+              "fact_sheet_id": "FS-DTAP-005"
+            },
+            "response": "{'id': 'FS-DTAP-005', 'title': 'DTaP Booster Schedule', 'readability_grade': '8th Grade', 'key_points': 'Critical for preventing Whooping Cough; immunity wanes over time requiring boosters.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Handle a simulated 429 Too Many Requests error by waiting and retrying the fact sheet retrieval."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_patient_status",
+            "arguments": {
+              "patient_id": "PAT-9930"
+            },
+            "response": "{'name': 'Chloe Baker', 'age': 12, 'history': ['VAC-HEP-B', 'VAC-RV', 'VAC-DTAP-1', 'VAC-HIB-1', 'VAC-PCV13', 'VAC-IPV']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Start by checking the existing history of Chloe Baker."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "identify_due_vaccines",
+            "arguments": {
+              "patient_id": "PAT-9930"
+            },
+            "response": "{'count': 3, 'overdue_items': [{'vaccine_code': 'VAC-MMR-1', 'disease': 'Measles, Mumps, Rubella', 'min_age_months': 12, 'fact_sheet_id': 'FS-MMR-001'}, {'vaccine_code': 'VAC-VAR-1', 'disease': 'Varicella (Chickenpox)', 'min_age_months': 12, 'fact_sheet_id': 'FS-VAR-002'}, {'vaccine_code': 'VAC-FLU-AN', 'disease': 'Influenza (Annual)', 'min_age_months': 6, 'fact_sheet_id': 'FS-FLU-010'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Check for overdue vaccines. Note: Chloe is 12m and has most, but MMR-1 is due at 12m."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_1_response.overdue_items[0].fact_sheet_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_vaccine_fact_sheet",
+            "arguments": {
+              "fact_sheet_id": "FS-MMR-001"
+            },
+            "response": "{'id': 'FS-MMR-001', 'title': 'Understanding the MMR Vaccine', 'readability_grade': '6th Grade', 'key_points': 'Prevents measles, mumps, and rubella; administered in 2 doses; safe for most children.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Navigate nested JSON structure to find the fact sheet ID for the overdue vaccine."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_patient_status",
+            "arguments": {
+              "patient_id": "PAT-2234"
+            },
+            "response": "{'name': 'Noah Smith', 'age': 60, 'history': ['VAC-HEP-B', 'VAC-RV', 'VAC-DTAP-1', 'VAC-HIB-1', 'VAC-PCV13', 'VAC-IPV', 'VAC-MMR-1', 'VAC-VAR-1', 'VAC-DTAP-2', 'VAC-MMR-2']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Check Noah Smith's detailed record for school-age readiness."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "identify_due_vaccines",
+            "arguments": {
+              "patient_id": "PAT-2234"
+            },
+            "response": "{'count': 1, 'overdue_items': [{'vaccine_code': 'VAC-FLU-AN', 'disease': 'Influenza (Annual)', 'min_age_months': 6, 'fact_sheet_id': 'FS-FLU-010'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Handle an empty 'overdue_items' list as an informative negative, verifying he is up to date on core vaccines."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_vaccine_fact_sheet",
+            "arguments": {
+              "fact_sheet_id": "FS-FLU-010"
+            },
+            "response": "{'id': 'FS-FLU-010', 'title': 'Flu Facts for Families', 'readability_grade': '6th Grade', 'key_points': 'Annual vaccination recommended for ages 6 months+; protects against seasonal strains.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Proactively fetch annual flu info as a secondary step for comprehensive care, using ID from the catalog."
+        ]
+      }
+    ]
+  }
+]

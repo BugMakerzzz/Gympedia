@@ -1,0 +1,80 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "step_id": "node_1",
+        "arg_source": "schema",
+        "query": "SELECT name FROM sqlite_master WHERE type='table';",
+        "expected_output": "books\nauthors\nmembers\nloans"
+      },
+      {
+        "step_index": 1,
+        "step_id": "node_3",
+        "arg_source": "step_0_output",
+        "query": "PRAGMA foreign_keys;",
+        "expected_output": "0"
+      },
+      {
+        "step_index": 2,
+        "step_id": "node_5",
+        "arg_source": "step_1_output",
+        "query": "SELECT b.title, a.name FROM books b JOIN authors a ON b.author_id = a.author_id;",
+        "expected_output": "The Great Gatsby\tF. Scott Fitzgerald\nTo Kill a Mockingbird\tHarper Lee\n1984\tGeorge Orwell\nPride and Prejudice\tJane Austen\nThe Catcher in the Rye\tJ.D. Salinger"
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "step_id": "node_1",
+        "arg_source": "schema",
+        "query": "SELECT name FROM sqlite_master WHERE type='table';",
+        "expected_output": "books\nauthors\nmembers\nloans"
+      },
+      {
+        "step_index": 1,
+        "step_id": "node_3",
+        "arg_source": "step_0_output",
+        "query": "SELECT a.author_id, COUNT(b.book_id) AS book_count FROM authors a LEFT JOIN books b ON a.author_id = b.author_id GROUP BY a.author_id;",
+        "expected_output": "1\t1\n2\t1\n3\t1\n4\t1\n5\t1"
+      },
+      {
+        "step_index": 2,
+        "step_id": "node_5",
+        "arg_source": "step_1_output",
+        "query": "SELECT a.name, b.title FROM authors a JOIN books b ON a.author_id = b.author_id WHERE a.author_id = 1;",
+        "expected_output": "F. Scott Fitzgerald\tThe Great Gatsby"
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "step_id": "node_1",
+        "arg_source": "schema",
+        "query": "SELECT name FROM sqlite_master WHERE type='table';",
+        "expected_output": "books\nauthors\nmembers\nloans"
+      },
+      {
+        "step_index": 1,
+        "step_id": "node_3",
+        "arg_source": "step_0_output",
+        "query": "SELECT l.loan_id, m.full_name FROM loans l JOIN members m ON l.member_id = m.member_id;",
+        "expected_output": "1\tAlice Johnson\n2\tBob Smith\n3\tCharlie Brown\n4\tDiana Prince\n5\tEdward Elric"
+      },
+      {
+        "step_index": 2,
+        "step_id": "node_5",
+        "arg_source": "step_1_output",
+        "query": "SELECT l.loan_id, b.title FROM loans l JOIN books b ON l.book_id = b.book_id WHERE l.member_id = 2;",
+        "expected_output": "2\tThe Great Gatsby"
+      }
+    ]
+  }
+]

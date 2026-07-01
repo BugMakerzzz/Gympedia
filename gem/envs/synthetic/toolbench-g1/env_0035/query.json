@@ -1,0 +1,57 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "Can you find a meteorite classified as a CM2 Carbonaceous Chondrite and give me its analysis and parent body details?",
+    "skill_path": [
+      "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "Please search for a CV3 Carbonaceous Chondrite meteorite. I'd like to see its sample analysis and a profile of its parent body.",
+    "skill_path": [
+      "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "Find a Martian (Nakhlite) meteorite, and provide its analysis records and parent body information.",
+    "skill_path": [
+      "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "Could you look up a meteorite with the classification LL5 Ordinary Chondrite and retrieve its sample analysis?",
+    "skill_path": [
+      "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 4,
+    "instruction": "I'm looking for a CI1 Carbonaceous Chondrite. Please provide its sample analysis and the profile of its origin body.",
+    "skill_path": [
+      "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  }
+]

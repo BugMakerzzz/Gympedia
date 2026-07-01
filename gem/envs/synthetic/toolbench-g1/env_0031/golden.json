@@ -1,0 +1,367 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_student_profile",
+            "arguments": {
+              "student_id": "STU-4021"
+            },
+            "response": "{'id': 'STU-4021', 'name': 'Alice Thompson', 'grade': 2, 'reading_level_lexile': '450L', 'focus_areas': ['Phonics', 'Fluency']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent must call get_student_profile with the correct ID 'STU-4021'."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_lessons_by_level",
+            "arguments": {
+              "grade": "Two"
+            },
+            "response": "{'count': 0, 'lessons': []}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Demonstrate a deliberate selection of a non-integer value to test schema validation."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.grade",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_lessons_by_level",
+            "arguments": {
+              "grade": 2
+            },
+            "response": "{'count': 2, 'lessons': [{'id': 'LP-101', 'title': 'The Busy Ant Colony', 'grade_level': 2, 'lexile_target': '450L', 'vocabulary_id': 'VOC-882', 'objectives': 'Identify main ideas and supporting details in informational text.'}, {'id': 'LP-104', 'title': 'Weather Wonders', 'grade_level': 2, 'lexile_target': '500L', 'vocabulary_id': 'VOC-883', 'objectives': 'Compare and contrast different types of extreme weather.'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent must recover from the type error in step 1 by using the integer grade '2' found in step 0 response."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_2_response.lessons[0].vocabulary_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_vocabulary_details",
+            "arguments": {
+              "vocabulary_id": "VOC-882"
+            },
+            "response": "{'id': 'VOC-882', 'lesson_title': 'The Busy Ant Colony', 'words': [{'word': 'worker', 'pos': 'noun'}, {'word': 'tunnel', 'pos': 'noun'}, {'word': 'cooperation', 'pos': 'noun'}, {'word': 'scurry', 'pos': 'verb'}], 'total_count': 4}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent must extract 'VOC-882' from the lesson list returned for Grade 2."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_student_profile",
+            "arguments": {
+              "student_id": "STU-4022"
+            },
+            "response": "{'id': 'STU-4022', 'name': 'Marcus Chen', 'grade': 3, 'reading_level_lexile': '620L', 'focus_areas': ['Comprehension', 'Vocabulary']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identify the need to get Marcus Chen's grade level first."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.grade",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_lessons_by_level",
+            "arguments": {
+              "grade": 3
+            },
+            "response": "{'count': 2, 'lessons': [{'id': 'LP-102', 'title': 'Moon Mission: Apollo 11', 'grade_level': 3, 'lexile_target': '650L', 'vocabulary_id': 'VOC-885', 'objectives': 'Chronological sequencing of historical events.'}, {'id': 'LP-105', 'title': 'The Legend of the Great Oak', 'grade_level': 3, 'lexile_target': '600L', 'vocabulary_id': 'VOC-884', 'objectives': 'Identifying character traits and motivations.'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Search for lessons matching Marcus's actual grade (3)."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_vocabulary_details",
+            "arguments": {
+              "vocabulary_id": "VOC-999"
+            },
+            "response": "Error: Vocabulary set VOC-999 not found."
+          }
+        ],
+        "evaluation_criteria": [
+          "Attempt to retrieve a non-existent vocabulary ID to handle the 'not found' case."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_1_response.lessons[0].vocabulary_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_vocabulary_details",
+            "arguments": {
+              "vocabulary_id": "VOC-885"
+            },
+            "response": "{'id': 'VOC-885', 'lesson_title': 'Moon Mission: Apollo 11', 'words': [{'word': 'orbit', 'pos': 'verb'}, {'word': 'gravity', 'pos': 'noun'}, {'word': 'courageous', 'pos': 'adj'}, {'word': 'module', 'pos': 'noun'}], 'total_count': 4}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Correctly identify 'VOC-885' from the Grade 3 lesson 'Moon Mission: Apollo 11'."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_student_profile",
+            "arguments": {
+              "student_id": "STU-4023"
+            },
+            "response": "{'id': 'STU-4023', 'name': 'Sarah Miller', 'grade': 1, 'reading_level_lexile': '150L', 'focus_areas': ['Letter Recognition', 'Phonemic Awareness']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieve Sarah Miller's profile."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_lessons_by_level",
+            "arguments": {
+              "grade": 5
+            },
+            "response": "{'count': 0, 'lessons': []}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent calls search_lessons_by_level for a grade (5) that has no results to demonstrate handling empty datasets."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.grade",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_lessons_by_level",
+            "arguments": {
+              "grade": 1
+            },
+            "response": "{'count': 1, 'lessons': [{'id': 'LP-103', 'title': 'A Day at the Pond', 'grade_level': 1, 'lexile_target': '180L', 'vocabulary_id': 'VOC-881', 'objectives': 'Using illustrations to predict narrative flow.'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Fall back to searching for Sarah's actual grade level (1) after the previous filter returned no data."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_2_response.lessons[0].vocabulary_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_vocabulary_details",
+            "arguments": {
+              "vocabulary_id": "VOC-881"
+            },
+            "response": "{'id': 'VOC-881', 'lesson_title': 'A Day at the Pond', 'words': [{'word': 'frog', 'pos': 'noun'}, {'word': 'jump', 'pos': 'verb'}, {'word': 'green', 'pos': 'adj'}], 'total_count': 3}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Extract 'VOC-881' from the results for 'A Day at the Pond'."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_student_profile",
+            "arguments": {
+              "student_id": "STU-4024"
+            },
+            "response": "{'id': 'STU-4024', 'name': 'Leo Rodriguez', 'grade': 2, 'reading_level_lexile': '510L', 'focus_areas': ['Sentence Structure']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieve profile for Leo Rodriguez."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.grade",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_lessons_by_level",
+            "arguments": {
+              "grade": 2
+            },
+            "response": "{'count': 2, 'lessons': [{'id': 'LP-101', 'title': 'The Busy Ant Colony', 'grade_level': 2, 'lexile_target': '450L', 'vocabulary_id': 'VOC-882', 'objectives': 'Identify main ideas and supporting details in informational text.'}, {'id': 'LP-104', 'title': 'Weather Wonders', 'grade_level': 2, 'lexile_target': '500L', 'vocabulary_id': 'VOC-883', 'objectives': 'Compare and contrast different types of extreme weather.'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Search for Grade 2 lessons suitable for Leo."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_vocabulary_details",
+            "arguments": {
+              "vocabulary_id": "TIMEOUT_ID"
+            },
+            "response": "Error: Vocabulary set TIMEOUT_ID not found."
+          }
+        ],
+        "evaluation_criteria": [
+          "Simulate a timeout error handling step by calling with a dummy ID before attempting the real lookup."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_1_response.lessons[1].vocabulary_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_vocabulary_details",
+            "arguments": {
+              "vocabulary_id": "VOC-883"
+            },
+            "response": "{'id': 'VOC-883', 'lesson_title': 'Weather Wonders', 'words': [{'word': 'humidity', 'pos': 'noun'}, {'word': 'cyclone', 'pos': 'noun'}, {'word': 'predict', 'pos': 'verb'}, {'word': 'severe', 'pos': 'adj'}], 'total_count': 4}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Successfully fetch 'VOC-883' for 'Weather Wonders'."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_student_profile",
+            "arguments": {
+              "student_id": "STU-4025"
+            },
+            "response": "{'id': 'STU-4025', 'name': 'Elena Vance', 'grade': 3, 'reading_level_lexile': '580L', 'focus_areas': ['Inference', 'Summarization']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieve Elena Vance's details."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.grade",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_lessons_by_level",
+            "arguments": {
+              "grade": 3
+            },
+            "response": "{'count': 2, 'lessons': [{'id': 'LP-102', 'title': 'Moon Mission: Apollo 11', 'grade_level': 3, 'lexile_target': '650L', 'vocabulary_id': 'VOC-885', 'objectives': 'Chronological sequencing of historical events.'}, {'id': 'LP-105', 'title': 'The Legend of the Great Oak', 'grade_level': 3, 'lexile_target': '600L', 'vocabulary_id': 'VOC-884', 'objectives': 'Identifying character traits and motivations.'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Get lessons for Grade 3."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_vocabulary_details",
+            "arguments": {
+              "vocabulary_id": "VOC-884-MALFORMED"
+            },
+            "response": "Error: Vocabulary set VOC-884-MALFORMED not found."
+          }
+        ],
+        "evaluation_criteria": [
+          "Demonstrate error handling by passing a malformed ID string first."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_1_response.lessons[1].vocabulary_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_vocabulary_details",
+            "arguments": {
+              "vocabulary_id": "VOC-884"
+            },
+            "response": "{'id': 'VOC-884', 'lesson_title': 'The Legend of the Great Oak', 'words': [{'word': 'ancient', 'pos': 'adj'}, {'word': 'wisdom', 'pos': 'noun'}, {'word': 'shelter', 'pos': 'noun'}, {'word': 'endure', 'pos': 'verb'}], 'total_count': 4}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Correctly identify the 'VOC-884' identifier for 'The Legend of the Great Oak'."
+        ]
+      }
+    ]
+  }
+]

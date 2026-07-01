@@ -1,0 +1,52 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "I need to find some curriculum resources for student STU-4412. Can you look up their profile and find a resource that matches their primary weakness at their current reading level?",
+    "skill_path": [
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "Please look up student STU-8801 and provide a full list of all the students who are assigned to the same reading group as them.",
+    "skill_path": [
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "Find some targeted curriculum materials for student STU-2290 based on the specific literacy weakness and reading level listed in their profile.",
+    "skill_path": [
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "Can you retrieve the profile for student STU-3315 and then search for curriculum resources that address their primary weakness at their current reading level?",
+    "skill_path": [
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 4,
+    "instruction": "First, look up student STU-5567 and try to find curriculum resources for their weakness and reading level. If no specific resources are found, please list all students who are in the same group as STU-5567.",
+    "skill_path": [
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  }
+]

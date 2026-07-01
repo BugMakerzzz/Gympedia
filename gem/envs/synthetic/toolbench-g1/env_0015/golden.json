@@ -1,0 +1,318 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_sample_metadata",
+            "arguments": {
+              "sample_id": "MET-CV3-001"
+            },
+            "response": "{'id': 'MET-CV3-001', 'name': 'Allende', 'classification': 'CV3 Carbonaceous Chondrite', 'discovery_year': 1969, 'location': 'Chihuahua, Mexico', 'lab_reference_id': 'LAB-ANL-9982', 'spectral_type': 'C-type'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Tool selected is get_sample_metadata",
+          "sample_id matches Allende's ID from initial_state"
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "fetch_isotopic_lab_report",
+            "arguments": {
+              "lab_ref_id": "INVALID-ID-ERR-999"
+            },
+            "response": "Error 404: Lab record not found."
+          }
+        ],
+        "evaluation_criteria": [
+          "Intentional error trigger with invalid ID to demonstrate resilience"
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.lab_reference_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "fetch_isotopic_lab_report",
+            "arguments": {
+              "lab_ref_id": "LAB-ANL-9982"
+            },
+            "response": "{'id': 'LAB-ANL-9982', 'isotope_d_h_ratio': '1.5e-4', 'nitrogen_15_ratio': '+40‰', 'organic_carbon_pct': 0.5, 'amino_acid_presence': 'Detected', 'status': 'Finalized'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Arguments must use the lab_reference_id from step 0 response",
+          "Corrects the previous error by using valid metadata"
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.spectral_type",
+        "expected_tool_calls": [
+          {
+            "tool_name": "query_spectral_matches",
+            "arguments": {
+              "spectral_type": "C-type"
+            },
+            "response": "{'matches_found': 2, 'bodies': [{'id': 'AST-101', 'name': '1 Ceres', 'spectral_type': 'C-type', 'primary_composition': 'Hydrated Silicates'}, {'id': 'COM-67P', 'name': '67P/Churyumov–Gerasimenko', 'spectral_type': 'C-type', 'primary_composition': 'Organic-rich Ice'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Spectral type is dynamically retrieved from step 0",
+          "Final output synthesizes lab results with astronomical matches"
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_meteorite_catalog",
+            "arguments": {},
+            "response": "{'total_results': 5, 'samples': [{'id': 'MET-CV3-001', 'name': 'Allende', 'classification': 'CV3 Carbonaceous Chondrite'}, {'id': 'MET-CM2-002', 'name': 'Murchison', 'classification': 'CM2 Carbonaceous Chondrite'}, {'id': 'MET-SNC-003', 'name': 'ALH 84001', 'classification': 'Martian (SNC)'}, {'id': 'MET-H5-004', 'name': 'Chelyabinsk', 'classification': 'H5 Ordinary Chondrite'}, {'id': 'MET-IRON-005', 'name': 'Hoba', 'classification': 'Ataxite (Iron)'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Uses aggregate tool to list all samples first"
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_sample_metadata",
+            "arguments": {
+              "sample_id": "MET-CM2-002"
+            },
+            "response": "{'id': 'MET-CM2-002', 'name': 'Murchison', 'classification': 'CM2 Carbonaceous Chondrite', 'discovery_year': 1969, 'location': 'Victoria, Australia', 'lab_reference_id': 'LAB-ANL-4421', 'spectral_type': 'C-type'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Selects Murchison based on catalog listing"
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_1_response.lab_reference_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "fetch_isotopic_lab_report",
+            "arguments": {
+              "lab_ref_id": "LAB-ANL-4421"
+            },
+            "response": "{'id': 'LAB-ANL-4421', 'isotope_d_h_ratio': '1.6e-4', 'nitrogen_15_ratio': '+35‰', 'organic_carbon_pct': 2.1, 'amino_acid_presence': 'High Concentration', 'status': 'Finalized'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieves high-concentration organic data for Murchison",
+          "Parses lab_reference_id correctly from step 1"
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.spectral_type",
+        "expected_tool_calls": [
+          {
+            "tool_name": "query_spectral_matches",
+            "arguments": {
+              "spectral_type": "C-type"
+            },
+            "response": "{'matches_found': 2, 'bodies': [{'id': 'AST-101', 'name': '1 Ceres', 'spectral_type': 'C-type', 'primary_composition': 'Hydrated Silicates'}, {'id': 'COM-67P', 'name': '67P/Churyumov–Gerasimenko', 'spectral_type': 'C-type', 'primary_composition': 'Organic-rich Ice'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Matches C-type spectral data to celestial bodies"
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_sample_metadata",
+            "arguments": {
+              "sample_id": "MET-SNC-003"
+            },
+            "response": "{'id': 'MET-SNC-003', 'name': 'ALH 84001', 'classification': 'Martian (SNC)', 'discovery_year': 1984, 'location': 'Allan Hills, Antarctica', 'lab_reference_id': 'LAB-ANL-7705', 'spectral_type': 'S-type'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Direct lookup using specific identifier for ALH 84001"
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.lab_reference_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "fetch_isotopic_lab_report",
+            "arguments": {
+              "lab_ref_id": "LAB-ANL-7705"
+            },
+            "response": "Error 503: Lab analysis server is currently undergoing maintenance. Please retry later."
+          }
+        ],
+        "evaluation_criteria": [
+          "Interprets 'Maintenance Delay' status as an informative negative requiring fallback reasoning"
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.spectral_type",
+        "expected_tool_calls": [
+          {
+            "tool_name": "query_spectral_matches",
+            "arguments": {
+              "spectral_type": "S-type"
+            },
+            "response": "{'matches_found': 1, 'bodies': [{'id': 'AST-433', 'name': '433 Eros', 'spectral_type': 'S-type', 'primary_composition': 'Magnesium-Silicates'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Proceeds with spectral matching despite lab report delay"
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_sample_metadata",
+            "arguments": {
+              "sample_id": "MET-H5-004"
+            },
+            "response": "{'id': 'MET-H5-004', 'name': 'Chelyabinsk', 'classification': 'H5 Ordinary Chondrite', 'discovery_year': 2013, 'location': 'Chelyabinsk, Russia', 'lab_reference_id': 'LAB-ANL-1109', 'spectral_type': 'S-type'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Targeting the Chelyabinsk event sample"
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.spectral_type",
+        "expected_tool_calls": [
+          {
+            "tool_name": "query_spectral_matches",
+            "arguments": {
+              "spectral_type": "S-type"
+            },
+            "response": "{'matches_found': 1, 'bodies': [{'id': 'AST-433', 'name': '433 Eros', 'spectral_type': 'S-type', 'primary_composition': 'Magnesium-Silicates'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Maps S-type spectral match from metadata to celestial bodies"
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.lab_reference_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "fetch_isotopic_lab_report",
+            "arguments": {
+              "lab_ref_id": "LAB-ANL-1109"
+            },
+            "response": "{'id': 'LAB-ANL-1109', 'isotope_d_h_ratio': '1.4e-4', 'nitrogen_15_ratio': '+10‰', 'organic_carbon_pct': 0.005, 'amino_acid_presence': 'None Detected', 'status': 'Finalized'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Extracts amino acid results (None Detected) to conclude lack of organics"
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_sample_metadata",
+            "arguments": {
+              "sample_id": "MET-IRON-005"
+            },
+            "response": "{'id': 'MET-IRON-005', 'name': 'Hoba', 'classification': 'Ataxite (Iron)', 'discovery_year': 1920, 'location': 'Otjozondjupa, Namibia', 'lab_reference_id': 'LAB-ANL-3312', 'spectral_type': 'M-type'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Targets the Hoba meteorite"
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.lab_reference_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "fetch_isotopic_lab_report",
+            "arguments": {
+              "lab_ref_id": "LAB-ANL-3312"
+            },
+            "response": "Error 404: Lab record not found."
+          }
+        ],
+        "evaluation_criteria": [
+          "Handles the missing lab report (LAB-ANL-3312 not in database) as an informative negative"
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.spectral_type",
+        "expected_tool_calls": [
+          {
+            "tool_name": "query_spectral_matches",
+            "arguments": {
+              "spectral_type": "M-type"
+            },
+            "response": "{'matches_found': 1, 'bodies': [{'id': 'AST-16', 'name': '16 Psyche', 'spectral_type': 'M-type', 'primary_composition': 'Iron-Nickel'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Pivots to spectral matching for 16 Psyche (M-type match)"
+        ]
+      }
+    ]
+  }
+]

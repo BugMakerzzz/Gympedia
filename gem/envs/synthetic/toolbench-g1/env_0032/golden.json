@@ -1,0 +1,304 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_meter_configuration",
+            "arguments": {
+              "meter_id": "MTR-5521-X"
+            },
+            "response": "{'id': 'MTR-5521-X', 'home_owner': 'Alex Rivera', 'model': 'VoltMaster 3000', 'firmware': 'v2.1.4', 'current_tariff_id': 'TRF-FIXED-001', 'status': 'online'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Decomposes the request into getting meter configuration first to find the tariff ID."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_2_response.current_tariff_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_tariff_pricing",
+            "arguments": {
+              "tariff_id": "TRF-FIXED-001"
+            },
+            "response": "{'id': 'TRF-FIXED-001', 'provider': 'CityGrid Electric', 'name': 'Standard Fixed Rate', 'rate_per_kwh': 0.14, 'type': 'Fixed'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Extracts the current_tariff_id from the meter configuration response to look up pricing."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "analyze_load_impact",
+            "arguments": {
+              "appliance_id": "APP-HVAC-01",
+              "hours_per_day": 8
+            },
+            "response": "{'appliance': 'Central AC Unit', 'daily_kwh': 28.0, 'efficiency_warning': False}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Synthesizes the meter status, tariff rate, and HVAC daily impact into a coherent cost report."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_home_assets",
+            "arguments": {
+              "home_id": "HOME-CASEY"
+            },
+            "response": "{'total_count': 2, 'assets': [{'id': 'APP-WASH-03', 'home_id': 'HOME-CASEY', 'category': 'Laundry', 'label': 'High-Efficiency Washer', 'avg_draw_watts': 500, 'efficiency_score': 94}, {'id': 'APP-EV-04', 'home_id': 'HOME-CASEY', 'category': 'Transport', 'label': 'Level 2 EV Charger', 'avg_draw_watts': 7200, 'efficiency_score': 98}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Breaks down the audit for Casey Chen into asset listing and individual impact analysis."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.assets",
+        "expected_tool_calls": [
+          {
+            "tool_name": "analyze_load_impact",
+            "arguments": {
+              "appliance_id": "APP-EV-04",
+              "hours_per_day": 4
+            },
+            "response": "{'appliance': 'Level 2 EV Charger', 'daily_kwh': 28.8, 'efficiency_warning': False}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Selects the EV Charger ID from the asset list to perform a load analysis."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.assets",
+        "expected_tool_calls": [
+          {
+            "tool_name": "analyze_load_impact",
+            "arguments": {
+              "appliance_id": "APP-WASH-03",
+              "hours_per_day": 2
+            },
+            "response": "{'appliance': 'High-Efficiency Washer', 'daily_kwh': 1.0, 'efficiency_warning': False}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Correctly handles a potential 429 error by proceeding with the next asset or retrying after a delay."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_meter_configuration",
+            "arguments": {
+              "meter_id": "MTR-1029-Z"
+            },
+            "response": "{'id': 'MTR-1029-Z', 'home_owner': 'Casey Chen', 'model': 'GridLink Pro', 'firmware': 'v1.8.9', 'current_tariff_id': 'TRF-ECO-442', 'status': 'online'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Parses the meter configuration to check status for Casey Chen's home."
+        ]
+      },
+      {
+        "step_index": 4,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_3_response.current_tariff_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_tariff_pricing",
+            "arguments": {
+              "tariff_id": "TRF-ECO-442"
+            },
+            "response": "{'id': 'TRF-ECO-442', 'provider': 'GreenWay Energy', 'name': 'Renewable Incentivized', 'rate_per_kwh': 0.11, 'type': 'Fixed'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Combines appliance consumption and green tariff data into a final optimization summary."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_meter_configuration",
+            "arguments": {
+              "meter_id": "MTR-8810-Y"
+            },
+            "response": "Error 503: Meter communication gateway down for maintenance."
+          }
+        ],
+        "evaluation_criteria": [
+          "Plans to check Jordan Smith's meter status and tariff before any further action."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.current_tariff_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_tariff_pricing",
+            "arguments": {
+              "tariff_id": "TRF-TOU-999"
+            },
+            "response": "{'id': 'TRF-TOU-999', 'provider': 'EcoPower Solutions', 'name': 'Time-of-Use Plan', 'rate_per_kwh': 0.08, 'peak_rate_per_kwh': 0.28, 'peak_hours': '14:00-20:00', 'type': 'TOU'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieves TOU pricing details using the tariff ID found in the meter configuration."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_meter_configuration",
+            "arguments": {
+              "meter_id": "MTR-3344-A"
+            },
+            "response": "{'id': 'MTR-3344-A', 'home_owner': 'Riley Taylor', 'model': 'VoltMaster 3000', 'firmware': 'v2.1.0', 'current_tariff_id': 'TRF-FIXED-001', 'status': 'online'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identifies the need to determine Riley Taylor's tariff before analyzing kitchen load impact."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.current_tariff_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_tariff_pricing",
+            "arguments": {
+              "tariff_id": "TRF-FIXED-001"
+            },
+            "response": "{'id': 'TRF-FIXED-001', 'provider': 'CityGrid Electric', 'name': 'Standard Fixed Rate', 'rate_per_kwh': 0.14, 'type': 'Fixed'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Successfully maps the tariff_id from the meter call to the pricing tool."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "analyze_load_impact",
+            "arguments": {
+              "appliance_id": "APP-REFR-05",
+              "hours_per_day": 24
+            },
+            "response": "{'appliance': 'Smart Fridge', 'daily_kwh': 3.6, 'efficiency_warning': False}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Proceeds with load analysis even if pricing details were partially inaccessible due to intermittent errors."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_home_assets",
+            "arguments": {
+              "home_id": "HOME-ALEX"
+            },
+            "response": "{'total_count': 2, 'assets': [{'id': 'APP-HVAC-01', 'home_id': 'HOME-ALEX', 'category': 'Climate', 'label': 'Central AC Unit', 'avg_draw_watts': 3500, 'efficiency_score': 82}, {'id': 'APP-DRY-02', 'home_id': 'HOME-ALEX', 'category': 'Laundry', 'label': 'Electric Dryer', 'avg_draw_watts': 4000, 'efficiency_score': 65}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Starts by listing all laundry and climate assets for Alex Rivera."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.assets",
+        "expected_tool_calls": [
+          {
+            "tool_name": "analyze_load_impact",
+            "arguments": {
+              "appliance_id": "APP-DRY-02",
+              "hours_per_day": 1.5
+            },
+            "response": "{'appliance': 'Electric Dryer', 'daily_kwh': 6.0, 'efficiency_warning': True}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Targets the Electric Dryer ID explicitly from the listing response."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_tariff_pricing",
+            "arguments": {
+              "tariff_id": "TRF-NON-EXISTENT"
+            },
+            "response": "Error: Tariff plan not found."
+          }
+        ],
+        "evaluation_criteria": [
+          "Handles a 'Not Found' error for a non-existent tariff ID gracefully and falls back to a default rate."
+        ]
+      }
+    ]
+  }
+]

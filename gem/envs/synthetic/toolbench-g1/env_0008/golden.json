@@ -1,0 +1,248 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_roots",
+            "arguments": {
+              "query_meaning": "education"
+            },
+            "response": "[{'id': 'ROOT-DRS', 'radicals': 'd-r-s', 'primary_meaning': 'studying/erasing', 'semantic_field': 'education'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent identifies ROOT-DRS as the relevant root for education."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.results[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_derivatives_by_root",
+            "arguments": {
+              "root_id": "ROOT-DRS"
+            },
+            "response": "[{'word_id': 'W-103', 'root_id': 'ROOT-DRS', 'transliteration': 'madrasa', 'translation': 'school', 'wazn': \"maf'ala\", 'part_of_speech': 'noun'}, {'word_id': 'W-104', 'root_id': 'ROOT-DRS', 'transliteration': 'mudarris', 'translation': 'teacher', 'wazn': \"mufa''il\", 'part_of_speech': 'noun/participle'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent uses the specific root ID from the search results to find derivatives."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.derivatives[0].word_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_morphological_details",
+            "arguments": {
+              "word_id": "W-103"
+            },
+            "response": "{'word_details': {'word_id': 'W-103', 'root_id': 'ROOT-DRS', 'transliteration': 'madrasa', 'translation': 'school', 'wazn': \"maf'ala\", 'part_of_speech': 'noun'}, 'pattern_info': {'pattern_id': \"maf'ala\", 'usage': 'Noun of place (where the action happens)', 'example_root': 'D-R-S'}}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent retrieves morphological details for the school (madrasa) using the word ID found in step 1."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_roots",
+            "arguments": {
+              "query_meaning": "writing"
+            },
+            "response": "[{'id': 'ROOT-KTB', 'radicals': 'k-t-b', 'primary_meaning': 'writing/script', 'semantic_field': 'communication'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent locates the root associated with 'writing' (ROOT-KTB)."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.results[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_derivatives_by_root",
+            "arguments": {
+              "root_id": "ROOT-KTB"
+            },
+            "response": "[{'word_id': 'W-101', 'root_id': 'ROOT-KTB', 'transliteration': 'kitāb', 'translation': 'book', 'wazn': \"fi'āl\", 'part_of_speech': 'noun'}, {'word_id': 'W-102', 'root_id': 'ROOT-KTB', 'transliteration': 'maktab', 'translation': 'office/desk', 'wazn': \"maf'al\", 'part_of_speech': 'noun'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent finds derivatives for the writing root to explore lexical variety."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.derivatives[1].word_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_morphological_details",
+            "arguments": {
+              "word_id": "W-102"
+            },
+            "response": "{'word_details': {'word_id': 'W-102', 'root_id': 'ROOT-KTB', 'transliteration': 'maktab', 'translation': 'office/desk', 'wazn': \"maf'al\", 'part_of_speech': 'noun'}, 'pattern_info': None}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent examines the word 'maktab' (office) to understand the place-noun pattern maf'al."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_roots",
+            "arguments": {
+              "query_meaning": "peace"
+            },
+            "response": "[{'id': 'ROOT-SLM', 'radicals': 's-l-m', 'primary_meaning': 'peace/safety/submission', 'semantic_field': 'social_ethics'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent starts with the semantic concept of peace to find ROOT-SLM."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.results[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_derivatives_by_root",
+            "arguments": {
+              "root_id": "ROOT-SLM"
+            },
+            "response": "[{'word_id': 'W-105', 'root_id': 'ROOT-SLM', 'transliteration': 'islām', 'translation': 'submission/Islam', 'wazn': \"if'āl\", 'part_of_speech': 'noun'}, {'word_id': 'W-106', 'root_id': 'ROOT-SLM', 'transliteration': 'salām', 'translation': 'peace', 'wazn': \"fa'āl\", 'part_of_speech': 'noun'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent identifies all words derived from the SLM root, preparing for a comparative presentation."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_roots",
+            "arguments": {
+              "query_meaning": "communication"
+            },
+            "response": "[{'id': 'ROOT-KTB', 'radicals': 'k-t-b', 'primary_meaning': 'writing/script', 'semantic_field': 'communication'}, {'id': 'ROOT-QR', 'radicals': 'q-r-', 'primary_meaning': 'reading/reciting', 'semantic_field': 'communication'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent searches for roots in the 'communication' field, which includes ROOT-KTB and ROOT-QR."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.results[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_derivatives_by_root",
+            "arguments": {
+              "root_id": "ROOT-KTB"
+            },
+            "response": "[{'word_id': 'W-101', 'root_id': 'ROOT-KTB', 'transliteration': 'kitāb', 'translation': 'book', 'wazn': \"fi'āl\", 'part_of_speech': 'noun'}, {'word_id': 'W-102', 'root_id': 'ROOT-KTB', 'transliteration': 'maktab', 'translation': 'office/desk', 'wazn': \"maf'al\", 'part_of_speech': 'noun'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent selects one specific communication root to drill down into book-related terminology."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.derivatives[0].word_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_morphological_details",
+            "arguments": {
+              "word_id": "W-101"
+            },
+            "response": "{'word_details': {'word_id': 'W-101', 'root_id': 'ROOT-KTB', 'transliteration': 'kitāb', 'translation': 'book', 'wazn': \"fi'āl\", 'part_of_speech': 'noun'}, 'pattern_info': {'pattern_id': \"fi'āl\", 'usage': 'Often used for instruments or resultant objects', 'example_root': 'K-T-B'}}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent specifically investigates the morphological pattern of 'kitab' for linguistic analysis."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_roots",
+            "arguments": {
+              "query_meaning": "law"
+            },
+            "response": "[{'id': 'ROOT-HBS', 'radicals': 'h-b-s', 'primary_meaning': 'imprisonment/retention', 'semantic_field': 'law'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent searches for the semantic field of law to find ROOT-HBS."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.results[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_derivatives_by_root",
+            "arguments": {
+              "root_id": "ROOT-HBS"
+            },
+            "response": "No lexical derivatives found for root ROOT-HBS."
+          }
+        ],
+        "evaluation_criteria": [
+          "The tool returns an empty list, requiring the agent to pivot to internal reasoning as per the skill definition."
+        ]
+      }
+    ]
+  }
+]

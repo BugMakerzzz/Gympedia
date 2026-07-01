@@ -1,0 +1,327 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_movements",
+            "arguments": {},
+            "response": "{'count': 5, 'movements': [{'id': 'MOV-CR-1950', 'name': 'US Civil Rights Movement', 'era': '1950s-1960s', 'primary_focus': 'Racial Equality', 'region': 'North America'}, {'id': 'MOV-AA-1960', 'name': 'Anti-Apartheid Movement', 'era': '1960s-1990s', 'primary_focus': 'Institutionalized Racism', 'region': 'South Africa'}, {'id': 'MOV-VN-1960', 'name': 'Anti-Vietnam War Movement', 'era': '1960s-1970s', 'primary_focus': 'Pacifism', 'region': 'Global'}, {'id': 'MOV-LR-1930', 'name': 'Labor Rights Movement', 'era': '1930s', 'primary_focus': 'Worker Rights', 'region': 'USA'}, {'id': 'MOV-FL-1970', 'name': 'First Nations Land Rights', 'era': '1970s-Present', 'primary_focus': 'Indigenous Sovereignty', 'region': 'Australia'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent calls list_movements to identify the correct ID for the US Civil Rights Movement."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.movements[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_impact_statistics",
+            "arguments": {
+              "movement_id": "MOV-CR-1950"
+            },
+            "response": null
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent attempts to fetch impact stats but receives a simulated 504 Gateway Timeout."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.movements[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_movement_catalogue",
+            "arguments": {
+              "movement_id": "MOV-CR-1950"
+            },
+            "response": "{'movement_name': 'US Civil Rights Movement', 'total_songs_in_archive': 1, 'songs': [{'id': 'SONG-WSO-01', 'title': 'We Shall Overcome', 'artist': 'Pete Seeger/Various', 'movement_id': 'MOV-CR-1950', 'year': 1947, 'archive_ref': 'ARC-9921'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent parses the catalogue to find specific song references associated with the movement ID."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_3_response.songs[0].archive_ref",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_archival_details",
+            "arguments": {
+              "archive_ref": "ARC-9921"
+            },
+            "response": "{'id': 'ARC-9921', 'storage_medium': 'Field Recording Tape', 'preservation_status': 'Excellent', 'digital_access': True, 'historical_notes': 'Originally a gospel hymn, adapted at the Highlander Folk School.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent synthesizes the movement ID, scholarly mentions, and specific archival status into a final report."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_movement_catalogue",
+            "arguments": {
+              "movement_id": "MOV-AA-1960"
+            },
+            "response": "{'movement_name': 'Anti-Apartheid Movement', 'total_songs_in_archive': 1, 'songs': [{'id': 'SONG-BIK-02', 'title': 'Biko', 'artist': 'Peter Gabriel', 'movement_id': 'MOV-AA-1960', 'year': 1980, 'archive_ref': 'ARC-4402'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent uses the direct ID for the Anti-Apartheid movement from initial state."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_impact_statistics",
+            "arguments": {
+              "movement_id": "MOV-AA-196"
+            },
+            "response": null
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent simulates a typo in the movement ID (MOV-AA-196), resulting in a 404 Not Found."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_impact_statistics",
+            "arguments": {
+              "movement_id": "MOV-AA-1960"
+            },
+            "response": null
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent corrects the movement ID based on the initial state after the error."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.songs[0].archive_ref",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_archival_details",
+            "arguments": {
+              "archive_ref": "ARC-4402"
+            },
+            "response": "{'id': 'ARC-4402', 'storage_medium': 'Studio Master', 'preservation_status': 'Good', 'digital_access': True, 'historical_notes': 'Written about Steve Biko; became an international anthem against apartheid.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent retrieves archival details using the reference found in the catalogue response."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_movements",
+            "arguments": {},
+            "response": "{'count': 5, 'movements': [{'id': 'MOV-CR-1950', 'name': 'US Civil Rights Movement', 'era': '1950s-1960s', 'primary_focus': 'Racial Equality', 'region': 'North America'}, {'id': 'MOV-AA-1960', 'name': 'Anti-Apartheid Movement', 'era': '1960s-1990s', 'primary_focus': 'Institutionalized Racism', 'region': 'South Africa'}, {'id': 'MOV-VN-1960', 'name': 'Anti-Vietnam War Movement', 'era': '1960s-1970s', 'primary_focus': 'Pacifism', 'region': 'Global'}, {'id': 'MOV-LR-1930', 'name': 'Labor Rights Movement', 'era': '1930s', 'primary_focus': 'Worker Rights', 'region': 'USA'}, {'id': 'MOV-FL-1970', 'name': 'First Nations Land Rights', 'era': '1970s-Present', 'primary_focus': 'Indigenous Sovereignty', 'region': 'Australia'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent identifies the Labor Rights movement ID from the bulk listing."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.movements[3].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_movement_catalogue",
+            "arguments": {
+              "movement_id": "MOV-LR-1930"
+            },
+            "response": "{'movement_name': 'Labor Rights Movement', 'total_songs_in_archive': 1, 'songs': [{'id': 'SONG-WSY-04', 'title': 'Which Side Are You On?', 'artist': 'Florence Reece', 'movement_id': 'MOV-LR-1930', 'year': 1931, 'archive_ref': 'ARC-8820'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent successfully maps the ID from list_movements to the catalogue tool."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_1_response.songs[0].archive_ref",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_archival_details",
+            "arguments": {
+              "archive_ref": "ARC-8820"
+            },
+            "response": "Error 503: Archival database connection timed out. Please retry once."
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent simulates a 503 Service Unavailable error on the first attempt."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_movement_catalogue",
+            "arguments": {
+              "movement_id": "MOV-FL-1970"
+            },
+            "response": "{'movement_name': 'First Nations Land Rights', 'total_songs_in_archive': 1, 'songs': [{'id': 'SONG-TRT-05', 'title': 'Treaty', 'artist': 'Yothu Yindi', 'movement_id': 'MOV-FL-1970', 'year': 1991, 'archive_ref': 'ARC-3319'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent selects the specific tool for Indigenous sovereignty movement songs."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_impact_statistics",
+            "arguments": {
+              "movement_id": "MOV-FL-1970"
+            },
+            "response": null
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent encounters a 429 Too Many Requests error."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.songs[0].archive_ref",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_archival_details",
+            "arguments": {
+              "archive_ref": "ARC-3319"
+            },
+            "response": "{'id': 'ARC-3319', 'storage_medium': 'DAT Tape', 'preservation_status': 'Pristine', 'digital_access': True, 'historical_notes': 'Call for a treaty between the Australian government and Indigenous peoples.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent extracts the reference ARC-3319 from the catalogue to get preservation status."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_movements",
+            "arguments": {},
+            "response": "{'count': 5, 'movements': [{'id': 'MOV-CR-1950', 'name': 'US Civil Rights Movement', 'era': '1950s-1960s', 'primary_focus': 'Racial Equality', 'region': 'North America'}, {'id': 'MOV-AA-1960', 'name': 'Anti-Apartheid Movement', 'era': '1960s-1990s', 'primary_focus': 'Institutionalized Racism', 'region': 'South Africa'}, {'id': 'MOV-VN-1960', 'name': 'Anti-Vietnam War Movement', 'era': '1960s-1970s', 'primary_focus': 'Pacifism', 'region': 'Global'}, {'id': 'MOV-LR-1930', 'name': 'Labor Rights Movement', 'era': '1930s', 'primary_focus': 'Worker Rights', 'region': 'USA'}, {'id': 'MOV-FL-1970', 'name': 'First Nations Land Rights', 'era': '1970s-Present', 'primary_focus': 'Indigenous Sovereignty', 'region': 'Australia'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent starts with list_movements to find the correct ID for the Anti-Vietnam War Movement."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.movements[2].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_movement_catalogue",
+            "arguments": {
+              "movement_id": "MOV-VN-1960"
+            },
+            "response": "{'movement_name': 'Anti-Vietnam War Movement', 'total_songs_in_archive': 1, 'songs': [{'id': 'SONG-MOW-03', 'title': 'Masters of War', 'artist': 'Bob Dylan', 'movement_id': 'MOV-VN-1960', 'year': 1963, 'archive_ref': 'ARC-1105'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent uses ID MOV-VN-1960 extracted from list_movements."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_1_response.songs[0].archive_ref",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_archival_details",
+            "arguments": {
+              "archive_ref": "ARC-1105"
+            },
+            "response": "{'id': 'ARC-1105', 'storage_medium': 'Vinyl Pressing', 'preservation_status': 'Worn', 'digital_access': False, 'historical_notes': 'Lyrics critiquing the military-industrial complex.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent observes that digital_access is false, treating this as definitive info for the final report."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.movements[2].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_impact_statistics",
+            "arguments": {
+              "movement_id": "MOV-VN-1960"
+            },
+            "response": null
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent retrieves impact stats to provide a complete summary of the movement's influence."
+        ]
+      }
+    ]
+  }
+]

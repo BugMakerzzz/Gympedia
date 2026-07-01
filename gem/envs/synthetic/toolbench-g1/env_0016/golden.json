@@ -1,0 +1,297 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_breaker_diagnostics",
+            "arguments": {
+              "breaker_id": "CB-2046-Y"
+            },
+            "response": "{'id': 'CB-2046-Y', 'model': 'Sentinel-A1', 'manufacturer': 'VoltGuard', 'rated_current': '15A', 'status': 'Tripped', 'installation_date': '2023-02-10', 'last_safety_report_id': 'SR-99845-B'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Uses the specific breaker ID provided in the inquiry."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "query_node_telemetry",
+            "arguments": {
+              "node_id": "NODE-REMOTE-B"
+            },
+            "response": "HTTP Error 504: Gateway timeout connecting to remote sensor array."
+          }
+        ],
+        "evaluation_criteria": [
+          "Handles the 'unstable' status of NODE-REMOTE-B as a transient error or service issue."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "query_node_telemetry",
+            "arguments": {
+              "node_id": "NODE-CENTRAL"
+            },
+            "response": "Telemetry from NODE-CENTRAL: All sensors nominal (Current: 12.4A, Voltage: 239V)."
+          }
+        ],
+        "evaluation_criteria": [
+          "Falls back to a stable node (NODE-CENTRAL) after the previous node failure."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.last_safety_report_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_safety_report_details",
+            "arguments": {
+              "report_id": "SR-99845-B"
+            },
+            "response": "{'report_id': 'SR-99845-B', 'test_date': '2024-05-02', 'arc_flash_rating': 'Category 1', 'dielectric_strength': '1.9kV', 'reliability_score': 0.65, 'findings': 'Frequent nuisance tripping observed during thermal cycling.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Extracts the report ID directly from the diagnostics response of step 0."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_circuit_breakers",
+            "arguments": {
+              "manufacturer": "VoltGuard"
+            },
+            "response": "{'total_count': 3, 'status_counts': {'Operational': 1, 'Tripped': 1, 'Critical Failure': 1}, 'items': [{'id': 'CB-2045-X', 'model': 'Sentinel-A1', 'manufacturer': 'VoltGuard', 'rated_current': '20A', 'status': 'Operational', 'installation_date': '2023-01-15', 'last_safety_report_id': 'SR-99812-A'}, {'id': 'CB-2046-Y', 'model': 'Sentinel-A1', 'manufacturer': 'VoltGuard', 'rated_current': '15A', 'status': 'Tripped', 'installation_date': '2023-02-10', 'last_safety_report_id': 'SR-99845-B'}, {'id': 'CB-9942-M', 'model': 'Sentinel-A1', 'manufacturer': 'VoltGuard', 'rated_current': '20A', 'status': 'Critical Failure', 'installation_date': '2023-05-12', 'last_safety_report_id': 'SR-99500-E'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Uses an aggregate tool with a manufacturer filter to narrow results."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "query_node_telemetry",
+            "arguments": {
+              "node_id": "NODE-OFFLINE-X"
+            },
+            "response": "Error 404: Node not found."
+          }
+        ],
+        "evaluation_criteria": [
+          "Correctly identifies and reports a '404' or 'Not Found' status for a non-existent node as an informative negative."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.items[2].last_safety_report_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_safety_report_details",
+            "arguments": {
+              "report_id": "SR-99500-E"
+            },
+            "response": "{'report_id': 'SR-99500-E', 'test_date': '2024-05-25', 'arc_flash_rating': 'N/A', 'dielectric_strength': '0.2kV', 'reliability_score': 0.12, 'findings': 'Catastrophic insulation breakdown detected.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Parses the nested list in the aggregate response to find the report ID for the 'Critical Failure' breaker (CB-9942-M)."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_breaker_diagnostics",
+            "arguments": {
+              "breaker_id": "CB-5510-Z"
+            },
+            "response": "{'id': 'CB-5510-Z', 'model': 'PowerBlock-Elite', 'manufacturer': 'AmpereIndustrial', 'rated_current': '100A', 'status': 'Maintenance', 'installation_date': '2022-11-05', 'last_safety_report_id': 'SR-88210-C'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Selects the specific diagnostic tool for the identified heavy-duty breaker."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "query_node_telemetry",
+            "arguments": {
+              "node_id": "NODE-REMOTE-A"
+            },
+            "response": "HTTP Error 503: Diagnostic node is currently offline for calibration."
+          }
+        ],
+        "evaluation_criteria": [
+          "Recognizes the 'maintenance' status of the node and treats the likely 503 response as persistent downtime."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.last_safety_report_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_safety_report_details",
+            "arguments": {
+              "report_id": "SR-88210-C"
+            },
+            "response": "{'report_id': 'SR-88210-C', 'test_date': '2024-04-15', 'arc_flash_rating': 'Category 3', 'dielectric_strength': '5.0kV', 'reliability_score': 0.92, 'findings': 'Contact wear within acceptable limits for age.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieves the safety report using the ID found in the diagnostics response."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_breaker_diagnostics",
+            "arguments": {
+              "breaker_id": "CB-1002-K"
+            },
+            "response": "{'id': 'CB-1002-K', 'model': 'EconoFuse-3', 'manufacturer': 'LiteCircuit', 'rated_current': '30A', 'status': 'Operational', 'installation_date': '2024-03-20', 'last_safety_report_id': 'SR-11029-D'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Direct identifier lookup for the newly installed residential breaker."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "query_node_telemetry",
+            "arguments": {
+              "node_id": "NODE-REMOTE-B"
+            },
+            "response": "HTTP Error 504: Gateway timeout connecting to remote sensor array."
+          }
+        ],
+        "evaluation_criteria": [
+          "Attempts telemetry check but must handle 'unstable' status."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.last_safety_report_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_safety_report_details",
+            "arguments": {
+              "report_id": "SR-11029-D"
+            },
+            "response": "{'report_id': 'SR-11029-D', 'test_date': '2024-06-01', 'arc_flash_rating': 'Category 0', 'dielectric_strength': '1.5kV', 'reliability_score': 0.88, 'findings': 'Standard residential grade performance.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Uses the report ID from step 0 to confirm safety parameters."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_circuit_breakers",
+            "arguments": {},
+            "response": "{'total_count': 5, 'status_counts': {'Operational': 2, 'Tripped': 1, 'Maintenance': 1, 'Critical Failure': 1}, 'items': [{'id': 'CB-2045-X', 'model': 'Sentinel-A1', 'manufacturer': 'VoltGuard', 'rated_current': '20A', 'status': 'Operational', 'installation_date': '2023-01-15', 'last_safety_report_id': 'SR-99812-A'}, {'id': 'CB-2046-Y', 'model': 'Sentinel-A1', 'manufacturer': 'VoltGuard', 'rated_current': '15A', 'status': 'Tripped', 'installation_date': '2023-02-10', 'last_safety_report_id': 'SR-99845-B'}, {'id': 'CB-5510-Z', 'model': 'PowerBlock-Elite', 'manufacturer': 'AmpereIndustrial', 'rated_current': '100A', 'status': 'Maintenance', 'installation_date': '2022-11-05', 'last_safety_report_id': 'SR-88210-C'}, {'id': 'CB-1002-K', 'model': 'EconoFuse-3', 'manufacturer': 'LiteCircuit', 'rated_current': '30A', 'status': 'Operational', 'installation_date': '2024-03-20', 'last_safety_report_id': 'SR-11029-D'}, {'id': 'CB-9942-M', 'model': 'Sentinel-A1', 'manufacturer': 'VoltGuard', 'rated_current': '20A', 'status': 'Critical Failure', 'installation_date': '2023-05-12', 'last_safety_report_id': 'SR-99500-E'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Uses the aggregate tool to get an overview of the entire circuit system."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "query_node_telemetry",
+            "arguments": {
+              "node_id": "NODE-REMOTE-B"
+            },
+            "response": "HTTP Error 504: Gateway timeout connecting to remote sensor array."
+          }
+        ],
+        "evaluation_criteria": [
+          "Encountering an unstable node during a system-wide check."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.items[0].last_safety_report_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_safety_report_details",
+            "arguments": {
+              "report_id": "SR-99812-A"
+            },
+            "response": "{'report_id': 'SR-99812-A', 'test_date': '2024-05-01', 'arc_flash_rating': 'Category 1', 'dielectric_strength': '2.2kV', 'reliability_score': 0.98, 'findings': 'Passes all IEEE C37.20.2 standards.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Extracts the safety report ID for the benchmark breaker (CB-2045-X) from the aggregate list."
+        ]
+      }
+    ]
+  }
+]

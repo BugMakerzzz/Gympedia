@@ -1,0 +1,42 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "Check the efficiency and any recommended upgrades for the dryer connected to my Main Panel.",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "I need an efficiency analysis for the appliance monitored by meter MTR-9902.",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "Please analyze the efficiency of the refrigerator and the central AC unit on my MTR-8821 meter.",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "I'd like to see the circuit details for both my Guest House meter and my Garage Charger meter.",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 4,
+    "instruction": "Can you look up the refrigerator on meter MTR-8821 and tell me its efficiency rating?",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  }
+]

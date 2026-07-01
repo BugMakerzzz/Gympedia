@@ -1,0 +1,52 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "I'm researching the US Civil Rights Movement. Could you check for its impact statistics, list the songs in its archive, and then show me the archival details for the song 'We Shall Overcome'?",
+    "skill_path": [
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "Can you pull the song list and impact statistics for MOV-AA-1960? I also need the archival details for the song 'Biko'.",
+    "skill_path": [
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "Please find the Labor Rights Movement in the system, list its songs, and then get the archival records for the track 'Which Side Are You On?'.",
+    "skill_path": [
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "I need the song catalogue and impact statistics for MOV-FL-1970. Please also look up the archival details for the song 'Treaty'.",
+    "skill_path": [
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 4,
+    "instruction": "Search for the Anti-Vietnam War Movement and its songs. I want to see the archival details for 'Masters of War' and any available impact statistics.",
+    "skill_path": [
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  }
+]

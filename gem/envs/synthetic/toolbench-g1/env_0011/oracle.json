@@ -1,0 +1,1355 @@
+{
+  "meta": {
+    "env": "synthetic:toolbench-g1:env_0011",
+    "model": "oracle",
+    "num_examples": 5,
+    "avg_reward": 1.0,
+    "created_at": "2026-05-24T11:56:34.394288+00:00"
+  },
+  "episodes": [
+    {
+      "episode_id": 0,
+      "num_steps": 3,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0011",
+        "query_id": 0,
+        "instruction": "I need to find some curriculum resources for student STU-4412. Can you look up their profile and find a resource that matches their primary weakness at their current reading level?"
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"get_student_profile\",\n    \"description\": \"Fetch a student's literacy assessment data, including reading level and identified learning weakness.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"student_id\": {\n          \"type\": \"string\",\n          \"description\": \"Unique student identifier (e.g., STU-4412).\"\n        }\n      },\n      \"required\": [\n        \"student_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"list_students_by_group\",\n    \"description\": \"Retrieve all students assigned to a specific intervention group.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"group_id\": {\n          \"type\": \"string\",\n          \"description\": \"The group identifier (e.g., GRP-B).\"\n        }\n      },\n      \"required\": [\n        \"group_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"search_curriculum_by_weakness\",\n    \"description\": \"Find instructional materials filtered by a specific literacy weakness and reading level.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"weakness_name\": {\n          \"type\": \"string\",\n          \"description\": \"The skill gap to address (e.g., 'Phonemic Blending').\"\n        },\n        \"level\": {\n          \"type\": \"string\",\n          \"description\": \"The reading level for the material (e.g., 'J').\"\n        }\n      },\n      \"required\": [\n        \"weakness_name\",\n        \"level\"\n      ]\n    }\n  }\n]\n\nUser query:\nI need to find some curriculum resources for student STU-4412. Can you look up their profile and find a resource that matches their primary weakness at their current reading level?"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_student_profile(student_id=\"STU-4412\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'id': 'STU-4412', 'name': 'Maya Thompson', 'grade': '2nd', 'reading_level': 'J', 'lexile_score': 420, 'primary_weakness': 'Phonemic Blending', 'assigned_group': 'GRP-B'}"
+        },
+        {
+          "role": "assistant",
+          "content": "[search_curriculum_by_weakness(weakness_name=\"Phonemic Blending\", level=\"Z\")]"
+        },
+        {
+          "role": "user",
+          "content": "No targeted resources found for this combination."
+        },
+        {
+          "role": "assistant",
+          "content": "[search_curriculum_by_weakness(weakness_name=\"Phonemic Blending\", level=\"J\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"get_student_profile\",\n    \"description\": \"Fetch a student's literacy assessment data, including reading level and identified learning weakness.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"student_id\": {\n          \"type\": \"string\",\n          \"description\": \"Unique student identifier (e.g., STU-4412).\"\n        }\n      },\n      \"required\": [\n        \"student_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"list_students_by_group\",\n    \"description\": \"Retrieve all students assigned to a specific intervention group.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"group_id\": {\n          \"type\": \"string\",\n          \"description\": \"The group identifier (e.g., GRP-B).\"\n        }\n      },\n      \"required\": [\n        \"group_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"search_curriculum_by_weakness\",\n    \"description\": \"Find instructional materials filtered by a specific literacy weakness and reading level.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"weakness_name\": {\n          \"type\": \"string\",\n          \"description\": \"The skill gap to address (e.g., 'Phonemic Blending').\"\n        },\n        \"level\": {\n          \"type\": \"string\",\n          \"description\": \"The reading level for the material (e.g., 'J').\"\n        }\n      },\n      \"required\": [\n        \"weakness_name\",\n        \"level\"\n      ]\n    }\n  }\n]\n\nUser query:\nI need to find some curriculum resources for student STU-4412. Can you look up their profile and find a resource that matches their primary weakness at their current reading level?",
+          "action": "[get_student_profile(student_id=\"STU-4412\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'id': 'STU-4412', 'name': 'Maya Thompson', 'grade': '2nd', 'reading_level': 'J', 'lexile_score': 420, 'primary_weakness': 'Phonemic Blending', 'assigned_group': 'GRP-B'}",
+          "info": {
+            "agent_action": "[get_student_profile(student_id=\"STU-4412\")]",
+            "tool_output": {
+              "tool_name": "get_student_profile",
+              "result": "{'id': 'STU-4412', 'name': 'Maya Thompson', 'grade': '2nd', 'reading_level': 'J', 'lexile_score': 420, 'primary_weakness': 'Phonemic Blending', 'assigned_group': 'GRP-B'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_student_profile",
+                "args": {
+                  "student_id": "STU-4412"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_curriculum_by_weakness",
+                "args": {
+                  "weakness_name": "Phonemic Blending",
+                  "level": "Z"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_curriculum_by_weakness",
+                "args": {
+                  "weakness_name": "Phonemic Blending",
+                  "level": "J"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_student_profile",
+                "arguments": {
+                  "student_id": "STU-4412"
+                },
+                "response": "{'id': 'STU-4412', 'name': 'Maya Thompson', 'grade': '2nd', 'reading_level': 'J', 'lexile_score': 420, 'primary_weakness': 'Phonemic Blending', 'assigned_group': 'GRP-B'}"
+              },
+              {
+                "tool_name": "search_curriculum_by_weakness",
+                "arguments": {
+                  "weakness_name": "Phonemic Blending",
+                  "level": "Z"
+                },
+                "response": "No targeted resources found for this combination."
+              },
+              {
+                "tool_name": "search_curriculum_by_weakness",
+                "arguments": {
+                  "weakness_name": "Phonemic Blending",
+                  "level": "J"
+                },
+                "response": "[{'id': 'RES-101', 'title': 'Fun with Blends: Digraphs', 'skill_focus': 'Phonemic Blending', 'target_level': 'J', 'resource_type': 'Interactive Slide'}]"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 0
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'id': 'STU-4412', 'name': 'Maya Thompson', 'grade': '2nd', 'reading_level': 'J', 'lexile_score': 420, 'primary_weakness': 'Phonemic Blending', 'assigned_group': 'GRP-B'}",
+          "action": "[search_curriculum_by_weakness(weakness_name=\"Phonemic Blending\", level=\"Z\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "No targeted resources found for this combination.",
+          "info": {
+            "agent_action": "[search_curriculum_by_weakness(weakness_name=\"Phonemic Blending\", level=\"Z\")]",
+            "tool_output": {
+              "tool_name": "search_curriculum_by_weakness",
+              "result": "No targeted resources found for this combination.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_student_profile",
+                "args": {
+                  "student_id": "STU-4412"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_curriculum_by_weakness",
+                "args": {
+                  "weakness_name": "Phonemic Blending",
+                  "level": "Z"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_curriculum_by_weakness",
+                "args": {
+                  "weakness_name": "Phonemic Blending",
+                  "level": "J"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_student_profile",
+                "arguments": {
+                  "student_id": "STU-4412"
+                },
+                "response": "{'id': 'STU-4412', 'name': 'Maya Thompson', 'grade': '2nd', 'reading_level': 'J', 'lexile_score': 420, 'primary_weakness': 'Phonemic Blending', 'assigned_group': 'GRP-B'}"
+              },
+              {
+                "tool_name": "search_curriculum_by_weakness",
+                "arguments": {
+                  "weakness_name": "Phonemic Blending",
+                  "level": "Z"
+                },
+                "response": "No targeted resources found for this combination."
+              },
+              {
+                "tool_name": "search_curriculum_by_weakness",
+                "arguments": {
+                  "weakness_name": "Phonemic Blending",
+                  "level": "J"
+                },
+                "response": "[{'id': 'RES-101', 'title': 'Fun with Blends: Digraphs', 'skill_focus': 'Phonemic Blending', 'target_level': 'J', 'resource_type': 'Interactive Slide'}]"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 0
+          }
+        },
+        {
+          "step": 2,
+          "observation": "No targeted resources found for this combination.",
+          "action": "[search_curriculum_by_weakness(weakness_name=\"Phonemic Blending\", level=\"J\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[search_curriculum_by_weakness(weakness_name=\"Phonemic Blending\", level=\"J\")]",
+            "tool_output": {
+              "tool_name": "search_curriculum_by_weakness",
+              "result": "[{'id': 'RES-101', 'title': 'Fun with Blends: Digraphs', 'skill_focus': 'Phonemic Blending', 'target_level': 'J', 'resource_type': 'Interactive Slide'}]",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_student_profile",
+                "args": {
+                  "student_id": "STU-4412"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_curriculum_by_weakness",
+                "args": {
+                  "weakness_name": "Phonemic Blending",
+                  "level": "Z"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_curriculum_by_weakness",
+                "args": {
+                  "weakness_name": "Phonemic Blending",
+                  "level": "J"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_student_profile",
+                "arguments": {
+                  "student_id": "STU-4412"
+                },
+                "response": "{'id': 'STU-4412', 'name': 'Maya Thompson', 'grade': '2nd', 'reading_level': 'J', 'lexile_score': 420, 'primary_weakness': 'Phonemic Blending', 'assigned_group': 'GRP-B'}"
+              },
+              {
+                "tool_name": "search_curriculum_by_weakness",
+                "arguments": {
+                  "weakness_name": "Phonemic Blending",
+                  "level": "Z"
+                },
+                "response": "No targeted resources found for this combination."
+              },
+              {
+                "tool_name": "search_curriculum_by_weakness",
+                "arguments": {
+                  "weakness_name": "Phonemic Blending",
+                  "level": "J"
+                },
+                "response": "[{'id': 'RES-101', 'title': 'Fun with Blends: Digraphs', 'skill_focus': 'Phonemic Blending', 'target_level': 'J', 'resource_type': 'Interactive Slide'}]"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 0
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 1,
+      "num_steps": 3,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0011",
+        "query_id": 1,
+        "instruction": "Please look up student STU-8801 and provide a full list of all the students who are assigned to the same reading group as them."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"get_student_profile\",\n    \"description\": \"Fetch a student's literacy assessment data, including reading level and identified learning weakness.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"student_id\": {\n          \"type\": \"string\",\n          \"description\": \"Unique student identifier (e.g., STU-4412).\"\n        }\n      },\n      \"required\": [\n        \"student_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"list_students_by_group\",\n    \"description\": \"Retrieve all students assigned to a specific intervention group.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"group_id\": {\n          \"type\": \"string\",\n          \"description\": \"The group identifier (e.g., GRP-B).\"\n        }\n      },\n      \"required\": [\n        \"group_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"search_curriculum_by_weakness\",\n    \"description\": \"Find instructional materials filtered by a specific literacy weakness and reading level.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"weakness_name\": {\n          \"type\": \"string\",\n          \"description\": \"The skill gap to address (e.g., 'Phonemic Blending').\"\n        },\n        \"level\": {\n          \"type\": \"string\",\n          \"description\": \"The reading level for the material (e.g., 'J').\"\n        }\n      },\n      \"required\": [\n        \"weakness_name\",\n        \"level\"\n      ]\n    }\n  }\n]\n\nUser query:\nPlease look up student STU-8801 and provide a full list of all the students who are assigned to the same reading group as them."
+        },
+        {
+          "role": "assistant",
+          "content": "[get_student_profile(student_id=\"STU-8801\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'id': 'STU-8801', 'name': 'Leo Garcia', 'grade': '2nd', 'reading_level': 'G', 'lexile_score': 280, 'primary_weakness': 'Sight Word Recognition', 'assigned_group': 'GRP-A'}"
+        },
+        {
+          "role": "assistant",
+          "content": "[list_students_by_group(group_id=\"GRP-99\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'count': 0, 'students': []}"
+        },
+        {
+          "role": "assistant",
+          "content": "[list_students_by_group(group_id=\"GRP-A\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"get_student_profile\",\n    \"description\": \"Fetch a student's literacy assessment data, including reading level and identified learning weakness.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"student_id\": {\n          \"type\": \"string\",\n          \"description\": \"Unique student identifier (e.g., STU-4412).\"\n        }\n      },\n      \"required\": [\n        \"student_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"list_students_by_group\",\n    \"description\": \"Retrieve all students assigned to a specific intervention group.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"group_id\": {\n          \"type\": \"string\",\n          \"description\": \"The group identifier (e.g., GRP-B).\"\n        }\n      },\n      \"required\": [\n        \"group_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"search_curriculum_by_weakness\",\n    \"description\": \"Find instructional materials filtered by a specific literacy weakness and reading level.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"weakness_name\": {\n          \"type\": \"string\",\n          \"description\": \"The skill gap to address (e.g., 'Phonemic Blending').\"\n        },\n        \"level\": {\n          \"type\": \"string\",\n          \"description\": \"The reading level for the material (e.g., 'J').\"\n        }\n      },\n      \"required\": [\n        \"weakness_name\",\n        \"level\"\n      ]\n    }\n  }\n]\n\nUser query:\nPlease look up student STU-8801 and provide a full list of all the students who are assigned to the same reading group as them.",
+          "action": "[get_student_profile(student_id=\"STU-8801\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'id': 'STU-8801', 'name': 'Leo Garcia', 'grade': '2nd', 'reading_level': 'G', 'lexile_score': 280, 'primary_weakness': 'Sight Word Recognition', 'assigned_group': 'GRP-A'}",
+          "info": {
+            "agent_action": "[get_student_profile(student_id=\"STU-8801\")]",
+            "tool_output": {
+              "tool_name": "get_student_profile",
+              "result": "{'id': 'STU-8801', 'name': 'Leo Garcia', 'grade': '2nd', 'reading_level': 'G', 'lexile_score': 280, 'primary_weakness': 'Sight Word Recognition', 'assigned_group': 'GRP-A'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_student_profile",
+                "args": {
+                  "student_id": "STU-8801"
+                },
+                "valid": true
+              },
+              {
+                "tool": "list_students_by_group",
+                "args": {
+                  "group_id": "GRP-99"
+                },
+                "valid": true
+              },
+              {
+                "tool": "list_students_by_group",
+                "args": {
+                  "group_id": "GRP-A"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_student_profile",
+                "arguments": {
+                  "student_id": "STU-8801"
+                },
+                "response": "{'id': 'STU-8801', 'name': 'Leo Garcia', 'grade': '2nd', 'reading_level': 'G', 'lexile_score': 280, 'primary_weakness': 'Sight Word Recognition', 'assigned_group': 'GRP-A'}"
+              },
+              {
+                "tool_name": "list_students_by_group",
+                "arguments": {
+                  "group_id": "GRP-99"
+                },
+                "response": "{'count': 0, 'students': []}"
+              },
+              {
+                "tool_name": "list_students_by_group",
+                "arguments": {
+                  "group_id": "GRP-A"
+                },
+                "response": "{'count': 1, 'students': [{'id': 'STU-8801', 'name': 'Leo Garcia', 'grade': '2nd', 'reading_level': 'G', 'lexile_score': 280, 'primary_weakness': 'Sight Word Recognition', 'assigned_group': 'GRP-A'}]}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 1
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'id': 'STU-8801', 'name': 'Leo Garcia', 'grade': '2nd', 'reading_level': 'G', 'lexile_score': 280, 'primary_weakness': 'Sight Word Recognition', 'assigned_group': 'GRP-A'}",
+          "action": "[list_students_by_group(group_id=\"GRP-99\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'count': 0, 'students': []}",
+          "info": {
+            "agent_action": "[list_students_by_group(group_id=\"GRP-99\")]",
+            "tool_output": {
+              "tool_name": "list_students_by_group",
+              "result": "{'count': 0, 'students': []}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_student_profile",
+                "args": {
+                  "student_id": "STU-8801"
+                },
+                "valid": true
+              },
+              {
+                "tool": "list_students_by_group",
+                "args": {
+                  "group_id": "GRP-99"
+                },
+                "valid": true
+              },
+              {
+                "tool": "list_students_by_group",
+                "args": {
+                  "group_id": "GRP-A"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_student_profile",
+                "arguments": {
+                  "student_id": "STU-8801"
+                },
+                "response": "{'id': 'STU-8801', 'name': 'Leo Garcia', 'grade': '2nd', 'reading_level': 'G', 'lexile_score': 280, 'primary_weakness': 'Sight Word Recognition', 'assigned_group': 'GRP-A'}"
+              },
+              {
+                "tool_name": "list_students_by_group",
+                "arguments": {
+                  "group_id": "GRP-99"
+                },
+                "response": "{'count': 0, 'students': []}"
+              },
+              {
+                "tool_name": "list_students_by_group",
+                "arguments": {
+                  "group_id": "GRP-A"
+                },
+                "response": "{'count': 1, 'students': [{'id': 'STU-8801', 'name': 'Leo Garcia', 'grade': '2nd', 'reading_level': 'G', 'lexile_score': 280, 'primary_weakness': 'Sight Word Recognition', 'assigned_group': 'GRP-A'}]}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 1
+          }
+        },
+        {
+          "step": 2,
+          "observation": "{'count': 0, 'students': []}",
+          "action": "[list_students_by_group(group_id=\"GRP-A\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[list_students_by_group(group_id=\"GRP-A\")]",
+            "tool_output": {
+              "tool_name": "list_students_by_group",
+              "result": "{'count': 1, 'students': [{'id': 'STU-8801', 'name': 'Leo Garcia', 'grade': '2nd', 'reading_level': 'G', 'lexile_score': 280, 'primary_weakness': 'Sight Word Recognition', 'assigned_group': 'GRP-A'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_student_profile",
+                "args": {
+                  "student_id": "STU-8801"
+                },
+                "valid": true
+              },
+              {
+                "tool": "list_students_by_group",
+                "args": {
+                  "group_id": "GRP-99"
+                },
+                "valid": true
+              },
+              {
+                "tool": "list_students_by_group",
+                "args": {
+                  "group_id": "GRP-A"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_student_profile",
+                "arguments": {
+                  "student_id": "STU-8801"
+                },
+                "response": "{'id': 'STU-8801', 'name': 'Leo Garcia', 'grade': '2nd', 'reading_level': 'G', 'lexile_score': 280, 'primary_weakness': 'Sight Word Recognition', 'assigned_group': 'GRP-A'}"
+              },
+              {
+                "tool_name": "list_students_by_group",
+                "arguments": {
+                  "group_id": "GRP-99"
+                },
+                "response": "{'count': 0, 'students': []}"
+              },
+              {
+                "tool_name": "list_students_by_group",
+                "arguments": {
+                  "group_id": "GRP-A"
+                },
+                "response": "{'count': 1, 'students': [{'id': 'STU-8801', 'name': 'Leo Garcia', 'grade': '2nd', 'reading_level': 'G', 'lexile_score': 280, 'primary_weakness': 'Sight Word Recognition', 'assigned_group': 'GRP-A'}]}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 1
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 2,
+      "num_steps": 3,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0011",
+        "query_id": 2,
+        "instruction": "Find some targeted curriculum materials for student STU-2290 based on the specific literacy weakness and reading level listed in their profile."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"get_student_profile\",\n    \"description\": \"Fetch a student's literacy assessment data, including reading level and identified learning weakness.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"student_id\": {\n          \"type\": \"string\",\n          \"description\": \"Unique student identifier (e.g., STU-4412).\"\n        }\n      },\n      \"required\": [\n        \"student_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"list_students_by_group\",\n    \"description\": \"Retrieve all students assigned to a specific intervention group.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"group_id\": {\n          \"type\": \"string\",\n          \"description\": \"The group identifier (e.g., GRP-B).\"\n        }\n      },\n      \"required\": [\n        \"group_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"search_curriculum_by_weakness\",\n    \"description\": \"Find instructional materials filtered by a specific literacy weakness and reading level.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"weakness_name\": {\n          \"type\": \"string\",\n          \"description\": \"The skill gap to address (e.g., 'Phonemic Blending').\"\n        },\n        \"level\": {\n          \"type\": \"string\",\n          \"description\": \"The reading level for the material (e.g., 'J').\"\n        }\n      },\n      \"required\": [\n        \"weakness_name\",\n        \"level\"\n      ]\n    }\n  }\n]\n\nUser query:\nFind some targeted curriculum materials for student STU-2290 based on the specific literacy weakness and reading level listed in their profile."
+        },
+        {
+          "role": "assistant",
+          "content": "[get_student_profile(student_id=\"STU-2290\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'id': 'STU-2290', 'name': 'Sarah Jenkins', 'grade': '2nd', 'reading_level': 'L', 'lexile_score': 550, 'primary_weakness': 'Reading Fluency', 'assigned_group': 'GRP-C'}"
+        },
+        {
+          "role": "assistant",
+          "content": "[search_curriculum_by_weakness(weakness_name=\"Fluency\", level=\"L\")]"
+        },
+        {
+          "role": "user",
+          "content": "No targeted resources found for this combination."
+        },
+        {
+          "role": "assistant",
+          "content": "[search_curriculum_by_weakness(weakness_name=\"Reading Fluency\", level=\"L\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"get_student_profile\",\n    \"description\": \"Fetch a student's literacy assessment data, including reading level and identified learning weakness.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"student_id\": {\n          \"type\": \"string\",\n          \"description\": \"Unique student identifier (e.g., STU-4412).\"\n        }\n      },\n      \"required\": [\n        \"student_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"list_students_by_group\",\n    \"description\": \"Retrieve all students assigned to a specific intervention group.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"group_id\": {\n          \"type\": \"string\",\n          \"description\": \"The group identifier (e.g., GRP-B).\"\n        }\n      },\n      \"required\": [\n        \"group_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"search_curriculum_by_weakness\",\n    \"description\": \"Find instructional materials filtered by a specific literacy weakness and reading level.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"weakness_name\": {\n          \"type\": \"string\",\n          \"description\": \"The skill gap to address (e.g., 'Phonemic Blending').\"\n        },\n        \"level\": {\n          \"type\": \"string\",\n          \"description\": \"The reading level for the material (e.g., 'J').\"\n        }\n      },\n      \"required\": [\n        \"weakness_name\",\n        \"level\"\n      ]\n    }\n  }\n]\n\nUser query:\nFind some targeted curriculum materials for student STU-2290 based on the specific literacy weakness and reading level listed in their profile.",
+          "action": "[get_student_profile(student_id=\"STU-2290\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'id': 'STU-2290', 'name': 'Sarah Jenkins', 'grade': '2nd', 'reading_level': 'L', 'lexile_score': 550, 'primary_weakness': 'Reading Fluency', 'assigned_group': 'GRP-C'}",
+          "info": {
+            "agent_action": "[get_student_profile(student_id=\"STU-2290\")]",
+            "tool_output": {
+              "tool_name": "get_student_profile",
+              "result": "{'id': 'STU-2290', 'name': 'Sarah Jenkins', 'grade': '2nd', 'reading_level': 'L', 'lexile_score': 550, 'primary_weakness': 'Reading Fluency', 'assigned_group': 'GRP-C'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_student_profile",
+                "args": {
+                  "student_id": "STU-2290"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_curriculum_by_weakness",
+                "args": {
+                  "weakness_name": "Fluency",
+                  "level": "L"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_curriculum_by_weakness",
+                "args": {
+                  "weakness_name": "Reading Fluency",
+                  "level": "L"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_student_profile",
+                "arguments": {
+                  "student_id": "STU-2290"
+                },
+                "response": "{'id': 'STU-2290', 'name': 'Sarah Jenkins', 'grade': '2nd', 'reading_level': 'L', 'lexile_score': 550, 'primary_weakness': 'Reading Fluency', 'assigned_group': 'GRP-C'}"
+              },
+              {
+                "tool_name": "search_curriculum_by_weakness",
+                "arguments": {
+                  "weakness_name": "Fluency",
+                  "level": "L"
+                },
+                "response": "No targeted resources found for this combination."
+              },
+              {
+                "tool_name": "search_curriculum_by_weakness",
+                "arguments": {
+                  "weakness_name": "Reading Fluency",
+                  "level": "L"
+                },
+                "response": "[{'id': 'RES-103', 'title': 'Speed Reading: Animal Passages', 'skill_focus': 'Reading Fluency', 'target_level': 'L', 'resource_type': 'Timed Reading'}]"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 2
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'id': 'STU-2290', 'name': 'Sarah Jenkins', 'grade': '2nd', 'reading_level': 'L', 'lexile_score': 550, 'primary_weakness': 'Reading Fluency', 'assigned_group': 'GRP-C'}",
+          "action": "[search_curriculum_by_weakness(weakness_name=\"Fluency\", level=\"L\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "No targeted resources found for this combination.",
+          "info": {
+            "agent_action": "[search_curriculum_by_weakness(weakness_name=\"Fluency\", level=\"L\")]",
+            "tool_output": {
+              "tool_name": "search_curriculum_by_weakness",
+              "result": "No targeted resources found for this combination.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_student_profile",
+                "args": {
+                  "student_id": "STU-2290"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_curriculum_by_weakness",
+                "args": {
+                  "weakness_name": "Fluency",
+                  "level": "L"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_curriculum_by_weakness",
+                "args": {
+                  "weakness_name": "Reading Fluency",
+                  "level": "L"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_student_profile",
+                "arguments": {
+                  "student_id": "STU-2290"
+                },
+                "response": "{'id': 'STU-2290', 'name': 'Sarah Jenkins', 'grade': '2nd', 'reading_level': 'L', 'lexile_score': 550, 'primary_weakness': 'Reading Fluency', 'assigned_group': 'GRP-C'}"
+              },
+              {
+                "tool_name": "search_curriculum_by_weakness",
+                "arguments": {
+                  "weakness_name": "Fluency",
+                  "level": "L"
+                },
+                "response": "No targeted resources found for this combination."
+              },
+              {
+                "tool_name": "search_curriculum_by_weakness",
+                "arguments": {
+                  "weakness_name": "Reading Fluency",
+                  "level": "L"
+                },
+                "response": "[{'id': 'RES-103', 'title': 'Speed Reading: Animal Passages', 'skill_focus': 'Reading Fluency', 'target_level': 'L', 'resource_type': 'Timed Reading'}]"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 2
+          }
+        },
+        {
+          "step": 2,
+          "observation": "No targeted resources found for this combination.",
+          "action": "[search_curriculum_by_weakness(weakness_name=\"Reading Fluency\", level=\"L\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[search_curriculum_by_weakness(weakness_name=\"Reading Fluency\", level=\"L\")]",
+            "tool_output": {
+              "tool_name": "search_curriculum_by_weakness",
+              "result": "[{'id': 'RES-103', 'title': 'Speed Reading: Animal Passages', 'skill_focus': 'Reading Fluency', 'target_level': 'L', 'resource_type': 'Timed Reading'}]",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_student_profile",
+                "args": {
+                  "student_id": "STU-2290"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_curriculum_by_weakness",
+                "args": {
+                  "weakness_name": "Fluency",
+                  "level": "L"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_curriculum_by_weakness",
+                "args": {
+                  "weakness_name": "Reading Fluency",
+                  "level": "L"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_student_profile",
+                "arguments": {
+                  "student_id": "STU-2290"
+                },
+                "response": "{'id': 'STU-2290', 'name': 'Sarah Jenkins', 'grade': '2nd', 'reading_level': 'L', 'lexile_score': 550, 'primary_weakness': 'Reading Fluency', 'assigned_group': 'GRP-C'}"
+              },
+              {
+                "tool_name": "search_curriculum_by_weakness",
+                "arguments": {
+                  "weakness_name": "Fluency",
+                  "level": "L"
+                },
+                "response": "No targeted resources found for this combination."
+              },
+              {
+                "tool_name": "search_curriculum_by_weakness",
+                "arguments": {
+                  "weakness_name": "Reading Fluency",
+                  "level": "L"
+                },
+                "response": "[{'id': 'RES-103', 'title': 'Speed Reading: Animal Passages', 'skill_focus': 'Reading Fluency', 'target_level': 'L', 'resource_type': 'Timed Reading'}]"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 2
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 3,
+      "num_steps": 4,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0011",
+        "query_id": 3,
+        "instruction": "Can you retrieve the profile for student STU-3315 and then search for curriculum resources that address their primary weakness at their current reading level?"
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"get_student_profile\",\n    \"description\": \"Fetch a student's literacy assessment data, including reading level and identified learning weakness.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"student_id\": {\n          \"type\": \"string\",\n          \"description\": \"Unique student identifier (e.g., STU-4412).\"\n        }\n      },\n      \"required\": [\n        \"student_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"list_students_by_group\",\n    \"description\": \"Retrieve all students assigned to a specific intervention group.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"group_id\": {\n          \"type\": \"string\",\n          \"description\": \"The group identifier (e.g., GRP-B).\"\n        }\n      },\n      \"required\": [\n        \"group_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"search_curriculum_by_weakness\",\n    \"description\": \"Find instructional materials filtered by a specific literacy weakness and reading level.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"weakness_name\": {\n          \"type\": \"string\",\n          \"description\": \"The skill gap to address (e.g., 'Phonemic Blending').\"\n        },\n        \"level\": {\n          \"type\": \"string\",\n          \"description\": \"The reading level for the material (e.g., 'J').\"\n        }\n      },\n      \"required\": [\n        \"weakness_name\",\n        \"level\"\n      ]\n    }\n  }\n]\n\nUser query:\nCan you retrieve the profile for student STU-3315 and then search for curriculum resources that address their primary weakness at their current reading level?"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_student_profile(student_id=\"STU-3315\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'id': 'STU-3315', 'name': 'Kevin Zhao', 'grade': '2nd', 'reading_level': 'H', 'lexile_score': 340, 'primary_weakness': 'Phonemic Blending', 'assigned_group': 'GRP-B'}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_student_profile(student_id=\"STU-0000\")]"
+        },
+        {
+          "role": "user",
+          "content": "Error: Student record not found."
+        },
+        {
+          "role": "assistant",
+          "content": "[get_student_profile(student_id=\"STU-0000\")]"
+        },
+        {
+          "role": "user",
+          "content": "Error: Student record not found."
+        },
+        {
+          "role": "assistant",
+          "content": "[search_curriculum_by_weakness(weakness_name=\"Phonemic Blending\", level=\"H\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"get_student_profile\",\n    \"description\": \"Fetch a student's literacy assessment data, including reading level and identified learning weakness.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"student_id\": {\n          \"type\": \"string\",\n          \"description\": \"Unique student identifier (e.g., STU-4412).\"\n        }\n      },\n      \"required\": [\n        \"student_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"list_students_by_group\",\n    \"description\": \"Retrieve all students assigned to a specific intervention group.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"group_id\": {\n          \"type\": \"string\",\n          \"description\": \"The group identifier (e.g., GRP-B).\"\n        }\n      },\n      \"required\": [\n        \"group_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"search_curriculum_by_weakness\",\n    \"description\": \"Find instructional materials filtered by a specific literacy weakness and reading level.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"weakness_name\": {\n          \"type\": \"string\",\n          \"description\": \"The skill gap to address (e.g., 'Phonemic Blending').\"\n        },\n        \"level\": {\n          \"type\": \"string\",\n          \"description\": \"The reading level for the material (e.g., 'J').\"\n        }\n      },\n      \"required\": [\n        \"weakness_name\",\n        \"level\"\n      ]\n    }\n  }\n]\n\nUser query:\nCan you retrieve the profile for student STU-3315 and then search for curriculum resources that address their primary weakness at their current reading level?",
+          "action": "[get_student_profile(student_id=\"STU-3315\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'id': 'STU-3315', 'name': 'Kevin Zhao', 'grade': '2nd', 'reading_level': 'H', 'lexile_score': 340, 'primary_weakness': 'Phonemic Blending', 'assigned_group': 'GRP-B'}",
+          "info": {
+            "agent_action": "[get_student_profile(student_id=\"STU-3315\")]",
+            "tool_output": {
+              "tool_name": "get_student_profile",
+              "result": "{'id': 'STU-3315', 'name': 'Kevin Zhao', 'grade': '2nd', 'reading_level': 'H', 'lexile_score': 340, 'primary_weakness': 'Phonemic Blending', 'assigned_group': 'GRP-B'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_student_profile",
+                "args": {
+                  "student_id": "STU-3315"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_student_profile",
+                "args": {
+                  "student_id": "STU-0000"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_student_profile",
+                "args": {
+                  "student_id": "STU-0000"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_curriculum_by_weakness",
+                "args": {
+                  "weakness_name": "Phonemic Blending",
+                  "level": "H"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_student_profile",
+                "arguments": {
+                  "student_id": "STU-3315"
+                },
+                "response": "{'id': 'STU-3315', 'name': 'Kevin Zhao', 'grade': '2nd', 'reading_level': 'H', 'lexile_score': 340, 'primary_weakness': 'Phonemic Blending', 'assigned_group': 'GRP-B'}"
+              },
+              {
+                "tool_name": "get_student_profile",
+                "arguments": {
+                  "student_id": "STU-0000"
+                },
+                "response": "Error: Student record not found."
+              },
+              {
+                "tool_name": "search_curriculum_by_weakness",
+                "arguments": {
+                  "weakness_name": "Phonemic Blending",
+                  "level": "H"
+                },
+                "response": "[{'id': 'RES-104', 'title': 'Word Ladder Mastery', 'skill_focus': 'Phonemic Blending', 'target_level': 'H', 'resource_type': 'Worksheet'}]"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 3
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'id': 'STU-3315', 'name': 'Kevin Zhao', 'grade': '2nd', 'reading_level': 'H', 'lexile_score': 340, 'primary_weakness': 'Phonemic Blending', 'assigned_group': 'GRP-B'}",
+          "action": "[get_student_profile(student_id=\"STU-0000\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "Error: Student record not found.",
+          "info": {
+            "agent_action": "[get_student_profile(student_id=\"STU-0000\")]",
+            "tool_output": {
+              "tool_name": "get_student_profile",
+              "result": "Error: Student record not found.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_student_profile",
+                "args": {
+                  "student_id": "STU-3315"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_student_profile",
+                "args": {
+                  "student_id": "STU-0000"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_student_profile",
+                "args": {
+                  "student_id": "STU-0000"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_curriculum_by_weakness",
+                "args": {
+                  "weakness_name": "Phonemic Blending",
+                  "level": "H"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_student_profile",
+                "arguments": {
+                  "student_id": "STU-3315"
+                },
+                "response": "{'id': 'STU-3315', 'name': 'Kevin Zhao', 'grade': '2nd', 'reading_level': 'H', 'lexile_score': 340, 'primary_weakness': 'Phonemic Blending', 'assigned_group': 'GRP-B'}"
+              },
+              {
+                "tool_name": "get_student_profile",
+                "arguments": {
+                  "student_id": "STU-0000"
+                },
+                "response": "Error: Student record not found."
+              },
+              {
+                "tool_name": "search_curriculum_by_weakness",
+                "arguments": {
+                  "weakness_name": "Phonemic Blending",
+                  "level": "H"
+                },
+                "response": "[{'id': 'RES-104', 'title': 'Word Ladder Mastery', 'skill_focus': 'Phonemic Blending', 'target_level': 'H', 'resource_type': 'Worksheet'}]"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 3
+          }
+        },
+        {
+          "step": 2,
+          "observation": "Error: Student record not found.",
+          "action": "[get_student_profile(student_id=\"STU-0000\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "Error: Student record not found.",
+          "info": {
+            "agent_action": "[get_student_profile(student_id=\"STU-0000\")]",
+            "tool_output": {
+              "tool_name": "get_student_profile",
+              "result": "Error: Student record not found.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_student_profile",
+                "args": {
+                  "student_id": "STU-3315"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_student_profile",
+                "args": {
+                  "student_id": "STU-0000"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_student_profile",
+                "args": {
+                  "student_id": "STU-0000"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_curriculum_by_weakness",
+                "args": {
+                  "weakness_name": "Phonemic Blending",
+                  "level": "H"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_student_profile",
+                "arguments": {
+                  "student_id": "STU-3315"
+                },
+                "response": "{'id': 'STU-3315', 'name': 'Kevin Zhao', 'grade': '2nd', 'reading_level': 'H', 'lexile_score': 340, 'primary_weakness': 'Phonemic Blending', 'assigned_group': 'GRP-B'}"
+              },
+              {
+                "tool_name": "get_student_profile",
+                "arguments": {
+                  "student_id": "STU-0000"
+                },
+                "response": "Error: Student record not found."
+              },
+              {
+                "tool_name": "search_curriculum_by_weakness",
+                "arguments": {
+                  "weakness_name": "Phonemic Blending",
+                  "level": "H"
+                },
+                "response": "[{'id': 'RES-104', 'title': 'Word Ladder Mastery', 'skill_focus': 'Phonemic Blending', 'target_level': 'H', 'resource_type': 'Worksheet'}]"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 3
+          }
+        },
+        {
+          "step": 3,
+          "observation": "Error: Student record not found.",
+          "action": "[search_curriculum_by_weakness(weakness_name=\"Phonemic Blending\", level=\"H\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[search_curriculum_by_weakness(weakness_name=\"Phonemic Blending\", level=\"H\")]",
+            "tool_output": {
+              "tool_name": "search_curriculum_by_weakness",
+              "result": "[{'id': 'RES-104', 'title': 'Word Ladder Mastery', 'skill_focus': 'Phonemic Blending', 'target_level': 'H', 'resource_type': 'Worksheet'}]",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_student_profile",
+                "args": {
+                  "student_id": "STU-3315"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_student_profile",
+                "args": {
+                  "student_id": "STU-0000"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_student_profile",
+                "args": {
+                  "student_id": "STU-0000"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_curriculum_by_weakness",
+                "args": {
+                  "weakness_name": "Phonemic Blending",
+                  "level": "H"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_student_profile",
+                "arguments": {
+                  "student_id": "STU-3315"
+                },
+                "response": "{'id': 'STU-3315', 'name': 'Kevin Zhao', 'grade': '2nd', 'reading_level': 'H', 'lexile_score': 340, 'primary_weakness': 'Phonemic Blending', 'assigned_group': 'GRP-B'}"
+              },
+              {
+                "tool_name": "get_student_profile",
+                "arguments": {
+                  "student_id": "STU-0000"
+                },
+                "response": "Error: Student record not found."
+              },
+              {
+                "tool_name": "search_curriculum_by_weakness",
+                "arguments": {
+                  "weakness_name": "Phonemic Blending",
+                  "level": "H"
+                },
+                "response": "[{'id': 'RES-104', 'title': 'Word Ladder Mastery', 'skill_focus': 'Phonemic Blending', 'target_level': 'H', 'resource_type': 'Worksheet'}]"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 3
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 4,
+      "num_steps": 3,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0011",
+        "query_id": 4,
+        "instruction": "First, look up student STU-5567 and try to find curriculum resources for their weakness and reading level. If no specific resources are found, please list all students who are in the same group as STU-5567."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"get_student_profile\",\n    \"description\": \"Fetch a student's literacy assessment data, including reading level and identified learning weakness.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"student_id\": {\n          \"type\": \"string\",\n          \"description\": \"Unique student identifier (e.g., STU-4412).\"\n        }\n      },\n      \"required\": [\n        \"student_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"list_students_by_group\",\n    \"description\": \"Retrieve all students assigned to a specific intervention group.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"group_id\": {\n          \"type\": \"string\",\n          \"description\": \"The group identifier (e.g., GRP-B).\"\n        }\n      },\n      \"required\": [\n        \"group_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"search_curriculum_by_weakness\",\n    \"description\": \"Find instructional materials filtered by a specific literacy weakness and reading level.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"weakness_name\": {\n          \"type\": \"string\",\n          \"description\": \"The skill gap to address (e.g., 'Phonemic Blending').\"\n        },\n        \"level\": {\n          \"type\": \"string\",\n          \"description\": \"The reading level for the material (e.g., 'J').\"\n        }\n      },\n      \"required\": [\n        \"weakness_name\",\n        \"level\"\n      ]\n    }\n  }\n]\n\nUser query:\nFirst, look up student STU-5567 and try to find curriculum resources for their weakness and reading level. If no specific resources are found, please list all students who are in the same group as STU-5567."
+        },
+        {
+          "role": "assistant",
+          "content": "[get_student_profile(student_id=\"STU-5567\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'id': 'STU-5567', 'name': 'Aisha Khan', 'grade': '2nd', 'reading_level': 'M', 'lexile_score': 610, 'primary_weakness': 'Inference', 'assigned_group': 'GRP-C'}"
+        },
+        {
+          "role": "assistant",
+          "content": "[search_curriculum_by_weakness(weakness_name=\"Inference\", level=\"M\")]"
+        },
+        {
+          "role": "user",
+          "content": "No targeted resources found for this combination."
+        },
+        {
+          "role": "assistant",
+          "content": "[list_students_by_group(group_id=\"GRP-C\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"get_student_profile\",\n    \"description\": \"Fetch a student's literacy assessment data, including reading level and identified learning weakness.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"student_id\": {\n          \"type\": \"string\",\n          \"description\": \"Unique student identifier (e.g., STU-4412).\"\n        }\n      },\n      \"required\": [\n        \"student_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"list_students_by_group\",\n    \"description\": \"Retrieve all students assigned to a specific intervention group.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"group_id\": {\n          \"type\": \"string\",\n          \"description\": \"The group identifier (e.g., GRP-B).\"\n        }\n      },\n      \"required\": [\n        \"group_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"search_curriculum_by_weakness\",\n    \"description\": \"Find instructional materials filtered by a specific literacy weakness and reading level.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"weakness_name\": {\n          \"type\": \"string\",\n          \"description\": \"The skill gap to address (e.g., 'Phonemic Blending').\"\n        },\n        \"level\": {\n          \"type\": \"string\",\n          \"description\": \"The reading level for the material (e.g., 'J').\"\n        }\n      },\n      \"required\": [\n        \"weakness_name\",\n        \"level\"\n      ]\n    }\n  }\n]\n\nUser query:\nFirst, look up student STU-5567 and try to find curriculum resources for their weakness and reading level. If no specific resources are found, please list all students who are in the same group as STU-5567.",
+          "action": "[get_student_profile(student_id=\"STU-5567\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'id': 'STU-5567', 'name': 'Aisha Khan', 'grade': '2nd', 'reading_level': 'M', 'lexile_score': 610, 'primary_weakness': 'Inference', 'assigned_group': 'GRP-C'}",
+          "info": {
+            "agent_action": "[get_student_profile(student_id=\"STU-5567\")]",
+            "tool_output": {
+              "tool_name": "get_student_profile",
+              "result": "{'id': 'STU-5567', 'name': 'Aisha Khan', 'grade': '2nd', 'reading_level': 'M', 'lexile_score': 610, 'primary_weakness': 'Inference', 'assigned_group': 'GRP-C'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_student_profile",
+                "args": {
+                  "student_id": "STU-5567"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_curriculum_by_weakness",
+                "args": {
+                  "weakness_name": "Inference",
+                  "level": "M"
+                },
+                "valid": true
+              },
+              {
+                "tool": "list_students_by_group",
+                "args": {
+                  "group_id": "GRP-C"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_student_profile",
+                "arguments": {
+                  "student_id": "STU-5567"
+                },
+                "response": "{'id': 'STU-5567', 'name': 'Aisha Khan', 'grade': '2nd', 'reading_level': 'M', 'lexile_score': 610, 'primary_weakness': 'Inference', 'assigned_group': 'GRP-C'}"
+              },
+              {
+                "tool_name": "search_curriculum_by_weakness",
+                "arguments": {
+                  "weakness_name": "Inference",
+                  "level": "M"
+                },
+                "response": "No targeted resources found for this combination."
+              },
+              {
+                "tool_name": "list_students_by_group",
+                "arguments": {
+                  "group_id": "GRP-C"
+                },
+                "response": "{'count': 2, 'students': [{'id': 'STU-2290', 'name': 'Sarah Jenkins', 'grade': '2nd', 'reading_level': 'L', 'lexile_score': 550, 'primary_weakness': 'Reading Fluency', 'assigned_group': 'GRP-C'}, {'id': 'STU-5567', 'name': 'Aisha Khan', 'grade': '2nd', 'reading_level': 'M', 'lexile_score': 610, 'primary_weakness': 'Inference', 'assigned_group': 'GRP-C'}]}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 4
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'id': 'STU-5567', 'name': 'Aisha Khan', 'grade': '2nd', 'reading_level': 'M', 'lexile_score': 610, 'primary_weakness': 'Inference', 'assigned_group': 'GRP-C'}",
+          "action": "[search_curriculum_by_weakness(weakness_name=\"Inference\", level=\"M\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "No targeted resources found for this combination.",
+          "info": {
+            "agent_action": "[search_curriculum_by_weakness(weakness_name=\"Inference\", level=\"M\")]",
+            "tool_output": {
+              "tool_name": "search_curriculum_by_weakness",
+              "result": "No targeted resources found for this combination.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_student_profile",
+                "args": {
+                  "student_id": "STU-5567"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_curriculum_by_weakness",
+                "args": {
+                  "weakness_name": "Inference",
+                  "level": "M"
+                },
+                "valid": true
+              },
+              {
+                "tool": "list_students_by_group",
+                "args": {
+                  "group_id": "GRP-C"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_student_profile",
+                "arguments": {
+                  "student_id": "STU-5567"
+                },
+                "response": "{'id': 'STU-5567', 'name': 'Aisha Khan', 'grade': '2nd', 'reading_level': 'M', 'lexile_score': 610, 'primary_weakness': 'Inference', 'assigned_group': 'GRP-C'}"
+              },
+              {
+                "tool_name": "search_curriculum_by_weakness",
+                "arguments": {
+                  "weakness_name": "Inference",
+                  "level": "M"
+                },
+                "response": "No targeted resources found for this combination."
+              },
+              {
+                "tool_name": "list_students_by_group",
+                "arguments": {
+                  "group_id": "GRP-C"
+                },
+                "response": "{'count': 2, 'students': [{'id': 'STU-2290', 'name': 'Sarah Jenkins', 'grade': '2nd', 'reading_level': 'L', 'lexile_score': 550, 'primary_weakness': 'Reading Fluency', 'assigned_group': 'GRP-C'}, {'id': 'STU-5567', 'name': 'Aisha Khan', 'grade': '2nd', 'reading_level': 'M', 'lexile_score': 610, 'primary_weakness': 'Inference', 'assigned_group': 'GRP-C'}]}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 4
+          }
+        },
+        {
+          "step": 2,
+          "observation": "No targeted resources found for this combination.",
+          "action": "[list_students_by_group(group_id=\"GRP-C\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[list_students_by_group(group_id=\"GRP-C\")]",
+            "tool_output": {
+              "tool_name": "list_students_by_group",
+              "result": "{'count': 2, 'students': [{'id': 'STU-2290', 'name': 'Sarah Jenkins', 'grade': '2nd', 'reading_level': 'L', 'lexile_score': 550, 'primary_weakness': 'Reading Fluency', 'assigned_group': 'GRP-C'}, {'id': 'STU-5567', 'name': 'Aisha Khan', 'grade': '2nd', 'reading_level': 'M', 'lexile_score': 610, 'primary_weakness': 'Inference', 'assigned_group': 'GRP-C'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_student_profile",
+                "args": {
+                  "student_id": "STU-5567"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_curriculum_by_weakness",
+                "args": {
+                  "weakness_name": "Inference",
+                  "level": "M"
+                },
+                "valid": true
+              },
+              {
+                "tool": "list_students_by_group",
+                "args": {
+                  "group_id": "GRP-C"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_student_profile",
+                "arguments": {
+                  "student_id": "STU-5567"
+                },
+                "response": "{'id': 'STU-5567', 'name': 'Aisha Khan', 'grade': '2nd', 'reading_level': 'M', 'lexile_score': 610, 'primary_weakness': 'Inference', 'assigned_group': 'GRP-C'}"
+              },
+              {
+                "tool_name": "search_curriculum_by_weakness",
+                "arguments": {
+                  "weakness_name": "Inference",
+                  "level": "M"
+                },
+                "response": "No targeted resources found for this combination."
+              },
+              {
+                "tool_name": "list_students_by_group",
+                "arguments": {
+                  "group_id": "GRP-C"
+                },
+                "response": "{'count': 2, 'students': [{'id': 'STU-2290', 'name': 'Sarah Jenkins', 'grade': '2nd', 'reading_level': 'L', 'lexile_score': 550, 'primary_weakness': 'Reading Fluency', 'assigned_group': 'GRP-C'}, {'id': 'STU-5567', 'name': 'Aisha Khan', 'grade': '2nd', 'reading_level': 'M', 'lexile_score': 610, 'primary_weakness': 'Inference', 'assigned_group': 'GRP-C'}]}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 4
+          }
+        }
+      ],
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "I want to research the social movement focused on Racial Equality. Could you find that movement, list its notable songs, and then provide more details about the artist who performed 'A Change Is Gonna Come'?",
+    "skill_path": [
+      "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "Which movement focuses on Labor Rights? Please find the songs associated with it and tell me about the activist contributions of the artist behind 'De Colores'.",
+    "skill_path": [
+      "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "Please look up the songs for the movement MOV-SA-APA and give me the artist details for those involved.",
+    "skill_path": [
+      "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "Find the movement centered on Environmental Equity and provide a list of protest songs that represent it.",
+    "skill_path": [
+      "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 4,
+    "instruction": "Can you get the songs for movement MOV-US-CRM and then provide the biographical details and activism for the artists of those songs?",
+    "skill_path": [
+      "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  }
+]

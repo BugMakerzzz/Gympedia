@@ -1,0 +1,57 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "Please look up the student profile for STU-4021, find some reading lessons for their grade level, and then show me the vocabulary words for the 'Busy Ant Colony' lesson.",
+    "skill_path": [
+      "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "I need to check the curriculum for STU-4022. Find available lessons for his grade and get the vocabulary list for the Moon Mission lesson.",
+    "skill_path": [
+      "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "Check the student record for STU-4023 to see what grade they are in, search for lessons for that grade, and then list the vocabulary for the pond lesson.",
+    "skill_path": [
+      "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "Access the profile for STU-4024 and find lessons suited for their grade. I specifically want to see the vocabulary for the Weather Wonders lesson.",
+    "skill_path": [
+      "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 4,
+    "instruction": "Find out what grade STU-4025 is in and look for lessons for that level. I'd like to see the vocabulary words for 'The Legend of the Great Oak'.",
+    "skill_path": [
+      "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  }
+]

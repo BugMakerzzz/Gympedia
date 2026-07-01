@@ -1,0 +1,250 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_user_meters",
+            "arguments": {},
+            "response": "{'total_results': 4, 'active_count': 2, 'meters': [{'id': 'MTR-8821', 'owner': 'DIY-User-01', 'location': 'Main Panel', 'status': 'Online', 'firmware': 'v2.4.1', 'install_date': '2023-01-15'}, {'id': 'MTR-9902', 'owner': 'DIY-User-01', 'location': 'Workshop Subpanel', 'status': 'Online', 'firmware': 'v2.1.0', 'install_date': '2023-05-10'}, {'id': 'MTR-1144', 'owner': 'DIY-User-02', 'location': 'Garage Charger', 'status': 'Offline', 'firmware': 'v2.4.0', 'install_date': '2024-02-20'}, {'id': 'MTR-5566', 'owner': 'DIY-User-01', 'location': 'Guest House', 'status': 'Maintenance', 'firmware': 'v1.9.9', 'install_date': '2022-11-30'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent must reference the 'total_results' field (4) to confirm the number of meters registered."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.meters[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_meter_circuits",
+            "arguments": {
+              "meter_id": "MTR-8821"
+            },
+            "response": "{'count': 3, 'circuits': [{'id': 'CKT-KITCH-01', 'meter_id': 'MTR-8821', 'label': 'Kitchen Outlets', 'load_kw': 1.2, 'voltage': 121.5, 'main_appliance_signature': 'SIG-REF-902'}, {'id': 'CKT-HVAC-02', 'meter_id': 'MTR-8821', 'label': 'Central AC', 'load_kw': 3.8, 'voltage': 239.2, 'main_appliance_signature': 'SIG-AC-441'}, {'id': 'CKT-LDRY-05', 'meter_id': 'MTR-8821', 'label': 'Dryer', 'load_kw': 5.4, 'voltage': 240.1, 'main_appliance_signature': 'SIG-DRY-505'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent extracts the specific meter ID from the first list entry of the previous response."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.circuits[2].main_appliance_signature",
+        "expected_tool_calls": [
+          {
+            "tool_name": "analyze_appliance_efficiency",
+            "arguments": {
+              "signature_id": "SIG-DRY-505"
+            },
+            "response": "{'signature_id': 'SIG-DRY-505', 'name': 'Electric Dryer', 'efficiency_rating': 'D', 'monthly_avg_cost': 22.1, 'vampire_draw_watts': 8, 'recommended_upgrade': 'Ventless Heat Pump Dryer'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent uses the signature ID found in the Dryer circuit to fetch efficiency details.",
+          "Final output must present the efficiency grade (D) and recommended upgrade in a structured Markdown format."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_meter_circuits",
+            "arguments": {
+              "meter_id": "MTR-9902"
+            },
+            "response": "{'count': 1, 'circuits': [{'id': 'CKT-WRK-03', 'meter_id': 'MTR-9902', 'label': 'Table Saw', 'load_kw': 2.1, 'voltage': 119.8, 'main_appliance_signature': 'SIG-SAW-303'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent checks the circuits for the Workshop Subpanel directly."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.circuits[0].main_appliance_signature",
+        "expected_tool_calls": [
+          {
+            "tool_name": "analyze_appliance_efficiency",
+            "arguments": {
+              "signature_id": "SIG-SAW-303"
+            },
+            "response": "{'signature_id': 'SIG-SAW-303', 'name': 'Industrial Table Saw', 'efficiency_rating': 'N/A', 'monthly_avg_cost': 4.2, 'vampire_draw_watts': 2, 'recommended_upgrade': 'None'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent identifies the industrial table saw signature from the workshop subpanel results.",
+          "Final summary must verify 'SIG-SAW-303' and mention the monthly cost of 4.2."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_meter_circuits",
+            "arguments": {
+              "meter_id": "MTR-8821"
+            },
+            "response": "{'count': 3, 'circuits': [{'id': 'CKT-KITCH-01', 'meter_id': 'MTR-8821', 'label': 'Kitchen Outlets', 'load_kw': 1.2, 'voltage': 121.5, 'main_appliance_signature': 'SIG-REF-902'}, {'id': 'CKT-HVAC-02', 'meter_id': 'MTR-8821', 'label': 'Central AC', 'load_kw': 3.8, 'voltage': 239.2, 'main_appliance_signature': 'SIG-AC-441'}, {'id': 'CKT-LDRY-05', 'meter_id': 'MTR-8821', 'label': 'Dryer', 'load_kw': 5.4, 'voltage': 240.1, 'main_appliance_signature': 'SIG-DRY-505'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent retrieves circuits for the Main Panel to perform a multi-appliance audit."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.circuits[0].main_appliance_signature",
+        "expected_tool_calls": [
+          {
+            "tool_name": "analyze_appliance_efficiency",
+            "arguments": {
+              "signature_id": "SIG-REF-902"
+            },
+            "response": "{'signature_id': 'SIG-REF-902', 'name': 'Standard Refrigerator', 'efficiency_rating': 'B-', 'monthly_avg_cost': 12.5, 'vampire_draw_watts': 15, 'recommended_upgrade': 'Energy Star Model X'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent calls for the first appliance signature (Refrigerator) identified in the circuit list."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.circuits[1].main_appliance_signature",
+        "expected_tool_calls": [
+          {
+            "tool_name": "analyze_appliance_efficiency",
+            "arguments": {
+              "signature_id": "SIG-AC-441"
+            },
+            "response": "{'signature_id': 'SIG-AC-441', 'name': 'Central AC Unit', 'efficiency_rating': 'C', 'monthly_avg_cost': 85.0, 'vampire_draw_watts': 45, 'recommended_upgrade': 'Heat Pump Inverter v5'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent calls for the second appliance signature (Central AC) identified in the circuit list.",
+          "Final output organizes findings into an entity-centric comparison (Refrigerator vs Central AC)."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_user_meters",
+            "arguments": {},
+            "response": "{'total_results': 4, 'active_count': 2, 'meters': [{'id': 'MTR-8821', 'owner': 'DIY-User-01', 'location': 'Main Panel', 'status': 'Online', 'firmware': 'v2.4.1', 'install_date': '2023-01-15'}, {'id': 'MTR-9902', 'owner': 'DIY-User-01', 'location': 'Workshop Subpanel', 'status': 'Online', 'firmware': 'v2.1.0', 'install_date': '2023-05-10'}, {'id': 'MTR-1144', 'owner': 'DIY-User-02', 'location': 'Garage Charger', 'status': 'Offline', 'firmware': 'v2.4.0', 'install_date': '2024-02-20'}, {'id': 'MTR-5566', 'owner': 'DIY-User-01', 'location': 'Guest House', 'status': 'Maintenance', 'firmware': 'v1.9.9', 'install_date': '2022-11-30'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent interprets the status of MTR-5566 as 'Maintenance' before attempting diagnostics."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.meters[3].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_meter_circuits",
+            "arguments": {
+              "meter_id": "MTR-5566"
+            },
+            "response": "Error: No circuits found for meter MTR-5566"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent attempts to query a maintenance-mode meter which will likely return an error or limited data.",
+          "Demonstrates error handling by acknowledging the 503/Maintenance status in the response."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.meters[2].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_meter_circuits",
+            "arguments": {
+              "meter_id": "MTR-1144"
+            },
+            "response": "{'count': 1, 'circuits': [{'id': 'CKT-EV-04', 'meter_id': 'MTR-1144', 'label': 'EV Charger Level 2', 'load_kw': 0.0, 'voltage': 0.0, 'main_appliance_signature': 'SIG-EV-100'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent switches focus to the Charger meter (MTR-1144) to complete the report for the user.",
+          "Synthesizes the status of the entire property, noting the maintenance downtime for the Guest House."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_meter_circuits",
+            "arguments": {
+              "meter_id": "MTR-8821"
+            },
+            "response": "{'count': 3, 'circuits': [{'id': 'CKT-KITCH-01', 'meter_id': 'MTR-8821', 'label': 'Kitchen Outlets', 'load_kw': 1.2, 'voltage': 121.5, 'main_appliance_signature': 'SIG-REF-902'}, {'id': 'CKT-HVAC-02', 'meter_id': 'MTR-8821', 'label': 'Central AC', 'load_kw': 3.8, 'voltage': 239.2, 'main_appliance_signature': 'SIG-AC-441'}, {'id': 'CKT-LDRY-05', 'meter_id': 'MTR-8821', 'label': 'Dryer', 'load_kw': 5.4, 'voltage': 240.1, 'main_appliance_signature': 'SIG-DRY-505'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent targets the Main Panel to investigate vampire power draws."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.circuits[0].main_appliance_signature",
+        "expected_tool_calls": [
+          {
+            "tool_name": "analyze_appliance_efficiency",
+            "arguments": {
+              "signature_id": "SIG-REF-902"
+            },
+            "response": "{'signature_id': 'SIG-REF-902', 'name': 'Standard Refrigerator', 'efficiency_rating': 'B-', 'monthly_avg_cost': 12.5, 'vampire_draw_watts': 15, 'recommended_upgrade': 'Energy Star Model X'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent retrieves the Refrigerator details specifically to check 'vampire_draw_watts'.",
+          "Final response maps the 'vampire_draw_watts' (15) into a human-readable efficiency warning."
+        ]
+      }
+    ]
+  }
+]

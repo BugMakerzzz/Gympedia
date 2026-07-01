@@ -1,0 +1,52 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "I need to check on our overdue patients. Please find the list of patients who are behind on their schedule, then look up the vaccination summary for the first patient on that list and provide the protocol details for the first vaccine they are eligible for.",
+    "skill_path": [
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "Can you check the vaccination status for Maya Thompson (PID-8821)? I'd also like the protocol details for her Hepatitis A vaccine and the current health metrics for Bayside Pediatrics (CL-NORTH-01).",
+    "skill_path": [
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "Please pull the vaccination summary for Elena Rodriguez (PID-3329). I also need to see the protocol details for her eligible vaccines and the health metrics for the Mountain View Childrens clinic (CL-WEST-05).",
+    "skill_path": [
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "I'm looking for an update on Noah Williams (PID-7761). Retrieve his vaccination summary, find the protocol for his eligible vaccines, and check the health metrics for clinic CL-SOUTH-02.",
+    "skill_path": [
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 4,
+    "instruction": "Get the vaccination summary for Liam Chen (PID-4402) and tell me the health metrics for the Mountain View Childrens clinic (CL-WEST-05).",
+    "skill_path": [
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  }
+]

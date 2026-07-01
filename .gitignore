@@ -202,3 +202,94 @@ experiments/
 # Ignore data-heavy directories
 tests/test_env/kiwix_server/kiwix_volume
 .python-version
+
+# ==========================================================================
+# Gympedia release rules (added for public toolkit publish)
+# ==========================================================================
+
+# Secret-bearing config: keep local file, ship *.example sanitized copies
+gem/utils/model.py
+gem/envs/domain/travelplanner/tp_eval_runner.py
+
+# Vendored benchmark clones (nested git repos, ~42G). Reconstructed via
+# gem/envs/benchmarks.lock.json + integration/patches + integration/overlays.
+gem/envs/code/intercode/
+gem/envs/code/KernelBench/
+gem/envs/code/mbpp/
+gem/envs/code/SWE_bench/
+gem/envs/code/SWE-smith/
+gem/envs/code/terminal_bench/
+gem/envs/deepresearch/deep_research_bench/
+gem/envs/deepresearch/hle/
+gem/envs/deepresearch/ReportBench/
+gem/envs/deepresearch/SIGIR2026_DeepResearch-R1/
+gem/envs/domain/agentclinic/
+gem/envs/domain/clawgym_bench/
+gem/envs/domain/DSBench/
+gem/envs/domain/MedAgentBench/
+gem/envs/domain/mle_bench/
+gem/envs/domain/SciAgentGYM/
+gem/envs/domain/ScienceAgentBench/
+gem/envs/domain/stockbench/
+gem/envs/embodied/alfred/
+gem/envs/embodied/alfworld/
+gem/envs/embodied/ScienceWorld/
+gem/envs/gui/Mind2Web/
+gem/envs/gui/miniwob_plusplus/
+gem/envs/gui/OSWorld/
+gem/envs/gui/webarena/
+gem/envs/tool/bfcl/
+gem/envs/tool/DAMO-ConvAI/
+gem/envs/tool/tau2-bench/
+gem/envs/tool/tau_bench/
+gem/envs/tool/ToolBench/
+
+# Data inside own-code env dirs (kept as code, data downloaded separately)
+gem/envs/domain/travelplanner/database/
+gem/envs/tool/apibank/init_database/
+gem/envs/tool/apibank/lv1-lv2-samples/
+
+# Demo is published as its own separate repo
+demo/
+
+# Top-level data / experiment artifacts (stay on disk, not published)
+trajs/
+skills/
+graph/
+results/
+results.json
+mid_result/
+runs/
+logs/
+storage/
+cache/
+tool_images/
+old/
+program_to_eval/
+qutip_coeffs_1.3/
+=2.7.0,
+.claude/
+
+# Local databases / binaries
+*.db
+*.sqlite
+*.sqlite3
+color_db_path
+.\mid_result\chemistry\compounds.sqlite
+
+# Benchmark doc blobs (not code)
+*.pdf
+gem/envs/tool/apibank/figures/
+
+# Data / model binary blobs anywhere
+*.pkl
+*.zip
+*.tar
+*.tar.gz
+*.parquet
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.h5

@@ -1,0 +1,48 @@
+diff --git a/docker/utils/python_server.py b/docker/utils/python_server.py
+index cec40ed..66d0ffb 100644
+--- a/docker/utils/python_server.py
++++ b/docker/utils/python_server.py
+@@ -43,5 +43,5 @@ class MyService(rpyc.Service):
+ 
+ if __name__ == "__main__":
+     from rpyc.utils.server import ThreadPoolServer
+-    server = ThreadPoolServer(MyService(), port=3006)
++    server = ThreadPoolServer(MyService(), port=13006)
+     server.start()
+diff --git a/environment.yml b/environment.yml
+index fe21992..bd61316 100644
+--- a/environment.yml
++++ b/environment.yml
+@@ -1,6 +1,6 @@
+ name: intercode
+ dependencies:
+-  - python=3.9
++  - python=3.10
+   - pip
+   - pip:
+     - ansiconv
+diff --git a/intercode/envs/python/python_env.py b/intercode/envs/python/python_env.py
+index 12c86ae..dc68d9b 100644
+--- a/intercode/envs/python/python_env.py
++++ b/intercode/envs/python/python_env.py
+@@ -9,7 +9,7 @@ from intercode.envs.ic_env import (
+     ACTION_EXEC, AGENT_OBS, EVAL_OBS, REWARD
+ )
+ 
+-HOST_PORT = 3006
++HOST_PORT = 13006
+ RESET_KEYWORD = "RESET_CONTAINER_SPECIAL_KEYWORD"
+ 
+ class PythonEnv(IntercodeEnv):
+diff --git a/intercode/envs/sql/sql_env.py b/intercode/envs/sql/sql_env.py
+index cc50b0c..f3c01e5 100644
+--- a/intercode/envs/sql/sql_env.py
++++ b/intercode/envs/sql/sql_env.py
+@@ -78,6 +78,7 @@ class SqlEnv(IntercodeEnv):
+             if len(union) == 0:
+                 # Outputs are both empty
+                 self.info[REWARD] = 1
++                return
+             else:
+                 total_intersect = sum([v for _, v in intersection.items()])
+                 total_union = sum([v for _, v in union.items()])

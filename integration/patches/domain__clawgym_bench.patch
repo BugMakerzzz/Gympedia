@@ -1,0 +1,19 @@
+diff --git a/evaluation/localclawbench/internalbench/openclaw_local.py b/evaluation/localclawbench/internalbench/openclaw_local.py
+index 1a6a8ea..aabbfd2 100644
+--- a/evaluation/localclawbench/internalbench/openclaw_local.py
++++ b/evaluation/localclawbench/internalbench/openclaw_local.py
+@@ -109,6 +109,14 @@ def recreate_agent(agent_id: str, model: str, workspace: Path) -> None:
+     )
+     if completed.returncode != 0:
+         raise RuntimeError(f"openclaw agents add failed: {completed.stderr[:1000]}")
++    # Propagate models.json from the main agent so custom provider/API settings
++    # (e.g. openai-completions for third-party proxies) are inherited by the
++    # freshly created agent instead of falling back to openclaw's built-in defaults.
++    main_models = Path.home() / ".openclaw" / "agents" / "main" / "agent" / "models.json"
++    if main_models.exists():
++        agent_models_dir = _agent_store_dir(agent_id) / "agent"
++        agent_models_dir.mkdir(parents=True, exist_ok=True)
++        shutil.copy2(main_models, agent_models_dir / "models.json")
+     current_workspace = _agent_workspace(agent_id)
+     if current_workspace is None:
+         raise RuntimeError(f"openclaw agent was added but could not be verified in agents list: {agent_id}")

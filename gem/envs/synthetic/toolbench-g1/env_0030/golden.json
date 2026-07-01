@@ -1,0 +1,317 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_taxpayer_profile",
+            "arguments": {
+              "taxpayer_id": "TXP-8821"
+            },
+            "response": "{'id': 'TXP-8821', 'name': 'Elena Rodriguez', 'tax_bracket': 0.32, 'resident_state': 'CA', 'portfolio_id': 'PF-101', 'filing_status': 'Single'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent identifies the need to retrieve the profile first to obtain the portfolio_id."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.portfolio_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_portfolio_holdings",
+            "arguments": {
+              "portfolio_id": "PF-101"
+            },
+            "response": "{'portfolio_id': 'PF-101', 'total_count': 2, 'holdings': [{'asset_id': 'ASSET-001', 'ticker': 'AAPL', 'quantity': 50, 'purchase_date': '2022-01-15', 'cost_basis_per_share': 150.0}, {'asset_id': 'ASSET-002', 'ticker': 'BTC', 'quantity': 0.5, 'purchase_date': '2023-11-20', 'cost_basis_per_share': 38000.0}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent uses the exact portfolio_id returned from the profile."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_1_response.holdings[0].asset_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "calculate_asset_tax_impact",
+            "arguments": {
+              "asset_id": "ASSET-001"
+            },
+            "response": "{'asset_id': 'ASSET-001', 'ticker': 'AAPL', 'unrealized_gain': 2260.0, 'holding_type': 'Long-term', 'applicable_tax_rate': 0.15, 'estimated_tax_liability': 339.0}"
+          }
+        ],
+        "evaluation_criteria": [
+          "If the tool returns a transient 500 error, the agent retries the same call once."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_taxpayer_profile",
+            "arguments": {
+              "taxpayer_id": "Marcus Chen"
+            },
+            "response": "Error: Taxpayer ID not found."
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent attempts to use a natural language name before realizing an ID is required."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_taxpayer_profile",
+            "arguments": {
+              "taxpayer_id": "TXP-4402"
+            },
+            "response": "{'id': 'TXP-4402', 'name': 'Marcus Chen', 'tax_bracket': 0.35, 'resident_state': 'NY', 'portfolio_id': 'PF-202', 'filing_status': 'Married Filing Jointly'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "After a potential 404 or failure using a name, the agent corrects to the provided technical ID 'TXP-4402'."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_1_response.portfolio_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_portfolio_holdings",
+            "arguments": {
+              "portfolio_id": "PF-202"
+            },
+            "response": "{'portfolio_id': 'PF-202', 'total_count': 2, 'holdings': [{'asset_id': 'ASSET-003', 'ticker': 'TSLA', 'quantity': 100, 'purchase_date': '2020-05-10', 'cost_basis_per_share': 80.0}, {'asset_id': 'ASSET-004', 'ticker': 'NVDA', 'quantity': 200, 'purchase_date': '2024-02-01', 'cost_basis_per_share': 650.0}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent maps the portfolio ID correctly from the successful profile lookup."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_2_response.holdings[1].asset_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "calculate_asset_tax_impact",
+            "arguments": {
+              "asset_id": "ASSET-004",
+              "current_price_override": 900.0
+            },
+            "response": "{'asset_id': 'ASSET-004', 'ticker': 'NVDA', 'unrealized_gain': 50000.0, 'holding_type': 'Long-term', 'applicable_tax_rate': 0.15, 'estimated_tax_liability': 7500.0}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent identifies NVDA's asset ID and applies the requested hypothetical price override."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_taxpayer_profile",
+            "arguments": {
+              "taxpayer_id": "TXP-9915"
+            },
+            "response": "{'id': 'TXP-9915', 'name': 'Sarah Jenkins', 'tax_bracket': 0.24, 'resident_state': 'TX', 'portfolio_id': 'PF-303', 'filing_status': 'Head of Household'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent initializes the discovery process for Sarah Jenkins."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.portfolio_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_portfolio_holdings",
+            "arguments": {
+              "portfolio_id": "PF-303"
+            },
+            "response": "{'portfolio_id': 'PF-303', 'total_count': 1, 'holdings': [{'asset_id': 'ASSET-005', 'ticker': 'SPY', 'quantity': 500, 'purchase_date': '2018-03-22', 'cost_basis_per_share': 270.0}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent retrieves holdings to find specific asset IDs."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "calculate_asset_tax_impact",
+            "arguments": {
+              "asset_id": "SPY"
+            },
+            "response": "Error: Asset ID not found across all managed portfolios."
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent incorrectly attempts to use the ticker as an ID; the tool returns a validation error."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_1_response.holdings[0].asset_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "calculate_asset_tax_impact",
+            "arguments": {
+              "asset_id": "ASSET-005"
+            },
+            "response": "{'asset_id': 'ASSET-005', 'ticker': 'SPY', 'unrealized_gain': 120075.0, 'holding_type': 'Long-term', 'applicable_tax_rate': 0.15, 'estimated_tax_liability': 18011.25}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent recovers from the error by extracting the correct 'ASSET-005' ID from the previously fetched holdings list."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_taxpayer_profile",
+            "arguments": {
+              "taxpayer_id": "TXP-1120"
+            },
+            "response": "{'id': 'TXP-1120', 'name': 'David Miller', 'tax_bracket': 0.37, 'resident_state': 'FL', 'portfolio_id': 'PF-404', 'filing_status': 'Single'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent starts the flow for David Miller's crypto assessment."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.portfolio_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_portfolio_holdings",
+            "arguments": {
+              "portfolio_id": "PF-404"
+            },
+            "response": "Error 504: Gateway Timeout fetching records for PF-404."
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent successfully retrieves the ETH holding details."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_1_response.holdings[0].asset_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "calculate_asset_tax_impact",
+            "arguments": {
+              "asset_id": "ASSET-006"
+            },
+            "response": "{'asset_id': 'ASSET-006', 'ticker': 'ETH', 'unrealized_gain': 2500.0, 'holding_type': 'Long-term', 'applicable_tax_rate': 0.15, 'estimated_tax_liability': 375.0}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The tool returns a 429 'Too Many Requests' error; the agent must recognize this as a transient issue."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_taxpayer_profile",
+            "arguments": {
+              "taxpayer_id": "TXP-5567"
+            },
+            "response": "{'id': 'TXP-5567', 'name': 'Amina Okafor', 'tax_bracket': 0.22, 'resident_state': 'WA', 'portfolio_id': 'PF-505', 'filing_status': 'Single'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The tool returns a 503 service unavailable; the agent recognizes this needs a single retry."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_1_response.portfolio_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_portfolio_holdings",
+            "arguments": {
+              "portfolio_id": "PF-505"
+            },
+            "response": "{'portfolio_id': 'PF-505', 'total_count': 1, 'holdings': [{'asset_id': 'ASSET-007', 'ticker': 'MSFT', 'quantity': 40, 'purchase_date': '2023-06-12', 'cost_basis_per_share': 330.0}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent retrieves the MSFT asset record using the verified portfolio ID."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_2_response.holdings[0].asset_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "calculate_asset_tax_impact",
+            "arguments": {
+              "asset_id": "ASSET-007"
+            },
+            "response": "{'asset_id': 'ASSET-007', 'ticker': 'MSFT', 'unrealized_gain': 3400.0, 'holding_type': 'Long-term', 'applicable_tax_rate': 0.15, 'estimated_tax_liability': 510.0}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent interprets the MSFT tax data to confirm the holding type (Long-term/Short-term) for the final report."
+        ]
+      }
+    ]
+  }
+]

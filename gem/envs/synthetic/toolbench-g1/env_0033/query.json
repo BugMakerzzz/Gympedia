@@ -1,0 +1,57 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "I'm looking for information on the Southern Line (LINE-SOU-004), specifically its historical background and the specs for its noted locomotive class. Also, can you see if there is a record for a line with the ID LINE-NON-EXISTENT?",
+    "skill_path": [
+      "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "Please list all heritage rail lines. From that list, I'd like to see the full details for the Etheridge Railway (LINE-ETH-003) and the technical specifications of the locomotive class associated with it.",
+    "skill_path": [
+      "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "Can you provide the history of the Cooktown Railway (LINE-COOK-005) and the specifications for its noted locomotive class?",
+    "skill_path": [
+      "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "I'd like to get the details on the North Coast Line (LINE-NCL-002), including its history and the specs of its noted locomotive class. I also need to check the specs for a class identified as 9999-UNKNOWN.",
+    "skill_path": [
+      "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 4,
+    "instruction": "What is the history of the Main Line (LINE-MAIN-001)? Please also provide the specifications for the locomotive class noted for this line.",
+    "skill_path": [
+      "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  }
+]

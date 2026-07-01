@@ -1,0 +1,37 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "Search for the root meaning 'education' and list its derivatives, then provide the morphological details for the word that means 'school'.",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "Find the root for 'writing' and show me its derivatives, including the morphological information for the word meaning 'office' or 'desk'.",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "I need to find the root associated with 'peace' and see all the words derived from it.",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "I am looking for roots related to 'communication'. Once you find them, please show me the derivatives of the root that means 'writing' and provide the morphological breakdown for the word meaning 'book'.",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 4,
+    "instruction": "Could you find the root for 'law' and list any derivatives it has?",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  }
+]

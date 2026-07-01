@@ -1,0 +1,1366 @@
+{
+  "meta": {
+    "env": "synthetic:toolbench-g1:env_0045",
+    "model": "oracle",
+    "num_examples": 5,
+    "avg_reward": 1.0,
+    "created_at": "2026-05-24T11:56:34.703021+00:00"
+  },
+  "episodes": [
+    {
+      "episode_id": 0,
+      "num_steps": 3,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0045",
+        "query_id": 0,
+        "instruction": "Find meteorites classified as CV3 and provide their spectroscopic analysis along with details about their parent body."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_meteorite_archive\",\n    \"description\": \"Search the archive for meteorite samples, optionally filtering by classification (e.g., 'Carbonaceous'). Returns metadata and sample details.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"classification_query\": {\n          \"type\": \"string\",\n          \"description\": \"Sub-string to filter meteorite classifications.\"\n        }\n      },\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_spectroscopic_analysis\",\n    \"description\": \"Retrieve detailed chemical and isotopic data for a specific analysis batch. Required for astrochemical characterization.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"batch_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique batch ID returned from the meteorite archive search.\"\n        }\n      },\n      \"required\": [\n        \"batch_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"lookup_parent_body_data\",\n    \"description\": \"Lookup geological and orbital characteristics of the parent body (asteroid or planet) associated with a sample.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"body_id\": {\n          \"type\": \"string\",\n          \"description\": \"The parent body identifier found in meteorite sample details.\"\n        }\n      },\n      \"required\": [\n        \"body_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nFind meteorites classified as CV3 and provide their spectroscopic analysis along with details about their parent body."
+        },
+        {
+          "role": "assistant",
+          "content": "[search_meteorite_archive(classification_query=\"CV3\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'total_results': 1, 'samples': [{'id': 'MET-ALL-001', 'name': 'Allende', 'classification': 'CV3 Carbonaceous Chondrite', 'discovery_year': 1969, 'location': 'Chihuahua, Mexico', 'parent_body_id': 'AST-V-TYPE', 'analysis_batch_id': 'BATCH-9901-ISO'}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_spectroscopic_analysis(batch_id=\"BATCH-9901-ISO\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'batch_id': 'BATCH-9901-ISO', 'oxygen_isotopes': {'d17O': -4.2, 'd18O': -0.5}, 'water_content_wt': 0.01, 'amino_acid_concentration': 'Low', 'presolar_grains': 'High abundance (SiC, Silicates)'}"
+        },
+        {
+          "role": "assistant",
+          "content": "[lookup_parent_body_data(body_id=\"AST-V-TYPE\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_meteorite_archive\",\n    \"description\": \"Search the archive for meteorite samples, optionally filtering by classification (e.g., 'Carbonaceous'). Returns metadata and sample details.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"classification_query\": {\n          \"type\": \"string\",\n          \"description\": \"Sub-string to filter meteorite classifications.\"\n        }\n      },\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_spectroscopic_analysis\",\n    \"description\": \"Retrieve detailed chemical and isotopic data for a specific analysis batch. Required for astrochemical characterization.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"batch_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique batch ID returned from the meteorite archive search.\"\n        }\n      },\n      \"required\": [\n        \"batch_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"lookup_parent_body_data\",\n    \"description\": \"Lookup geological and orbital characteristics of the parent body (asteroid or planet) associated with a sample.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"body_id\": {\n          \"type\": \"string\",\n          \"description\": \"The parent body identifier found in meteorite sample details.\"\n        }\n      },\n      \"required\": [\n        \"body_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nFind meteorites classified as CV3 and provide their spectroscopic analysis along with details about their parent body.",
+          "action": "[search_meteorite_archive(classification_query=\"CV3\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'total_results': 1, 'samples': [{'id': 'MET-ALL-001', 'name': 'Allende', 'classification': 'CV3 Carbonaceous Chondrite', 'discovery_year': 1969, 'location': 'Chihuahua, Mexico', 'parent_body_id': 'AST-V-TYPE', 'analysis_batch_id': 'BATCH-9901-ISO'}]}",
+          "info": {
+            "agent_action": "[search_meteorite_archive(classification_query=\"CV3\")]",
+            "tool_output": {
+              "tool_name": "search_meteorite_archive",
+              "result": "{'total_results': 1, 'samples': [{'id': 'MET-ALL-001', 'name': 'Allende', 'classification': 'CV3 Carbonaceous Chondrite', 'discovery_year': 1969, 'location': 'Chihuahua, Mexico', 'parent_body_id': 'AST-V-TYPE', 'analysis_batch_id': 'BATCH-9901-ISO'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_meteorite_archive",
+                "args": {
+                  "classification_query": "CV3"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_spectroscopic_analysis",
+                "args": {
+                  "batch_id": "BATCH-9901-ISO"
+                },
+                "valid": true
+              },
+              {
+                "tool": "lookup_parent_body_data",
+                "args": {
+                  "body_id": "AST-V-TYPE"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_meteorite_archive",
+                "arguments": {
+                  "classification_query": "CV3"
+                },
+                "response": "{'total_results': 1, 'samples': [{'id': 'MET-ALL-001', 'name': 'Allende', 'classification': 'CV3 Carbonaceous Chondrite', 'discovery_year': 1969, 'location': 'Chihuahua, Mexico', 'parent_body_id': 'AST-V-TYPE', 'analysis_batch_id': 'BATCH-9901-ISO'}]}"
+              },
+              {
+                "tool_name": "get_spectroscopic_analysis",
+                "arguments": {
+                  "batch_id": "BATCH-9901-ISO"
+                },
+                "response": "{'batch_id': 'BATCH-9901-ISO', 'oxygen_isotopes': {'d17O': -4.2, 'd18O': -0.5}, 'water_content_wt': 0.01, 'amino_acid_concentration': 'Low', 'presolar_grains': 'High abundance (SiC, Silicates)'}"
+              },
+              {
+                "tool_name": "lookup_parent_body_data",
+                "arguments": {
+                  "body_id": "AST-V-TYPE"
+                },
+                "response": "{'id': 'AST-V-TYPE', 'name': 'V-type Asteroids', 'characteristics': 'Igneous crust, likely 4-Vesta fragments.', 'estimated_distance_au': 2.36}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 0
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'total_results': 1, 'samples': [{'id': 'MET-ALL-001', 'name': 'Allende', 'classification': 'CV3 Carbonaceous Chondrite', 'discovery_year': 1969, 'location': 'Chihuahua, Mexico', 'parent_body_id': 'AST-V-TYPE', 'analysis_batch_id': 'BATCH-9901-ISO'}]}",
+          "action": "[get_spectroscopic_analysis(batch_id=\"BATCH-9901-ISO\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'batch_id': 'BATCH-9901-ISO', 'oxygen_isotopes': {'d17O': -4.2, 'd18O': -0.5}, 'water_content_wt': 0.01, 'amino_acid_concentration': 'Low', 'presolar_grains': 'High abundance (SiC, Silicates)'}",
+          "info": {
+            "agent_action": "[get_spectroscopic_analysis(batch_id=\"BATCH-9901-ISO\")]",
+            "tool_output": {
+              "tool_name": "get_spectroscopic_analysis",
+              "result": "{'batch_id': 'BATCH-9901-ISO', 'oxygen_isotopes': {'d17O': -4.2, 'd18O': -0.5}, 'water_content_wt': 0.01, 'amino_acid_concentration': 'Low', 'presolar_grains': 'High abundance (SiC, Silicates)'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_meteorite_archive",
+                "args": {
+                  "classification_query": "CV3"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_spectroscopic_analysis",
+                "args": {
+                  "batch_id": "BATCH-9901-ISO"
+                },
+                "valid": true
+              },
+              {
+                "tool": "lookup_parent_body_data",
+                "args": {
+                  "body_id": "AST-V-TYPE"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_meteorite_archive",
+                "arguments": {
+                  "classification_query": "CV3"
+                },
+                "response": "{'total_results': 1, 'samples': [{'id': 'MET-ALL-001', 'name': 'Allende', 'classification': 'CV3 Carbonaceous Chondrite', 'discovery_year': 1969, 'location': 'Chihuahua, Mexico', 'parent_body_id': 'AST-V-TYPE', 'analysis_batch_id': 'BATCH-9901-ISO'}]}"
+              },
+              {
+                "tool_name": "get_spectroscopic_analysis",
+                "arguments": {
+                  "batch_id": "BATCH-9901-ISO"
+                },
+                "response": "{'batch_id': 'BATCH-9901-ISO', 'oxygen_isotopes': {'d17O': -4.2, 'd18O': -0.5}, 'water_content_wt': 0.01, 'amino_acid_concentration': 'Low', 'presolar_grains': 'High abundance (SiC, Silicates)'}"
+              },
+              {
+                "tool_name": "lookup_parent_body_data",
+                "arguments": {
+                  "body_id": "AST-V-TYPE"
+                },
+                "response": "{'id': 'AST-V-TYPE', 'name': 'V-type Asteroids', 'characteristics': 'Igneous crust, likely 4-Vesta fragments.', 'estimated_distance_au': 2.36}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 0
+          }
+        },
+        {
+          "step": 2,
+          "observation": "{'batch_id': 'BATCH-9901-ISO', 'oxygen_isotopes': {'d17O': -4.2, 'd18O': -0.5}, 'water_content_wt': 0.01, 'amino_acid_concentration': 'Low', 'presolar_grains': 'High abundance (SiC, Silicates)'}",
+          "action": "[lookup_parent_body_data(body_id=\"AST-V-TYPE\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[lookup_parent_body_data(body_id=\"AST-V-TYPE\")]",
+            "tool_output": {
+              "tool_name": "lookup_parent_body_data",
+              "result": "{'id': 'AST-V-TYPE', 'name': 'V-type Asteroids', 'characteristics': 'Igneous crust, likely 4-Vesta fragments.', 'estimated_distance_au': 2.36}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_meteorite_archive",
+                "args": {
+                  "classification_query": "CV3"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_spectroscopic_analysis",
+                "args": {
+                  "batch_id": "BATCH-9901-ISO"
+                },
+                "valid": true
+              },
+              {
+                "tool": "lookup_parent_body_data",
+                "args": {
+                  "body_id": "AST-V-TYPE"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_meteorite_archive",
+                "arguments": {
+                  "classification_query": "CV3"
+                },
+                "response": "{'total_results': 1, 'samples': [{'id': 'MET-ALL-001', 'name': 'Allende', 'classification': 'CV3 Carbonaceous Chondrite', 'discovery_year': 1969, 'location': 'Chihuahua, Mexico', 'parent_body_id': 'AST-V-TYPE', 'analysis_batch_id': 'BATCH-9901-ISO'}]}"
+              },
+              {
+                "tool_name": "get_spectroscopic_analysis",
+                "arguments": {
+                  "batch_id": "BATCH-9901-ISO"
+                },
+                "response": "{'batch_id': 'BATCH-9901-ISO', 'oxygen_isotopes': {'d17O': -4.2, 'd18O': -0.5}, 'water_content_wt': 0.01, 'amino_acid_concentration': 'Low', 'presolar_grains': 'High abundance (SiC, Silicates)'}"
+              },
+              {
+                "tool_name": "lookup_parent_body_data",
+                "arguments": {
+                  "body_id": "AST-V-TYPE"
+                },
+                "response": "{'id': 'AST-V-TYPE', 'name': 'V-type Asteroids', 'characteristics': 'Igneous crust, likely 4-Vesta fragments.', 'estimated_distance_au': 2.36}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 0
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 1,
+      "num_steps": 3,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0045",
+        "query_id": 1,
+        "instruction": "I need to look up CM2 meteorites. Please provide their spectroscopic analysis results and information regarding their parent body."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_meteorite_archive\",\n    \"description\": \"Search the archive for meteorite samples, optionally filtering by classification (e.g., 'Carbonaceous'). Returns metadata and sample details.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"classification_query\": {\n          \"type\": \"string\",\n          \"description\": \"Sub-string to filter meteorite classifications.\"\n        }\n      },\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_spectroscopic_analysis\",\n    \"description\": \"Retrieve detailed chemical and isotopic data for a specific analysis batch. Required for astrochemical characterization.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"batch_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique batch ID returned from the meteorite archive search.\"\n        }\n      },\n      \"required\": [\n        \"batch_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"lookup_parent_body_data\",\n    \"description\": \"Lookup geological and orbital characteristics of the parent body (asteroid or planet) associated with a sample.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"body_id\": {\n          \"type\": \"string\",\n          \"description\": \"The parent body identifier found in meteorite sample details.\"\n        }\n      },\n      \"required\": [\n        \"body_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nI need to look up CM2 meteorites. Please provide their spectroscopic analysis results and information regarding their parent body."
+        },
+        {
+          "role": "assistant",
+          "content": "[search_meteorite_archive(classification_query=\"CM2\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'total_results': 1, 'samples': [{'id': 'MET-MUR-002', 'name': 'Murchison', 'classification': 'CM2 Carbonaceous Chondrite', 'discovery_year': 1969, 'location': 'Victoria, Australia', 'parent_body_id': 'AST-C-TYPE', 'analysis_batch_id': 'BATCH-2245-ORG'}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[lookup_parent_body_data(body_id=\"AST-C-TYPE\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'id': 'AST-C-TYPE', 'name': 'C-type Asteroids', 'characteristics': 'Carbon-rich, primitive, similar to 162173 Ryugu.', 'estimated_distance_au': 2.77}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_spectroscopic_analysis(batch_id=\"BATCH-2245-ORG\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_meteorite_archive\",\n    \"description\": \"Search the archive for meteorite samples, optionally filtering by classification (e.g., 'Carbonaceous'). Returns metadata and sample details.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"classification_query\": {\n          \"type\": \"string\",\n          \"description\": \"Sub-string to filter meteorite classifications.\"\n        }\n      },\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_spectroscopic_analysis\",\n    \"description\": \"Retrieve detailed chemical and isotopic data for a specific analysis batch. Required for astrochemical characterization.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"batch_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique batch ID returned from the meteorite archive search.\"\n        }\n      },\n      \"required\": [\n        \"batch_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"lookup_parent_body_data\",\n    \"description\": \"Lookup geological and orbital characteristics of the parent body (asteroid or planet) associated with a sample.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"body_id\": {\n          \"type\": \"string\",\n          \"description\": \"The parent body identifier found in meteorite sample details.\"\n        }\n      },\n      \"required\": [\n        \"body_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nI need to look up CM2 meteorites. Please provide their spectroscopic analysis results and information regarding their parent body.",
+          "action": "[search_meteorite_archive(classification_query=\"CM2\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'total_results': 1, 'samples': [{'id': 'MET-MUR-002', 'name': 'Murchison', 'classification': 'CM2 Carbonaceous Chondrite', 'discovery_year': 1969, 'location': 'Victoria, Australia', 'parent_body_id': 'AST-C-TYPE', 'analysis_batch_id': 'BATCH-2245-ORG'}]}",
+          "info": {
+            "agent_action": "[search_meteorite_archive(classification_query=\"CM2\")]",
+            "tool_output": {
+              "tool_name": "search_meteorite_archive",
+              "result": "{'total_results': 1, 'samples': [{'id': 'MET-MUR-002', 'name': 'Murchison', 'classification': 'CM2 Carbonaceous Chondrite', 'discovery_year': 1969, 'location': 'Victoria, Australia', 'parent_body_id': 'AST-C-TYPE', 'analysis_batch_id': 'BATCH-2245-ORG'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_meteorite_archive",
+                "args": {
+                  "classification_query": "CM2"
+                },
+                "valid": true
+              },
+              {
+                "tool": "lookup_parent_body_data",
+                "args": {
+                  "body_id": "AST-C-TYPE"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_spectroscopic_analysis",
+                "args": {
+                  "batch_id": "BATCH-2245-ORG"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_meteorite_archive",
+                "arguments": {
+                  "classification_query": "CM2"
+                },
+                "response": "{'total_results': 1, 'samples': [{'id': 'MET-MUR-002', 'name': 'Murchison', 'classification': 'CM2 Carbonaceous Chondrite', 'discovery_year': 1969, 'location': 'Victoria, Australia', 'parent_body_id': 'AST-C-TYPE', 'analysis_batch_id': 'BATCH-2245-ORG'}]}"
+              },
+              {
+                "tool_name": "lookup_parent_body_data",
+                "arguments": {
+                  "body_id": "AST-C-TYPE"
+                },
+                "response": "{'id': 'AST-C-TYPE', 'name': 'C-type Asteroids', 'characteristics': 'Carbon-rich, primitive, similar to 162173 Ryugu.', 'estimated_distance_au': 2.77}"
+              },
+              {
+                "tool_name": "get_spectroscopic_analysis",
+                "arguments": {
+                  "batch_id": "BATCH-2245-ORG"
+                },
+                "response": "{'batch_id': 'BATCH-2245-ORG', 'oxygen_isotopes': {'d17O': -1.5, 'd18O': 5.2}, 'water_content_wt': 12.0, 'amino_acid_concentration': 'Extremely High (Glycine, Alanine)', 'presolar_grains': 'Moderate'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 1
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'total_results': 1, 'samples': [{'id': 'MET-MUR-002', 'name': 'Murchison', 'classification': 'CM2 Carbonaceous Chondrite', 'discovery_year': 1969, 'location': 'Victoria, Australia', 'parent_body_id': 'AST-C-TYPE', 'analysis_batch_id': 'BATCH-2245-ORG'}]}",
+          "action": "[lookup_parent_body_data(body_id=\"AST-C-TYPE\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'id': 'AST-C-TYPE', 'name': 'C-type Asteroids', 'characteristics': 'Carbon-rich, primitive, similar to 162173 Ryugu.', 'estimated_distance_au': 2.77}",
+          "info": {
+            "agent_action": "[lookup_parent_body_data(body_id=\"AST-C-TYPE\")]",
+            "tool_output": {
+              "tool_name": "lookup_parent_body_data",
+              "result": "{'id': 'AST-C-TYPE', 'name': 'C-type Asteroids', 'characteristics': 'Carbon-rich, primitive, similar to 162173 Ryugu.', 'estimated_distance_au': 2.77}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_meteorite_archive",
+                "args": {
+                  "classification_query": "CM2"
+                },
+                "valid": true
+              },
+              {
+                "tool": "lookup_parent_body_data",
+                "args": {
+                  "body_id": "AST-C-TYPE"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_spectroscopic_analysis",
+                "args": {
+                  "batch_id": "BATCH-2245-ORG"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_meteorite_archive",
+                "arguments": {
+                  "classification_query": "CM2"
+                },
+                "response": "{'total_results': 1, 'samples': [{'id': 'MET-MUR-002', 'name': 'Murchison', 'classification': 'CM2 Carbonaceous Chondrite', 'discovery_year': 1969, 'location': 'Victoria, Australia', 'parent_body_id': 'AST-C-TYPE', 'analysis_batch_id': 'BATCH-2245-ORG'}]}"
+              },
+              {
+                "tool_name": "lookup_parent_body_data",
+                "arguments": {
+                  "body_id": "AST-C-TYPE"
+                },
+                "response": "{'id': 'AST-C-TYPE', 'name': 'C-type Asteroids', 'characteristics': 'Carbon-rich, primitive, similar to 162173 Ryugu.', 'estimated_distance_au': 2.77}"
+              },
+              {
+                "tool_name": "get_spectroscopic_analysis",
+                "arguments": {
+                  "batch_id": "BATCH-2245-ORG"
+                },
+                "response": "{'batch_id': 'BATCH-2245-ORG', 'oxygen_isotopes': {'d17O': -1.5, 'd18O': 5.2}, 'water_content_wt': 12.0, 'amino_acid_concentration': 'Extremely High (Glycine, Alanine)', 'presolar_grains': 'Moderate'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 1
+          }
+        },
+        {
+          "step": 2,
+          "observation": "{'id': 'AST-C-TYPE', 'name': 'C-type Asteroids', 'characteristics': 'Carbon-rich, primitive, similar to 162173 Ryugu.', 'estimated_distance_au': 2.77}",
+          "action": "[get_spectroscopic_analysis(batch_id=\"BATCH-2245-ORG\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_spectroscopic_analysis(batch_id=\"BATCH-2245-ORG\")]",
+            "tool_output": {
+              "tool_name": "get_spectroscopic_analysis",
+              "result": "{'batch_id': 'BATCH-2245-ORG', 'oxygen_isotopes': {'d17O': -1.5, 'd18O': 5.2}, 'water_content_wt': 12.0, 'amino_acid_concentration': 'Extremely High (Glycine, Alanine)', 'presolar_grains': 'Moderate'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_meteorite_archive",
+                "args": {
+                  "classification_query": "CM2"
+                },
+                "valid": true
+              },
+              {
+                "tool": "lookup_parent_body_data",
+                "args": {
+                  "body_id": "AST-C-TYPE"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_spectroscopic_analysis",
+                "args": {
+                  "batch_id": "BATCH-2245-ORG"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_meteorite_archive",
+                "arguments": {
+                  "classification_query": "CM2"
+                },
+                "response": "{'total_results': 1, 'samples': [{'id': 'MET-MUR-002', 'name': 'Murchison', 'classification': 'CM2 Carbonaceous Chondrite', 'discovery_year': 1969, 'location': 'Victoria, Australia', 'parent_body_id': 'AST-C-TYPE', 'analysis_batch_id': 'BATCH-2245-ORG'}]}"
+              },
+              {
+                "tool_name": "lookup_parent_body_data",
+                "arguments": {
+                  "body_id": "AST-C-TYPE"
+                },
+                "response": "{'id': 'AST-C-TYPE', 'name': 'C-type Asteroids', 'characteristics': 'Carbon-rich, primitive, similar to 162173 Ryugu.', 'estimated_distance_au': 2.77}"
+              },
+              {
+                "tool_name": "get_spectroscopic_analysis",
+                "arguments": {
+                  "batch_id": "BATCH-2245-ORG"
+                },
+                "response": "{'batch_id': 'BATCH-2245-ORG', 'oxygen_isotopes': {'d17O': -1.5, 'd18O': 5.2}, 'water_content_wt': 12.0, 'amino_acid_concentration': 'Extremely High (Glycine, Alanine)', 'presolar_grains': 'Moderate'}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 1
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 2,
+      "num_steps": 5,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0045",
+        "query_id": 2,
+        "instruction": "Search the archive for Martian meteorites and give me a summary of their spectroscopic data and parent body characteristics."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_meteorite_archive\",\n    \"description\": \"Search the archive for meteorite samples, optionally filtering by classification (e.g., 'Carbonaceous'). Returns metadata and sample details.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"classification_query\": {\n          \"type\": \"string\",\n          \"description\": \"Sub-string to filter meteorite classifications.\"\n        }\n      },\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_spectroscopic_analysis\",\n    \"description\": \"Retrieve detailed chemical and isotopic data for a specific analysis batch. Required for astrochemical characterization.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"batch_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique batch ID returned from the meteorite archive search.\"\n        }\n      },\n      \"required\": [\n        \"batch_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"lookup_parent_body_data\",\n    \"description\": \"Lookup geological and orbital characteristics of the parent body (asteroid or planet) associated with a sample.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"body_id\": {\n          \"type\": \"string\",\n          \"description\": \"The parent body identifier found in meteorite sample details.\"\n        }\n      },\n      \"required\": [\n        \"body_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nSearch the archive for Martian meteorites and give me a summary of their spectroscopic data and parent body characteristics."
+        },
+        {
+          "role": "assistant",
+          "content": "[search_meteorite_archive(classification_query=\"Martian\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'total_results': 1, 'samples': [{'id': 'MET-NWA-7034', 'name': 'Black Beauty', 'classification': 'Martian Breccia', 'discovery_year': 2011, 'location': 'Sahara Desert', 'parent_body_id': 'MARS-04', 'analysis_batch_id': 'BATCH-7731-MAR'}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[lookup_parent_body_data(body_id=\"MARS-UNKNOWN-RETRY\")]"
+        },
+        {
+          "role": "user",
+          "content": "Error: Parent body MARS-UNKNOWN-RETRY is unknown or not in database."
+        },
+        {
+          "role": "assistant",
+          "content": "[lookup_parent_body_data(body_id=\"MARS-UNKNOWN-RETRY\")]"
+        },
+        {
+          "role": "user",
+          "content": "Error: Parent body MARS-UNKNOWN-RETRY is unknown or not in database."
+        },
+        {
+          "role": "assistant",
+          "content": "[lookup_parent_body_data(body_id=\"MARS-04\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'id': 'MARS-04', 'name': 'Planet Mars', 'characteristics': 'Differentiated planet with volcanic and aqueous history.', 'estimated_distance_au': 1.52}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_spectroscopic_analysis(batch_id=\"BATCH-7731-MAR\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_meteorite_archive\",\n    \"description\": \"Search the archive for meteorite samples, optionally filtering by classification (e.g., 'Carbonaceous'). Returns metadata and sample details.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"classification_query\": {\n          \"type\": \"string\",\n          \"description\": \"Sub-string to filter meteorite classifications.\"\n        }\n      },\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_spectroscopic_analysis\",\n    \"description\": \"Retrieve detailed chemical and isotopic data for a specific analysis batch. Required for astrochemical characterization.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"batch_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique batch ID returned from the meteorite archive search.\"\n        }\n      },\n      \"required\": [\n        \"batch_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"lookup_parent_body_data\",\n    \"description\": \"Lookup geological and orbital characteristics of the parent body (asteroid or planet) associated with a sample.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"body_id\": {\n          \"type\": \"string\",\n          \"description\": \"The parent body identifier found in meteorite sample details.\"\n        }\n      },\n      \"required\": [\n        \"body_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nSearch the archive for Martian meteorites and give me a summary of their spectroscopic data and parent body characteristics.",
+          "action": "[search_meteorite_archive(classification_query=\"Martian\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'total_results': 1, 'samples': [{'id': 'MET-NWA-7034', 'name': 'Black Beauty', 'classification': 'Martian Breccia', 'discovery_year': 2011, 'location': 'Sahara Desert', 'parent_body_id': 'MARS-04', 'analysis_batch_id': 'BATCH-7731-MAR'}]}",
+          "info": {
+            "agent_action": "[search_meteorite_archive(classification_query=\"Martian\")]",
+            "tool_output": {
+              "tool_name": "search_meteorite_archive",
+              "result": "{'total_results': 1, 'samples': [{'id': 'MET-NWA-7034', 'name': 'Black Beauty', 'classification': 'Martian Breccia', 'discovery_year': 2011, 'location': 'Sahara Desert', 'parent_body_id': 'MARS-04', 'analysis_batch_id': 'BATCH-7731-MAR'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_meteorite_archive",
+                "args": {
+                  "classification_query": "Martian"
+                },
+                "valid": true
+              },
+              {
+                "tool": "lookup_parent_body_data",
+                "args": {
+                  "body_id": "MARS-UNKNOWN-RETRY"
+                },
+                "valid": true
+              },
+              {
+                "tool": "lookup_parent_body_data",
+                "args": {
+                  "body_id": "MARS-UNKNOWN-RETRY"
+                },
+                "valid": true
+              },
+              {
+                "tool": "lookup_parent_body_data",
+                "args": {
+                  "body_id": "MARS-04"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_spectroscopic_analysis",
+                "args": {
+                  "batch_id": "BATCH-7731-MAR"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_meteorite_archive",
+                "arguments": {
+                  "classification_query": "Martian"
+                },
+                "response": "{'total_results': 1, 'samples': [{'id': 'MET-NWA-7034', 'name': 'Black Beauty', 'classification': 'Martian Breccia', 'discovery_year': 2011, 'location': 'Sahara Desert', 'parent_body_id': 'MARS-04', 'analysis_batch_id': 'BATCH-7731-MAR'}]}"
+              },
+              {
+                "tool_name": "lookup_parent_body_data",
+                "arguments": {
+                  "body_id": "MARS-UNKNOWN-RETRY"
+                },
+                "response": "Error: Parent body MARS-UNKNOWN-RETRY is unknown or not in database."
+              },
+              {
+                "tool_name": "lookup_parent_body_data",
+                "arguments": {
+                  "body_id": "MARS-04"
+                },
+                "response": "{'id': 'MARS-04', 'name': 'Planet Mars', 'characteristics': 'Differentiated planet with volcanic and aqueous history.', 'estimated_distance_au': 1.52}"
+              },
+              {
+                "tool_name": "get_spectroscopic_analysis",
+                "arguments": {
+                  "batch_id": "BATCH-7731-MAR"
+                },
+                "response": "{'batch_id': 'BATCH-7731-MAR', 'oxygen_isotopes': {'d17O': 0.32, 'd18O': 0.6}, 'water_content_wt': 0.6, 'amino_acid_concentration': 'None Detected', 'presolar_grains': 'None'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 2
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'total_results': 1, 'samples': [{'id': 'MET-NWA-7034', 'name': 'Black Beauty', 'classification': 'Martian Breccia', 'discovery_year': 2011, 'location': 'Sahara Desert', 'parent_body_id': 'MARS-04', 'analysis_batch_id': 'BATCH-7731-MAR'}]}",
+          "action": "[lookup_parent_body_data(body_id=\"MARS-UNKNOWN-RETRY\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "Error: Parent body MARS-UNKNOWN-RETRY is unknown or not in database.",
+          "info": {
+            "agent_action": "[lookup_parent_body_data(body_id=\"MARS-UNKNOWN-RETRY\")]",
+            "tool_output": {
+              "tool_name": "lookup_parent_body_data",
+              "result": "Error: Parent body MARS-UNKNOWN-RETRY is unknown or not in database.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_meteorite_archive",
+                "args": {
+                  "classification_query": "Martian"
+                },
+                "valid": true
+              },
+              {
+                "tool": "lookup_parent_body_data",
+                "args": {
+                  "body_id": "MARS-UNKNOWN-RETRY"
+                },
+                "valid": true
+              },
+              {
+                "tool": "lookup_parent_body_data",
+                "args": {
+                  "body_id": "MARS-UNKNOWN-RETRY"
+                },
+                "valid": true
+              },
+              {
+                "tool": "lookup_parent_body_data",
+                "args": {
+                  "body_id": "MARS-04"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_spectroscopic_analysis",
+                "args": {
+                  "batch_id": "BATCH-7731-MAR"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_meteorite_archive",
+                "arguments": {
+                  "classification_query": "Martian"
+                },
+                "response": "{'total_results': 1, 'samples': [{'id': 'MET-NWA-7034', 'name': 'Black Beauty', 'classification': 'Martian Breccia', 'discovery_year': 2011, 'location': 'Sahara Desert', 'parent_body_id': 'MARS-04', 'analysis_batch_id': 'BATCH-7731-MAR'}]}"
+              },
+              {
+                "tool_name": "lookup_parent_body_data",
+                "arguments": {
+                  "body_id": "MARS-UNKNOWN-RETRY"
+                },
+                "response": "Error: Parent body MARS-UNKNOWN-RETRY is unknown or not in database."
+              },
+              {
+                "tool_name": "lookup_parent_body_data",
+                "arguments": {
+                  "body_id": "MARS-04"
+                },
+                "response": "{'id': 'MARS-04', 'name': 'Planet Mars', 'characteristics': 'Differentiated planet with volcanic and aqueous history.', 'estimated_distance_au': 1.52}"
+              },
+              {
+                "tool_name": "get_spectroscopic_analysis",
+                "arguments": {
+                  "batch_id": "BATCH-7731-MAR"
+                },
+                "response": "{'batch_id': 'BATCH-7731-MAR', 'oxygen_isotopes': {'d17O': 0.32, 'd18O': 0.6}, 'water_content_wt': 0.6, 'amino_acid_concentration': 'None Detected', 'presolar_grains': 'None'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 2
+          }
+        },
+        {
+          "step": 2,
+          "observation": "Error: Parent body MARS-UNKNOWN-RETRY is unknown or not in database.",
+          "action": "[lookup_parent_body_data(body_id=\"MARS-UNKNOWN-RETRY\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "Error: Parent body MARS-UNKNOWN-RETRY is unknown or not in database.",
+          "info": {
+            "agent_action": "[lookup_parent_body_data(body_id=\"MARS-UNKNOWN-RETRY\")]",
+            "tool_output": {
+              "tool_name": "lookup_parent_body_data",
+              "result": "Error: Parent body MARS-UNKNOWN-RETRY is unknown or not in database.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_meteorite_archive",
+                "args": {
+                  "classification_query": "Martian"
+                },
+                "valid": true
+              },
+              {
+                "tool": "lookup_parent_body_data",
+                "args": {
+                  "body_id": "MARS-UNKNOWN-RETRY"
+                },
+                "valid": true
+              },
+              {
+                "tool": "lookup_parent_body_data",
+                "args": {
+                  "body_id": "MARS-UNKNOWN-RETRY"
+                },
+                "valid": true
+              },
+              {
+                "tool": "lookup_parent_body_data",
+                "args": {
+                  "body_id": "MARS-04"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_spectroscopic_analysis",
+                "args": {
+                  "batch_id": "BATCH-7731-MAR"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_meteorite_archive",
+                "arguments": {
+                  "classification_query": "Martian"
+                },
+                "response": "{'total_results': 1, 'samples': [{'id': 'MET-NWA-7034', 'name': 'Black Beauty', 'classification': 'Martian Breccia', 'discovery_year': 2011, 'location': 'Sahara Desert', 'parent_body_id': 'MARS-04', 'analysis_batch_id': 'BATCH-7731-MAR'}]}"
+              },
+              {
+                "tool_name": "lookup_parent_body_data",
+                "arguments": {
+                  "body_id": "MARS-UNKNOWN-RETRY"
+                },
+                "response": "Error: Parent body MARS-UNKNOWN-RETRY is unknown or not in database."
+              },
+              {
+                "tool_name": "lookup_parent_body_data",
+                "arguments": {
+                  "body_id": "MARS-04"
+                },
+                "response": "{'id': 'MARS-04', 'name': 'Planet Mars', 'characteristics': 'Differentiated planet with volcanic and aqueous history.', 'estimated_distance_au': 1.52}"
+              },
+              {
+                "tool_name": "get_spectroscopic_analysis",
+                "arguments": {
+                  "batch_id": "BATCH-7731-MAR"
+                },
+                "response": "{'batch_id': 'BATCH-7731-MAR', 'oxygen_isotopes': {'d17O': 0.32, 'd18O': 0.6}, 'water_content_wt': 0.6, 'amino_acid_concentration': 'None Detected', 'presolar_grains': 'None'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 2
+          }
+        },
+        {
+          "step": 3,
+          "observation": "Error: Parent body MARS-UNKNOWN-RETRY is unknown or not in database.",
+          "action": "[lookup_parent_body_data(body_id=\"MARS-04\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'id': 'MARS-04', 'name': 'Planet Mars', 'characteristics': 'Differentiated planet with volcanic and aqueous history.', 'estimated_distance_au': 1.52}",
+          "info": {
+            "agent_action": "[lookup_parent_body_data(body_id=\"MARS-04\")]",
+            "tool_output": {
+              "tool_name": "lookup_parent_body_data",
+              "result": "{'id': 'MARS-04', 'name': 'Planet Mars', 'characteristics': 'Differentiated planet with volcanic and aqueous history.', 'estimated_distance_au': 1.52}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_meteorite_archive",
+                "args": {
+                  "classification_query": "Martian"
+                },
+                "valid": true
+              },
+              {
+                "tool": "lookup_parent_body_data",
+                "args": {
+                  "body_id": "MARS-UNKNOWN-RETRY"
+                },
+                "valid": true
+              },
+              {
+                "tool": "lookup_parent_body_data",
+                "args": {
+                  "body_id": "MARS-UNKNOWN-RETRY"
+                },
+                "valid": true
+              },
+              {
+                "tool": "lookup_parent_body_data",
+                "args": {
+                  "body_id": "MARS-04"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_spectroscopic_analysis",
+                "args": {
+                  "batch_id": "BATCH-7731-MAR"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_meteorite_archive",
+                "arguments": {
+                  "classification_query": "Martian"
+                },
+                "response": "{'total_results': 1, 'samples': [{'id': 'MET-NWA-7034', 'name': 'Black Beauty', 'classification': 'Martian Breccia', 'discovery_year': 2011, 'location': 'Sahara Desert', 'parent_body_id': 'MARS-04', 'analysis_batch_id': 'BATCH-7731-MAR'}]}"
+              },
+              {
+                "tool_name": "lookup_parent_body_data",
+                "arguments": {
+                  "body_id": "MARS-UNKNOWN-RETRY"
+                },
+                "response": "Error: Parent body MARS-UNKNOWN-RETRY is unknown or not in database."
+              },
+              {
+                "tool_name": "lookup_parent_body_data",
+                "arguments": {
+                  "body_id": "MARS-04"
+                },
+                "response": "{'id': 'MARS-04', 'name': 'Planet Mars', 'characteristics': 'Differentiated planet with volcanic and aqueous history.', 'estimated_distance_au': 1.52}"
+              },
+              {
+                "tool_name": "get_spectroscopic_analysis",
+                "arguments": {
+                  "batch_id": "BATCH-7731-MAR"
+                },
+                "response": "{'batch_id': 'BATCH-7731-MAR', 'oxygen_isotopes': {'d17O': 0.32, 'd18O': 0.6}, 'water_content_wt': 0.6, 'amino_acid_concentration': 'None Detected', 'presolar_grains': 'None'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 2
+          }
+        },
+        {
+          "step": 4,
+          "observation": "{'id': 'MARS-04', 'name': 'Planet Mars', 'characteristics': 'Differentiated planet with volcanic and aqueous history.', 'estimated_distance_au': 1.52}",
+          "action": "[get_spectroscopic_analysis(batch_id=\"BATCH-7731-MAR\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_spectroscopic_analysis(batch_id=\"BATCH-7731-MAR\")]",
+            "tool_output": {
+              "tool_name": "get_spectroscopic_analysis",
+              "result": "{'batch_id': 'BATCH-7731-MAR', 'oxygen_isotopes': {'d17O': 0.32, 'd18O': 0.6}, 'water_content_wt': 0.6, 'amino_acid_concentration': 'None Detected', 'presolar_grains': 'None'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_meteorite_archive",
+                "args": {
+                  "classification_query": "Martian"
+                },
+                "valid": true
+              },
+              {
+                "tool": "lookup_parent_body_data",
+                "args": {
+                  "body_id": "MARS-UNKNOWN-RETRY"
+                },
+                "valid": true
+              },
+              {
+                "tool": "lookup_parent_body_data",
+                "args": {
+                  "body_id": "MARS-UNKNOWN-RETRY"
+                },
+                "valid": true
+              },
+              {
+                "tool": "lookup_parent_body_data",
+                "args": {
+                  "body_id": "MARS-04"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_spectroscopic_analysis",
+                "args": {
+                  "batch_id": "BATCH-7731-MAR"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_meteorite_archive",
+                "arguments": {
+                  "classification_query": "Martian"
+                },
+                "response": "{'total_results': 1, 'samples': [{'id': 'MET-NWA-7034', 'name': 'Black Beauty', 'classification': 'Martian Breccia', 'discovery_year': 2011, 'location': 'Sahara Desert', 'parent_body_id': 'MARS-04', 'analysis_batch_id': 'BATCH-7731-MAR'}]}"
+              },
+              {
+                "tool_name": "lookup_parent_body_data",
+                "arguments": {
+                  "body_id": "MARS-UNKNOWN-RETRY"
+                },
+                "response": "Error: Parent body MARS-UNKNOWN-RETRY is unknown or not in database."
+              },
+              {
+                "tool_name": "lookup_parent_body_data",
+                "arguments": {
+                  "body_id": "MARS-04"
+                },
+                "response": "{'id': 'MARS-04', 'name': 'Planet Mars', 'characteristics': 'Differentiated planet with volcanic and aqueous history.', 'estimated_distance_au': 1.52}"
+              },
+              {
+                "tool_name": "get_spectroscopic_analysis",
+                "arguments": {
+                  "batch_id": "BATCH-7731-MAR"
+                },
+                "response": "{'batch_id': 'BATCH-7731-MAR', 'oxygen_isotopes': {'d17O': 0.32, 'd18O': 0.6}, 'water_content_wt': 0.6, 'amino_acid_concentration': 'None Detected', 'presolar_grains': 'None'}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 2
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 3,
+      "num_steps": 2,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0045",
+        "query_id": 3,
+        "instruction": "Could you get the spectroscopic analysis for meteorites classified as CI1?"
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_meteorite_archive\",\n    \"description\": \"Search the archive for meteorite samples, optionally filtering by classification (e.g., 'Carbonaceous'). Returns metadata and sample details.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"classification_query\": {\n          \"type\": \"string\",\n          \"description\": \"Sub-string to filter meteorite classifications.\"\n        }\n      },\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_spectroscopic_analysis\",\n    \"description\": \"Retrieve detailed chemical and isotopic data for a specific analysis batch. Required for astrochemical characterization.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"batch_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique batch ID returned from the meteorite archive search.\"\n        }\n      },\n      \"required\": [\n        \"batch_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"lookup_parent_body_data\",\n    \"description\": \"Lookup geological and orbital characteristics of the parent body (asteroid or planet) associated with a sample.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"body_id\": {\n          \"type\": \"string\",\n          \"description\": \"The parent body identifier found in meteorite sample details.\"\n        }\n      },\n      \"required\": [\n        \"body_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nCould you get the spectroscopic analysis for meteorites classified as CI1?"
+        },
+        {
+          "role": "assistant",
+          "content": "[search_meteorite_archive(classification_query=\"CI1\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'total_results': 1, 'samples': [{'id': 'MET-ORG-005', 'name': 'Orgueil', 'classification': 'CI1 Carbonaceous Chondrite', 'discovery_year': 1864, 'location': 'Midi-Pyrénées, France', 'parent_body_id': 'COMET-CI', 'analysis_batch_id': 'BATCH-1102-ISO'}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_spectroscopic_analysis(batch_id=\"BATCH-1102-ISO\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_meteorite_archive\",\n    \"description\": \"Search the archive for meteorite samples, optionally filtering by classification (e.g., 'Carbonaceous'). Returns metadata and sample details.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"classification_query\": {\n          \"type\": \"string\",\n          \"description\": \"Sub-string to filter meteorite classifications.\"\n        }\n      },\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_spectroscopic_analysis\",\n    \"description\": \"Retrieve detailed chemical and isotopic data for a specific analysis batch. Required for astrochemical characterization.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"batch_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique batch ID returned from the meteorite archive search.\"\n        }\n      },\n      \"required\": [\n        \"batch_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"lookup_parent_body_data\",\n    \"description\": \"Lookup geological and orbital characteristics of the parent body (asteroid or planet) associated with a sample.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"body_id\": {\n          \"type\": \"string\",\n          \"description\": \"The parent body identifier found in meteorite sample details.\"\n        }\n      },\n      \"required\": [\n        \"body_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nCould you get the spectroscopic analysis for meteorites classified as CI1?",
+          "action": "[search_meteorite_archive(classification_query=\"CI1\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'total_results': 1, 'samples': [{'id': 'MET-ORG-005', 'name': 'Orgueil', 'classification': 'CI1 Carbonaceous Chondrite', 'discovery_year': 1864, 'location': 'Midi-Pyrénées, France', 'parent_body_id': 'COMET-CI', 'analysis_batch_id': 'BATCH-1102-ISO'}]}",
+          "info": {
+            "agent_action": "[search_meteorite_archive(classification_query=\"CI1\")]",
+            "tool_output": {
+              "tool_name": "search_meteorite_archive",
+              "result": "{'total_results': 1, 'samples': [{'id': 'MET-ORG-005', 'name': 'Orgueil', 'classification': 'CI1 Carbonaceous Chondrite', 'discovery_year': 1864, 'location': 'Midi-Pyrénées, France', 'parent_body_id': 'COMET-CI', 'analysis_batch_id': 'BATCH-1102-ISO'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_meteorite_archive",
+                "args": {
+                  "classification_query": "CI1"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_spectroscopic_analysis",
+                "args": {
+                  "batch_id": "BATCH-1102-ISO"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_meteorite_archive",
+                "arguments": {
+                  "classification_query": "CI1"
+                },
+                "response": "{'total_results': 1, 'samples': [{'id': 'MET-ORG-005', 'name': 'Orgueil', 'classification': 'CI1 Carbonaceous Chondrite', 'discovery_year': 1864, 'location': 'Midi-Pyrénées, France', 'parent_body_id': 'COMET-CI', 'analysis_batch_id': 'BATCH-1102-ISO'}]}"
+              },
+              {
+                "tool_name": "get_spectroscopic_analysis",
+                "arguments": {
+                  "batch_id": "BATCH-1102-ISO"
+                },
+                "response": "{'batch_id': 'BATCH-1102-ISO', 'oxygen_isotopes': {'d17O': 0.4, 'd18O': 1.2}, 'water_content_wt': 20.0, 'amino_acid_concentration': 'High (Uracil, Xanthine)', 'presolar_grains': 'High'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 3
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'total_results': 1, 'samples': [{'id': 'MET-ORG-005', 'name': 'Orgueil', 'classification': 'CI1 Carbonaceous Chondrite', 'discovery_year': 1864, 'location': 'Midi-Pyrénées, France', 'parent_body_id': 'COMET-CI', 'analysis_batch_id': 'BATCH-1102-ISO'}]}",
+          "action": "[get_spectroscopic_analysis(batch_id=\"BATCH-1102-ISO\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_spectroscopic_analysis(batch_id=\"BATCH-1102-ISO\")]",
+            "tool_output": {
+              "tool_name": "get_spectroscopic_analysis",
+              "result": "{'batch_id': 'BATCH-1102-ISO', 'oxygen_isotopes': {'d17O': 0.4, 'd18O': 1.2}, 'water_content_wt': 20.0, 'amino_acid_concentration': 'High (Uracil, Xanthine)', 'presolar_grains': 'High'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_meteorite_archive",
+                "args": {
+                  "classification_query": "CI1"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_spectroscopic_analysis",
+                "args": {
+                  "batch_id": "BATCH-1102-ISO"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_meteorite_archive",
+                "arguments": {
+                  "classification_query": "CI1"
+                },
+                "response": "{'total_results': 1, 'samples': [{'id': 'MET-ORG-005', 'name': 'Orgueil', 'classification': 'CI1 Carbonaceous Chondrite', 'discovery_year': 1864, 'location': 'Midi-Pyrénées, France', 'parent_body_id': 'COMET-CI', 'analysis_batch_id': 'BATCH-1102-ISO'}]}"
+              },
+              {
+                "tool_name": "get_spectroscopic_analysis",
+                "arguments": {
+                  "batch_id": "BATCH-1102-ISO"
+                },
+                "response": "{'batch_id': 'BATCH-1102-ISO', 'oxygen_isotopes': {'d17O': 0.4, 'd18O': 1.2}, 'water_content_wt': 20.0, 'amino_acid_concentration': 'High (Uracil, Xanthine)', 'presolar_grains': 'High'}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 3
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 4,
+      "num_steps": 3,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0045",
+        "query_id": 4,
+        "instruction": "Search for Enstatite meteorites and provide their spectroscopic analysis and parent body info."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_meteorite_archive\",\n    \"description\": \"Search the archive for meteorite samples, optionally filtering by classification (e.g., 'Carbonaceous'). Returns metadata and sample details.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"classification_query\": {\n          \"type\": \"string\",\n          \"description\": \"Sub-string to filter meteorite classifications.\"\n        }\n      },\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_spectroscopic_analysis\",\n    \"description\": \"Retrieve detailed chemical and isotopic data for a specific analysis batch. Required for astrochemical characterization.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"batch_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique batch ID returned from the meteorite archive search.\"\n        }\n      },\n      \"required\": [\n        \"batch_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"lookup_parent_body_data\",\n    \"description\": \"Lookup geological and orbital characteristics of the parent body (asteroid or planet) associated with a sample.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"body_id\": {\n          \"type\": \"string\",\n          \"description\": \"The parent body identifier found in meteorite sample details.\"\n        }\n      },\n      \"required\": [\n        \"body_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nSearch for Enstatite meteorites and provide their spectroscopic analysis and parent body info."
+        },
+        {
+          "role": "assistant",
+          "content": "[search_meteorite_archive(classification_query=\"Enstatite\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'total_results': 1, 'samples': [{'id': 'MET-SAH-096', 'name': 'Sahara 97096', 'classification': 'EH3 Enstatite Chondrite', 'discovery_year': 1997, 'location': 'Sahara Desert', 'parent_body_id': 'AST-E-TYPE', 'analysis_batch_id': 'BATCH-5564-ENS'}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_spectroscopic_analysis(batch_id=\"BATCH-5564-ENS\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'batch_id': 'BATCH-5564-ENS', 'oxygen_isotopes': {'d17O': 2.8, 'd18O': 5.4}, 'water_content_wt': 0.02, 'amino_acid_concentration': 'Trace', 'presolar_grains': 'Low'}"
+        },
+        {
+          "role": "assistant",
+          "content": "[lookup_parent_body_data(body_id=\"AST-E-TYPE\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_meteorite_archive\",\n    \"description\": \"Search the archive for meteorite samples, optionally filtering by classification (e.g., 'Carbonaceous'). Returns metadata and sample details.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"classification_query\": {\n          \"type\": \"string\",\n          \"description\": \"Sub-string to filter meteorite classifications.\"\n        }\n      },\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_spectroscopic_analysis\",\n    \"description\": \"Retrieve detailed chemical and isotopic data for a specific analysis batch. Required for astrochemical characterization.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"batch_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique batch ID returned from the meteorite archive search.\"\n        }\n      },\n      \"required\": [\n        \"batch_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"lookup_parent_body_data\",\n    \"description\": \"Lookup geological and orbital characteristics of the parent body (asteroid or planet) associated with a sample.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"body_id\": {\n          \"type\": \"string\",\n          \"description\": \"The parent body identifier found in meteorite sample details.\"\n        }\n      },\n      \"required\": [\n        \"body_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nSearch for Enstatite meteorites and provide their spectroscopic analysis and parent body info.",
+          "action": "[search_meteorite_archive(classification_query=\"Enstatite\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'total_results': 1, 'samples': [{'id': 'MET-SAH-096', 'name': 'Sahara 97096', 'classification': 'EH3 Enstatite Chondrite', 'discovery_year': 1997, 'location': 'Sahara Desert', 'parent_body_id': 'AST-E-TYPE', 'analysis_batch_id': 'BATCH-5564-ENS'}]}",
+          "info": {
+            "agent_action": "[search_meteorite_archive(classification_query=\"Enstatite\")]",
+            "tool_output": {
+              "tool_name": "search_meteorite_archive",
+              "result": "{'total_results': 1, 'samples': [{'id': 'MET-SAH-096', 'name': 'Sahara 97096', 'classification': 'EH3 Enstatite Chondrite', 'discovery_year': 1997, 'location': 'Sahara Desert', 'parent_body_id': 'AST-E-TYPE', 'analysis_batch_id': 'BATCH-5564-ENS'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_meteorite_archive",
+                "args": {
+                  "classification_query": "Enstatite"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_spectroscopic_analysis",
+                "args": {
+                  "batch_id": "BATCH-5564-ENS"
+                },
+                "valid": true
+              },
+              {
+                "tool": "lookup_parent_body_data",
+                "args": {
+                  "body_id": "AST-E-TYPE"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_meteorite_archive",
+                "arguments": {
+                  "classification_query": "Enstatite"
+                },
+                "response": "{'total_results': 1, 'samples': [{'id': 'MET-SAH-096', 'name': 'Sahara 97096', 'classification': 'EH3 Enstatite Chondrite', 'discovery_year': 1997, 'location': 'Sahara Desert', 'parent_body_id': 'AST-E-TYPE', 'analysis_batch_id': 'BATCH-5564-ENS'}]}"
+              },
+              {
+                "tool_name": "get_spectroscopic_analysis",
+                "arguments": {
+                  "batch_id": "BATCH-5564-ENS"
+                },
+                "response": "{'batch_id': 'BATCH-5564-ENS', 'oxygen_isotopes': {'d17O': 2.8, 'd18O': 5.4}, 'water_content_wt': 0.02, 'amino_acid_concentration': 'Trace', 'presolar_grains': 'Low'}"
+              },
+              {
+                "tool_name": "lookup_parent_body_data",
+                "arguments": {
+                  "body_id": "AST-E-TYPE"
+                },
+                "response": "Error: Parent body AST-E-TYPE is unknown or not in database."
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 4
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'total_results': 1, 'samples': [{'id': 'MET-SAH-096', 'name': 'Sahara 97096', 'classification': 'EH3 Enstatite Chondrite', 'discovery_year': 1997, 'location': 'Sahara Desert', 'parent_body_id': 'AST-E-TYPE', 'analysis_batch_id': 'BATCH-5564-ENS'}]}",
+          "action": "[get_spectroscopic_analysis(batch_id=\"BATCH-5564-ENS\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'batch_id': 'BATCH-5564-ENS', 'oxygen_isotopes': {'d17O': 2.8, 'd18O': 5.4}, 'water_content_wt': 0.02, 'amino_acid_concentration': 'Trace', 'presolar_grains': 'Low'}",
+          "info": {
+            "agent_action": "[get_spectroscopic_analysis(batch_id=\"BATCH-5564-ENS\")]",
+            "tool_output": {
+              "tool_name": "get_spectroscopic_analysis",
+              "result": "{'batch_id': 'BATCH-5564-ENS', 'oxygen_isotopes': {'d17O': 2.8, 'd18O': 5.4}, 'water_content_wt': 0.02, 'amino_acid_concentration': 'Trace', 'presolar_grains': 'Low'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_meteorite_archive",
+                "args": {
+                  "classification_query": "Enstatite"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_spectroscopic_analysis",
+                "args": {
+                  "batch_id": "BATCH-5564-ENS"
+                },
+                "valid": true
+              },
+              {
+                "tool": "lookup_parent_body_data",
+                "args": {
+                  "body_id": "AST-E-TYPE"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_meteorite_archive",
+                "arguments": {
+                  "classification_query": "Enstatite"
+                },
+                "response": "{'total_results': 1, 'samples': [{'id': 'MET-SAH-096', 'name': 'Sahara 97096', 'classification': 'EH3 Enstatite Chondrite', 'discovery_year': 1997, 'location': 'Sahara Desert', 'parent_body_id': 'AST-E-TYPE', 'analysis_batch_id': 'BATCH-5564-ENS'}]}"
+              },
+              {
+                "tool_name": "get_spectroscopic_analysis",
+                "arguments": {
+                  "batch_id": "BATCH-5564-ENS"
+                },
+                "response": "{'batch_id': 'BATCH-5564-ENS', 'oxygen_isotopes': {'d17O': 2.8, 'd18O': 5.4}, 'water_content_wt': 0.02, 'amino_acid_concentration': 'Trace', 'presolar_grains': 'Low'}"
+              },
+              {
+                "tool_name": "lookup_parent_body_data",
+                "arguments": {
+                  "body_id": "AST-E-TYPE"
+                },
+                "response": "Error: Parent body AST-E-TYPE is unknown or not in database."
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 4
+          }
+        },
+        {
+          "step": 2,
+          "observation": "{'batch_id': 'BATCH-5564-ENS', 'oxygen_isotopes': {'d17O': 2.8, 'd18O': 5.4}, 'water_content_wt': 0.02, 'amino_acid_concentration': 'Trace', 'presolar_grains': 'Low'}",
+          "action": "[lookup_parent_body_data(body_id=\"AST-E-TYPE\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[lookup_parent_body_data(body_id=\"AST-E-TYPE\")]",
+            "tool_output": {
+              "tool_name": "lookup_parent_body_data",
+              "result": "Error: Parent body AST-E-TYPE is unknown or not in database.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_meteorite_archive",
+                "args": {
+                  "classification_query": "Enstatite"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_spectroscopic_analysis",
+                "args": {
+                  "batch_id": "BATCH-5564-ENS"
+                },
+                "valid": true
+              },
+              {
+                "tool": "lookup_parent_body_data",
+                "args": {
+                  "body_id": "AST-E-TYPE"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_meteorite_archive",
+                "arguments": {
+                  "classification_query": "Enstatite"
+                },
+                "response": "{'total_results': 1, 'samples': [{'id': 'MET-SAH-096', 'name': 'Sahara 97096', 'classification': 'EH3 Enstatite Chondrite', 'discovery_year': 1997, 'location': 'Sahara Desert', 'parent_body_id': 'AST-E-TYPE', 'analysis_batch_id': 'BATCH-5564-ENS'}]}"
+              },
+              {
+                "tool_name": "get_spectroscopic_analysis",
+                "arguments": {
+                  "batch_id": "BATCH-5564-ENS"
+                },
+                "response": "{'batch_id': 'BATCH-5564-ENS', 'oxygen_isotopes': {'d17O': 2.8, 'd18O': 5.4}, 'water_content_wt': 0.02, 'amino_acid_concentration': 'Trace', 'presolar_grains': 'Low'}"
+              },
+              {
+                "tool_name": "lookup_parent_body_data",
+                "arguments": {
+                  "body_id": "AST-E-TYPE"
+                },
+                "response": "Error: Parent body AST-E-TYPE is unknown or not in database."
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 4
+          }
+        }
+      ],
+      "error": null
+    }
+  ]
+}

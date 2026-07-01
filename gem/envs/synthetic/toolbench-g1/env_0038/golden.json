@@ -1,0 +1,276 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_arabic_root",
+            "arguments": {
+              "query_letters": "d-r-s"
+            },
+            "response": "{'id': 'ROOT-DRS', 'letters': 'd-r-s', 'primary_meaning': 'studying, learning, and treading', 'semantic_field': 'Education'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Matches the 'd-r-s' root letters from initial_state."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_derived_vocabulary",
+            "arguments": {
+              "root_id": "ROOT-DRS"
+            },
+            "response": "{'count': 2, 'results': [{'id': 'WRD-DRS-01', 'root_id': 'ROOT-DRS', 'form': 'I', 'word_ar': 'darasa', 'translation': 'to study', 'type': 'verb'}, {'id': 'WRD-DRS-02', 'root_id': 'ROOT-DRS', 'form': 'II', 'word_ar': 'darrasa', 'translation': 'to teach', 'type': 'verb'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Uses the ID retrieved in step 0."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_1_response.results",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_dialect_usage",
+            "arguments": {
+              "word_id": "WRD-DRS-02",
+              "dialect_code": "MAG"
+            },
+            "response": "Error 503: Dialect database service temporarily unavailable."
+          },
+          {
+            "tool_name": "get_dialect_usage",
+            "arguments": {
+              "word_id": "WRD-DRS-02",
+              "dialect_code": "LEV"
+            },
+            "response": "{'word_id': 'WRD-DRS-02', 'dialect': 'LEV', 'pronunciation': 'darres', 'usage_note': 'Commonly used for university lecturers.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Demonstrates error handling by attempting a missing dialect (MAG) and then switching to a supported one (LEV) for the word 'darrasa'."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_arabic_root",
+            "arguments": {
+              "query_letters": "k-t-b"
+            },
+            "response": "{'id': 'ROOT-KTB', 'letters': 'k-t-b', 'primary_meaning': 'writing, books, and marking', 'semantic_field': 'Communication'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieves the root for communication/writing."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_derived_vocabulary",
+            "arguments": {
+              "root_id": "ROOT-KTB"
+            },
+            "response": "{'count': 3, 'results': [{'id': 'WRD-KTB-01', 'root_id': 'ROOT-KTB', 'form': 'I', 'word_ar': 'kataba', 'translation': 'to write', 'type': 'verb'}, {'id': 'WRD-KTB-02', 'root_id': 'ROOT-KTB', 'form': 'II', 'word_ar': 'kattaba', 'translation': 'to make someone write', 'type': 'verb'}, {'id': 'WRD-KTB-03', 'root_id': 'ROOT-KTB', 'form': 'Noun', 'word_ar': 'kitāb', 'translation': 'book', 'type': 'noun'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Fetches vocabulary for the identified root."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_1_response.results",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_dialect_usage",
+            "arguments": {
+              "word_id": "WRD-KTB-03",
+              "dialect_code": "EGY"
+            },
+            "response": "Informative Negative: No specific dialectal variation recorded for this word in the requested region."
+          }
+        ],
+        "evaluation_criteria": [
+          "Handles the scenario where 'kitāb' (WRD-KTB-03) has no dialect entry in EGY by reporting it as an informative negative."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_arabic_root",
+            "arguments": {
+              "query_letters": "s-l-m"
+            },
+            "response": "{'id': 'ROOT-SLM', 'letters': 's-l-m', 'primary_meaning': 'peace, safety, and submission', 'semantic_field': 'Social/Religious'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Decomposes request for 'peace/submission' root."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_derived_vocabulary",
+            "arguments": {
+              "root_id": "ROOT-SLM"
+            },
+            "response": "{'count': 1, 'results': [{'id': 'WRD-SLM-04', 'root_id': 'ROOT-SLM', 'form': 'IV', 'word_ar': 'aslama', 'translation': 'to submit/convert', 'type': 'verb'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Lists vocabulary for ROOT-SLM."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_arabic_root",
+            "arguments": {
+              "query_letters": "sl"
+            },
+            "response": "Error: Root not found in database."
+          }
+        ],
+        "evaluation_criteria": [
+          "Demonstrates handling a malformed query (too short) and recovering by re-running the correct root search."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_arabic_root",
+            "arguments": {
+              "query_letters": "q-r-a"
+            },
+            "response": "{'id': 'ROOT-QR-A', 'letters': 'q-r-a', 'primary_meaning': 'reading, reciting, and gathering', 'semantic_field': 'Education/Religious'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieves root metadata for reading/reciting."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_derived_vocabulary",
+            "arguments": {
+              "root_id": "ROOT-QR-A"
+            },
+            "response": "No vocabulary found for this root ID."
+          }
+        ],
+        "evaluation_criteria": [
+          "Execution against the specific ID found."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_arabic_root",
+            "arguments": {
+              "query_letters": "j-m-l"
+            },
+            "response": "{'id': 'ROOT-JML', 'letters': 'j-m-l', 'primary_meaning': 'beauty, gathering, and camels', 'semantic_field': 'Aesthetics/Nature'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Targets the 'beauty' root."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_derived_vocabulary",
+            "arguments": {
+              "root_id": "ROOT-JML"
+            },
+            "response": "No vocabulary found for this root ID."
+          }
+        ],
+        "evaluation_criteria": [
+          "Fetches vocabulary for ROOT-JML."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_dialect_usage",
+            "arguments": {
+              "word_id": "INVALID-ID",
+              "dialect_code": "GLF"
+            },
+            "response": "Informative Negative: No specific dialectal variation recorded for this word in the requested region."
+          }
+        ],
+        "evaluation_criteria": [
+          "Handles a 400 Bad Request error for an invalid ID and proceeds to work with available root data."
+        ]
+      }
+    ]
+  }
+]

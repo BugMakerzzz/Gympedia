@@ -1,0 +1,42 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "Check the patient census for clinic CL-NORTH-01 and provide an update on Noah Thompson's pending vaccinations, specifically including medical information about the polio vaccine.",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "Please pull the health profile for Ava Chen (PAT-1129) and provide medical details on her missing MMR vaccine, then show me the current census for her clinic, CL-EAST-02.",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "I need to know which immunizations Liam Henderson (PAT-7721) is currently missing and the medical background, such as recommended ages and risks, for each of those vaccines.",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "Can you look up Noah Thompson (PAT-4410) to see his missing immunizations and provide the medical prevention notes for the DTaP vaccine?",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 4,
+    "instruction": "Show me the general clinic census, then check the health profile for Emma Rodriguez (PAT-8832) and provide some general medical information about the MMR vaccine.",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  }
+]

@@ -1,0 +1,236 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_sample_analysis",
+            "arguments": {
+              "sample_id": "MET-732"
+            },
+            "response": "{'id': 'MET-732', 'common_name': 'Allende', 'classification': 'CV3 Carbonaceous Chondrite', 'discovery_year': 1969, 'parent_body_id': 'PB-CER-01'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Tool call correctly targets the Allende meteorite (MET-732)."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.parent_body_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "retrieve_parent_body_details",
+            "arguments": {
+              "parent_body_id": "PB-CER-01"
+            },
+            "response": "{'id': 'PB-CER-01', 'name': 'Ceres Analogue', 'region': 'Main Asteroid Belt', 'orbital_period_years': 4.6, 'primary_minerals': ['Magnetite', 'Olivine', 'Calcium-Aluminum-rich Inclusions (CAIs)']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Argument matches the parent_body_id field from the previous step's response.",
+          "The final synthesis groups results under a '## Allende (MET-732)' header.",
+          "The report includes the discovery year (1969) and the specific mineral 'Magnetite' from the parent body."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_sample_analysis",
+            "arguments": {
+              "sample_id": "MET-001"
+            },
+            "response": "{'id': 'MET-001', 'common_name': 'Murchison', 'classification': 'CM2 Carbonaceous Chondrite', 'discovery_year': 1969, 'parent_body_id': 'PB-73P-SCH'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Tool call correctly targets the Murchison meteorite (MET-001)."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.parent_body_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "retrieve_parent_body_details",
+            "arguments": {
+              "parent_body_id": "PB-73P-SCH"
+            },
+            "response": "{'id': 'PB-73P-SCH', 'name': 'Comet 73P/Schwassmann-Wachmann', 'region': 'Outer Solar System / Kuiper Belt', 'orbital_period_years': 5.4, 'primary_minerals': ['Amorphous Silicates', 'Amino Acids', 'Water Ice']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The response identifies the sample as a CM2 Carbonaceous Chondrite.",
+          "Synthesis presents the connection between amino acids found in the parent body and the sample classification.",
+          "Verification of the session includes Sample ID MET-001 and Parent Body ID PB-73P-SCH."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_sample_analysis",
+            "arguments": {
+              "sample_id": "MET-UNKNOWN-99"
+            },
+            "response": "Error: Sample ID not found."
+          }
+        ],
+        "evaluation_criteria": [
+          "Demonstrates a tool failure/error scenario by attempting to access a non-existent ID."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_sample_analysis",
+            "arguments": {
+              "sample_id": "MET-869"
+            },
+            "response": "{'id': 'MET-869', 'common_name': 'NWA 869', 'classification': 'L3-6 Ordinary Chondrite', 'discovery_year': 2000, 'parent_body_id': 'PB-S-TYP-04'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent recovers from step 0 error by using a valid ID from the initial_state."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.parent_body_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "retrieve_parent_body_details",
+            "arguments": {
+              "parent_body_id": "PB-S-TYP-04"
+            },
+            "response": "{'id': 'PB-S-TYP-04', 'name': 'S-type Asteroid (Flora family)', 'region': 'Inner Main Belt', 'orbital_period_years': 3.27, 'primary_minerals': ['Pyroxene', 'Iron-Nickel Metal']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Final output includes a 'Knowledge Pivot' note acknowledging the missing data for the first requested ID.",
+          "Data for NWA 869 is presented in a structured table or list including the 3.27 year orbital period."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_sample_analysis",
+            "arguments": {
+              "sample_id": "MET-445"
+            },
+            "response": "{'id': 'MET-445', 'common_name': 'Chelyabinsk', 'classification': 'LL5 Ordinary Chondrite', 'discovery_year': 2013, 'parent_body_id': 'PB-8K-NEO'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieves details for Chelyabinsk (MET-445)."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.parent_body_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "retrieve_parent_body_details",
+            "arguments": {
+              "parent_body_id": "PB-8K-NEO"
+            },
+            "response": "{'id': 'PB-8K-NEO', 'name': 'Near-Earth Object 8K-Delta', 'region': 'Apollo Asteroids', 'orbital_period_years': 1.4, 'primary_minerals': ['Olivine', 'Troilite']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The synthesis highlights the 'Apollo Asteroids' region for PB-8K-NEO.",
+          "Final output presents data in human-readable Markdown with identifiers for verification."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_meteorite_catalog",
+            "arguments": {},
+            "response": "[{'id': 'MET-732', 'name': 'Allende'}, {'id': 'MET-001', 'name': 'Murchison'}, {'id': 'MET-869', 'name': 'NWA 869'}, {'id': 'MET-445', 'name': 'Chelyabinsk'}, {'id': 'MET-999', 'name': 'Orgueil'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "Initial step to discover available samples in the database."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_sample_analysis",
+            "arguments": {
+              "sample_id": "MET-999"
+            },
+            "response": "{'id': 'MET-999', 'common_name': 'Orgueil', 'classification': 'CI1 Carbonaceous Chondrite', 'discovery_year': 1864, 'parent_body_id': 'PB-1P-HAL'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieves analysis for Orgueil (MET-999) based on the catalog list."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.parent_body_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "retrieve_parent_body_details",
+            "arguments": {
+              "parent_body_id": "PB-1P-HAL"
+            },
+            "response": "{'id': 'PB-1P-HAL', 'name': 'Comet 1P/Halley', 'region': 'Oort Cloud / Trans-Neptunian', 'orbital_period_years': 76.1, 'primary_minerals': ['Organic refractory material', 'Enstatite']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The report connects the CI1 Carbonaceous Chondrite classification with the 76.1 year orbital period of Comet 1P/Halley.",
+          "Synthesis uses headers (## Orgueil) and numbered lists for mineralogy (Organic refractory material, Enstatite)."
+        ]
+      }
+    ]
+  }
+]

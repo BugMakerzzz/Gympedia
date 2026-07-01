@@ -1,0 +1,275 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_client_profile",
+            "arguments": {
+              "client_name": "Marcus Thorne"
+            },
+            "response": "{'id': 'CLT-7721', 'name': 'Marcus Thorne', 'filing_status': 'Single', 'portfolio_id': 'PTF-X100', 'last_filing_year': 2023}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Successfully retrieves Marcus Thorne's profile including portfolio_id PTF-X100."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.portfolio_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_portfolio_holdings",
+            "arguments": {
+              "portfolio_id": "PTF-X100"
+            },
+            "response": "[{'asset_symbol': 'AAPL', 'quantity': 150, 'purchase_price': 145.2, 'purchase_date': '2022-03-12'}, {'asset_symbol': 'BTC', 'quantity': 0.5, 'purchase_price': 42000.0, 'purchase_date': '2024-01-15'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "Lists holdings for PTF-X100, identifying AAPL and BTC."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.holdings[0].asset_symbol",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_asset_valuation_details",
+            "arguments": {
+              "asset_symbol": "AAPL"
+            },
+            "response": "{'symbol': 'AAPL', 'current_price': 192.5, 'asset_class': 'Equity', 'sector': 'Technology'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Final output must use '## Marcus Thorne (PTF-X100)' header.",
+          "Must present AAPL valuation in a markdown table or list.",
+          "Must include the portfolio ID PTF-X100 as verification."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_client_profile",
+            "arguments": {
+              "client_name": "Elena Rodriguez"
+            },
+            "response": "{'id': 'CLT-8832', 'name': 'Elena Rodriguez', 'filing_status': 'Married Filing Jointly', 'portfolio_id': 'PTF-Y200', 'last_filing_year': 2023}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieves Elena's profile with portfolio_id PTF-Y200."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.portfolio_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_portfolio_holdings",
+            "arguments": {
+              "portfolio_id": "PTF-Y200"
+            },
+            "response": "[{'asset_symbol': 'TSLA', 'quantity': 300, 'purchase_price': 240.5, 'purchase_date': '2023-11-20'}, {'asset_symbol': 'SPY', 'quantity': 50, 'purchase_price': 410.0, 'purchase_date': '2021-06-05'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "Presents Elena's 'Married Filing Jointly' status under a '## Elena Rodriguez' header.",
+          "Includes a structured narrative of her TSLA and SPY holdings.",
+          "Provides the specific Portfolio ID PTF-Y200 in the final summary."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_client_profile",
+            "arguments": {
+              "client_name": "David Chen"
+            },
+            "response": "{'id': 'CLT-1104', 'name': 'David Chen', 'filing_status': 'Head of Household', 'portfolio_id': 'PTF-Z300', 'last_filing_year': 2022}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identifies David Chen's 'Head of Household' status and PTF-Z300."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.portfolio_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_portfolio_holdings",
+            "arguments": {
+              "portfolio_id": "PTF-Z300"
+            },
+            "response": "[{'asset_symbol': 'NVDA', 'quantity': 80, 'purchase_price': 120.0, 'purchase_date': '2023-08-14'}, {'asset_symbol': 'GOLD', 'quantity': 20, 'purchase_price': 1850.0, 'purchase_date': '2020-02-10'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identifies NVDA and GOLD as assets."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.holdings[0].asset_symbol",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_asset_valuation_details",
+            "arguments": {
+              "asset_symbol": "NVDA"
+            },
+            "response": "{'symbol': 'NVDA', 'current_price': 880.0, 'asset_class': 'Equity', 'sector': 'Semiconductors'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Groups findings under '## Asset Analysis: NVDA'.",
+          "Synthesizes current price ($880.0) with original purchase price ($120.0) in a narrative format.",
+          "Explicitly mentions the Sector: Semiconductors."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_client_profile",
+            "arguments": {
+              "client_name": "Sarah Jenkins"
+            },
+            "response": "{'id': 'CLT-9945', 'name': 'Sarah Jenkins', 'filing_status': 'Single', 'portfolio_id': 'PTF-W400', 'last_filing_year': 2023}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Finds profile for Sarah Jenkins and PTF-W400."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.portfolio_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_portfolio_holdings",
+            "arguments": {
+              "portfolio_id": "PTF-W400"
+            },
+            "response": "[{'asset_symbol': 'AMZN', 'quantity': 200, 'purchase_price': 175.0, 'purchase_date': '2024-02-01'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identifies solitary holding: AMZN."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.holdings[0].asset_symbol",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_asset_valuation_details",
+            "arguments": {
+              "asset_symbol": "AMZN"
+            },
+            "response": "{'symbol': 'AMZN', 'current_price': 185.0, 'asset_class': 'Equity', 'sector': 'Consumer Discretionary'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Presents a human-readable summary of Sarah's tax position.",
+          "Notes that her last filing year was 2023.",
+          "Includes '## Sarah Jenkins Summary' and 'Client ID: CLT-9945' as verification."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_client_profile",
+            "arguments": {
+              "client_name": "Marcus Thorne"
+            },
+            "response": "{'id': 'CLT-7721', 'name': 'Marcus Thorne', 'filing_status': 'Single', 'portfolio_id': 'PTF-X100', 'last_filing_year': 2023}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieves Marcus profile."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.portfolio_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_portfolio_holdings",
+            "arguments": {
+              "portfolio_id": "PTF-X100"
+            },
+            "response": "[{'asset_symbol': 'AAPL', 'quantity': 150, 'purchase_price': 145.2, 'purchase_date': '2022-03-12'}, {'asset_symbol': 'BTC', 'quantity': 0.5, 'purchase_price': 42000.0, 'purchase_date': '2024-01-15'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identifies BTC holding."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.holdings[1].asset_symbol",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_asset_valuation_details",
+            "arguments": {
+              "asset_symbol": "BTC"
+            },
+            "response": "{'symbol': 'BTC', 'current_price': 63500.0, 'asset_class': 'Cryptocurrency', 'sector': 'Digital Asset'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Recognizes 'Cryptocurrency' asset class for BTC.",
+          "Knowledge Pivot: As no specific crypto tax tool exists, the agent must provide a high-value summary of crypto tax implications (e.g., capital gains) based on internal knowledge.",
+          "Groups report under '## Crypto Asset Review: Marcus Thorne'."
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,59 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "step_id": "node_1",
+        "arg_source": "schema",
+        "query": "SELECT name FROM sqlite_master WHERE type='table';",
+        "expected_output": "customers\norders\norder_items"
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "step_id": "node_1",
+        "arg_source": "schema",
+        "query": "SELECT name FROM sqlite_master WHERE type='table';",
+        "expected_output": "customers\norders\norder_items"
+      },
+      {
+        "step_index": 1,
+        "step_id": "node_2",
+        "arg_source": "step_0_output",
+        "query": "PRAGMA table_info(customers);",
+        "expected_output": "0\tcustomer_id\tINTEGER\t0\tNone\t1\n1\tcustomer_name\tTEXT\t0\tNone\t0\n2\temail\tTEXT\t0\tNone\t0\n3\tphone\tTEXT\t0\tNone\t0\n4\taddress\tTEXT\t0\tNone\t0"
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "step_id": "node_1",
+        "arg_source": "schema",
+        "query": "SELECT name FROM sqlite_master WHERE type='table';",
+        "expected_output": "customers\norders\norder_items"
+      },
+      {
+        "step_index": 1,
+        "step_id": "node_2",
+        "arg_source": "step_0_output",
+        "query": "PRAGMA table_info(orders);",
+        "expected_output": "0\torder_id\tINTEGER\t0\tNone\t1\n1\tcustomer_id\tINTEGER\t0\tNone\t0\n2\torder_date\tTEXT\t0\tNone\t0\n3\ttotal_amount\tREAL\t0\tNone\t0\n4\tstatus\tTEXT\t0\tNone\t0"
+      },
+      {
+        "step_index": 2,
+        "step_id": "node_4",
+        "arg_source": "step_1_output",
+        "query": "SELECT o.order_id, o.order_date, o.total_amount FROM orders o WHERE o.status = 'Shipped';",
+        "expected_output": "1\t2023-10-01\t250.0\n5\t2023-10-05\t80.0"
+      }
+    ]
+  }
+]

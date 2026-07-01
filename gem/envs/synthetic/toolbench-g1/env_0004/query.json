@@ -1,0 +1,37 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "I'm looking for comprehensive information on Measles (Rubeola). Could you tell me its symptoms, details about any educational materials available, and the recommended prevention methods?",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "What are the symptoms of Hand, Foot, and Mouth Disease, and how can it be prevented?",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "I'd like to find information on Pertussis (Whooping Cough), specifically its symptoms and details about the educational guide related to it.",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "Please provide an overview of Varicella (Chickenpox), including its symptoms, information on any available educational materials, and how to prevent it.",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 4,
+    "instruction": "Could you tell me the symptoms of Respiratory Syncytial Virus (RSV) and give me details on the educational material associated with this condition?",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  }
+]

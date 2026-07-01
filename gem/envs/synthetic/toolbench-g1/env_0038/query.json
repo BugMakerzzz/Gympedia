@@ -1,0 +1,57 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "I'm interested in the Arabic root d-r-s. Could you find its primary meaning, list the verbs derived from it, and then see if there's any specific information on how the word for 'to teach' is used in the Maghrebi or Levantine dialects?",
+    "skill_path": [
+      "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "Please look up the Arabic root k-t-b and list all the vocabulary words derived from it. I'd also like to know if there are any specific dialectal usage notes for the word 'book' in Egyptian Arabic.",
+    "skill_path": [
+      "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "Could you search for the Arabic root s-l-m and list its derived vocabulary? Also, please try searching for a root with the letters 'sl' to see if anything comes up.",
+    "skill_path": [
+      "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "Please find the primary meaning and semantic field for the Arabic root q-r-a, and then provide a list of all vocabulary words that are derived from this root.",
+    "skill_path": [
+      "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 4,
+    "instruction": "I'd like to investigate the Arabic root j-m-l. Can you find its meaning and list its derived vocabulary? Also, check if there are any specific usage notes for the resulting words in the Gulf dialect.",
+    "skill_path": [
+      "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+      "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  }
+]

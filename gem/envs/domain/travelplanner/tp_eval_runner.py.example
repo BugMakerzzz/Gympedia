@@ -1,0 +1,202 @@
+"""Standalone TravelPlanner evaluation runner.
+
+This script is executed *inside the ``travelplanner`` conda env* (old
+langchain/openai/pandas stack + the TravelPlanner sandbox database) by the GEM
+wrapper via ``conda run``.  It takes one natural-language plan produced by the
+GEM policy and reproduces the official TravelPlanner sole-planning evaluation
+pipeline for a single instance:
+
+  1. Parse the NL plan into the structured JSON plan with an LLM (the original
+     benchmark uses GPT-4 for this "plan format conversion" step).
+  2. Run the commonsense and hard constraint evaluators against the sandbox
+     database (``evaluation/commonsense_constraint.py`` + ``hard_constraint.py``).
+  3. Emit a JSON result line with delivery / commonsense / hard / final pass.
+
+Input/Output is via JSON files so the parent (GEM, different conda env) stays
+fully decoupled from this env's dependencies.
+
+NOTE: copy this file to ``tp_eval_runner.py`` and provide credentials via the
+``OPENAI_BASE_URL`` / ``OPENAI_API_KEY`` environment variables.
+"""
+
+import argparse
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+_ROOT = Path(__file__).resolve().parent
+
+# OpenAI-compatible gateway (mirrors gem.utils.model so both envs hit the same
+# backend; the runner cannot import gem because it lives in a different env).
+OPENAI_BASE_URL = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1/")
+OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")
+
+PARSE_PREFIX = """Please assist me in extracting valid information from a given natural language text and reconstructing it in JSON format, as demonstrated in the following example. If transportation details indicate a journey from one city to another (e.g., from A to B), the 'current_city' should be updated to the destination city (in this case, B). Use a ';' to separate different attractions, with each attraction formatted as 'Name, City'. If there's information about transportation, ensure that the 'current_city' aligns with the destination mentioned in the transportation details (i.e., the current city should follow the format 'from A to B'). Also, ensure that all flight numbers and costs are followed by a colon (i.e., 'Flight Number:' and 'Cost:'), consistent with the provided example. Each item should include ['day', 'current_city', 'transportation', 'breakfast', 'attraction', 'lunch', 'dinner', 'accommodation']. Replace non-specific information like 'eat at home/on the road' with '-'. Additionally, delete any '$' symbols.
+-----EXAMPLE-----
+ [{
+        "days": 1,
+        "current_city": "from Dallas to Peoria",
+        "transportation": "Flight Number: 4044830, from Dallas to Peoria, Departure Time: 13:10, Arrival Time: 15:01",
+        "breakfast": "-",
+        "attraction": "Peoria Historical Society, Peoria;Peoria Holocaust Memorial, Peoria;",
+        "lunch": "-",
+        "dinner": "Tandoor Ka Zaika, Peoria",
+        "accommodation": "Bushwick Music Mansion, Peoria"
+    },
+    {
+        "days": 2,
+        "current_city": "Peoria",
+        "transportation": "-",
+        "breakfast": "Tandoor Ka Zaika, Peoria",
+        "attraction": "Peoria Riverfront Park, Peoria;The Peoria PlayHouse, Peoria;Glen Oak Park, Peoria;",
+        "lunch": "Cafe Hashtag LoL, Peoria",
+        "dinner": "The Curzon Room - Maidens Hotel, Peoria",
+        "accommodation": "Bushwick Music Mansion, Peoria"
+    },
+    {
+        "days": 3,
+        "current_city": "from Peoria to Dallas",
+        "transportation": "Flight Number: 4045904, from Peoria to Dallas, Departure Time: 07:09, Arrival Time: 09:20",
+        "breakfast": "-",
+        "attraction": "-",
+        "lunch": "-",
+        "dinner": "-",
+        "accommodation": "-"
+    }]
+-----EXAMPLE END-----
+"""
+
+
+def parse_plan_with_llm(plan_text: str, model_path: str) -> str:
+    import openai
+
+    openai.api_base = OPENAI_BASE_URL
+    openai.api_key = OPENAI_API_KEY
+    prompt = PARSE_PREFIX + "Text:\n" + plan_text + "\nJSON:\n"
+    completion = openai.ChatCompletion.create(
+        model=model_path,
+        messages=[
+            {"role": "system", "content": "You are a helpful assistant."},
+            {"role": "user", "content": prompt},
+        ],
+        temperature=0,
+    )
+    return completion["choices"][0]["message"]["content"]
+
+
+def extract_json_plan(text: str):
+    """Extract the list-of-day-dicts plan from the parser output."""
+    candidate = None
+    if "```json" in text:
+        try:
+            candidate = text.split("```json")[1].split("```")[0]
+        except Exception:
+            candidate = None
+    if candidate is None and "```" in text:
+        try:
+            candidate = text.split("```")[1].split("```")[0]
+        except Exception:
+            candidate = None
+    if candidate is None:
+        # fall back to the outermost [ ... ]
+        start = text.find("[")
+        end = text.rfind("]")
+        if start != -1 and end != -1 and end > start:
+            candidate = text[start : end + 1]
+    if candidate is None:
+        return None
+    candidate = candidate.strip()
+    for loader in (json.loads, eval):
+        try:
+            plan = loader(candidate)
+            if isinstance(plan, list):
+                return plan
+        except Exception:
+            continue
+    return None
+
+
+def run_eval(query_data, plan):
+    # The evaluation modules chdir to their own directory on import and load the
+    # sandbox database via "../database/...".  Import them with the vendored repo
+    # root on sys.path so `utils`/`tools` resolve.
+    sys.path.insert(0, str(_ROOT))
+    prev_cwd = os.getcwd()
+    try:
+        from evaluation import commonsense_constraint
+        from evaluation import hard_constraint
+    finally:
+        # commonsense/hard chdir into evaluation/; keep that cwd for the tools.
+        pass
+
+    commonsense_info = commonsense_constraint.evaluation(query_data, plan)
+    commonsense_pass = True
+    for key, val in commonsense_info.items():
+        if val[0] is not None and not val[0]:
+            commonsense_pass = False
+            break
+
+    hard_pass = False
+    hard_info = None
+    if commonsense_info["is_not_absent"][0] and commonsense_info["is_valid_information_in_sandbox"][0]:
+        hard_info = hard_constraint.evaluation(query_data, plan)
+        hard_pass = True
+        for key, val in hard_info.items():
+            if val[0] is not None and val[0] == False:  # noqa: E712 (mirror original)
+                hard_pass = False
+                break
+
+    os.chdir(prev_cwd)
+
+    def _jsonable(info):
+        if info is None:
+            return None
+        return {k: [bool(v[0]) if v[0] is not None else None, v[1]] for k, v in info.items()}
+
+    return {
+        "commonsense_info": _jsonable(commonsense_info),
+        "hard_info": _jsonable(hard_info),
+        "commonsense_pass": bool(commonsense_pass),
+        "hard_pass": bool(hard_pass),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input", required=True)
+    parser.add_argument("--output", required=True)
+    parser.add_argument("--parser_model", default="gpt-4o-2024-11-20")
+    args = parser.parse_args()
+
+    with open(args.input, "r", encoding="utf-8") as f:
+        payload = json.load(f)
+    query_data = payload["query_data"]
+    plan_text = payload["plan_text"]
+
+    result = {"delivery": False, "parsed_ok": False, "commonsense_pass": False,
+              "hard_pass": False, "final_pass": False, "error": None}
+
+    try:
+        parser_out = parse_plan_with_llm(plan_text, args.parser_model)
+        plan = extract_json_plan(parser_out)
+        if plan:
+            result["delivery"] = True
+            result["parsed_ok"] = True
+            eval_res = run_eval(query_data, plan)
+            result.update(eval_res)
+            result["final_pass"] = bool(result["commonsense_pass"] and result["hard_pass"])
+        else:
+            result["error"] = "plan_parse_failed"
+    except Exception as e:  # noqa: BLE001
+        import traceback
+        result["error"] = f"{type(e).__name__}: {e}"
+        result["traceback"] = traceback.format_exc()
+
+    with open(args.output, "w", encoding="utf-8") as f:
+        json.dump(result, f, ensure_ascii=False)
+
+
+if __name__ == "__main__":
+    main()

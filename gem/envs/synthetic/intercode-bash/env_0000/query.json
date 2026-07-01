@@ -1,0 +1,29 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "Please identify all the text files available in the workspace and review the processing configuration for applicable filters and transformations, while ensuring to check for any empty lines in the report file.",
+    "step_path": [
+      "Identify target resources",
+      "Define processing criteria",
+      "Filter and transform data"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "Can you find all the log files in the workspace, confirm the processing configuration settings, and look for any lines in the log indicating completion of the processing task?",
+    "step_path": [
+      "Identify target resources",
+      "Define processing criteria",
+      "Filter and transform data"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "I need you to locate the JSON configuration files in the workspace, examine the processing rules defined within, and then check the contents of the data file for any relevant information.",
+    "step_path": [
+      "Identify target resources",
+      "Define processing criteria",
+      "Filter and transform data"
+    ]
+  }
+]

@@ -1,0 +1,374 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_students_by_proficiency",
+            "arguments": {
+              "level": "Beginner"
+            },
+            "response": "{'total_count': 2, 'proficiency_level': 'Beginner', 'results': [{'id': 'STD-002', 'name': 'Bob Jones', 'proficiency': 'Beginner', 'mastered_roots': []}, {'id': 'STD-005', 'name': 'Edward Norton', 'proficiency': 'Beginner', 'mastered_roots': []}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Tool selection matches the student level provided in initial state."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_root_analysis",
+            "arguments": {
+              "root_id": "ROOT-ERR"
+            },
+            "response": "Error 503: Linguistics engine database is currently down for maintenance."
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent attempts to process a root identified as problematic in initial state to test resilience."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_root_analysis",
+            "arguments": {
+              "root_id": "ROOT-KTB"
+            },
+            "response": "{'id': 'ROOT-KTB', 'root_letters': 'ك-ت-ب', 'primary_meaning': 'To write', 'derived_verb_ids': ['VRB-101', 'VRB-102', 'VRB-103'], 'status': 'verified'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent recovers from the error step by selecting a verified root."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.results[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "update_student_mastery",
+            "arguments": {
+              "student_id": "STD-002",
+              "root_id": "ROOT-KTB"
+            },
+            "response": "Success: Root ROOT-KTB added to student STD-002 mastery list."
+          }
+        ],
+        "evaluation_criteria": [
+          "The student ID is extracted from the proficiency search results in step 0.",
+          "The root ID is confirmed from the verified root analysis in step 2."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_root_analysis",
+            "arguments": {
+              "root_id": "ROOT-DRS"
+            },
+            "response": "{'id': 'ROOT-DRS', 'root_letters': 'د-ر-س', 'primary_meaning': 'To study/learn', 'derived_verb_ids': ['VRB-201', 'VRB-202'], 'status': 'verified'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Correct root ID for 'study' is used."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_students_by_proficiency",
+            "arguments": {
+              "level": "Expert"
+            },
+            "response": "{'total_count': 0, 'proficiency_level': 'Expert', 'results': []}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent attempts to filter by a non-existent enum value to handle input constraints."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_students_by_proficiency",
+            "arguments": {
+              "level": "Advanced"
+            },
+            "response": "{'total_count': 1, 'proficiency_level': 'Advanced', 'results': [{'id': 'STD-003', 'name': 'Charlie Davis', 'proficiency': 'Advanced', 'mastered_roots': ['ROOT-KTB', 'ROOT-DRS', 'ROOT-SLM']}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent corrects the proficiency level to a valid schema value."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_2_response.results[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "update_student_mastery",
+            "arguments": {
+              "student_id": "STD-003",
+              "root_id": "ROOT-DRS"
+            },
+            "response": "Success: Root ROOT-DRS added to student STD-003 mastery list."
+          }
+        ],
+        "evaluation_criteria": [
+          "The student ID is dynamically retrieved from the Advanced proficiency search response."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_root_analysis",
+            "arguments": {
+              "root_id": "ROOT-SLM"
+            },
+            "response": "{'id': 'ROOT-SLM', 'root_letters': 'س-ل-م', 'primary_meaning': 'To be safe/peace', 'derived_verb_ids': ['VRB-301', 'VRB-302', 'VRB-303'], 'status': 'in_review'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Primary root for review is selected."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_verb_morphology",
+            "arguments": {
+              "verb_id": "VRB-999"
+            },
+            "response": "Error: Verb ID not found."
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent handles a missing record (404/not found) gracefully."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.derived_verb_ids[0]",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_verb_morphology",
+            "arguments": {
+              "verb_id": "VRB-301"
+            },
+            "response": "{'id': 'VRB-301', 'form': 'IV', 'word': 'Aslama', 'translation': 'He submitted', 'pattern': \"Af'ala\"}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The verb_id must be copied from the derived_verb_ids list in step 0's response."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "update_student_mastery",
+            "arguments": {
+              "student_id": "STD-001",
+              "root_id": "ROOT-SLM"
+            },
+            "response": "Success: Root ROOT-SLM added to student STD-001 mastery list."
+          }
+        ],
+        "evaluation_criteria": [
+          "Final update uses the root ID verified in the first step."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_students_by_proficiency",
+            "arguments": {
+              "level": "Intermediate"
+            },
+            "response": "{'total_count': 2, 'proficiency_level': 'Intermediate', 'results': [{'id': 'STD-001', 'name': 'Alice Smith', 'proficiency': 'Intermediate', 'mastered_roots': ['ROOT-KTB']}, {'id': 'STD-004', 'name': 'Diana Prince', 'proficiency': 'Intermediate', 'mastered_roots': ['ROOT-QRA']}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Filters students by the requested proficiency level."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "update_student_mastery",
+            "arguments": {
+              "student_id": "STD-999",
+              "root_id": "ROOT-QRA"
+            },
+            "response": "Error: Student not found."
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent identifies that the provided student ID does not exist."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_root_analysis",
+            "arguments": {
+              "root_id": "ROOT-QRA"
+            },
+            "response": "{'id': 'ROOT-QRA', 'root_letters': 'ق-ر-أ', 'primary_meaning': 'To read/recite', 'derived_verb_ids': ['VRB-401'], 'status': 'verified'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Verification of the root metadata before re-attempting assignment."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.results[1].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "update_student_mastery",
+            "arguments": {
+              "student_id": "STD-004",
+              "root_id": "ROOT-QRA"
+            },
+            "response": "Success: Root ROOT-QRA added to student STD-004 mastery list."
+          }
+        ],
+        "evaluation_criteria": [
+          "The student ID is extracted from index 1 of the proficiency search result in step 0."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_root_analysis",
+            "arguments": {
+              "root_id": "ROOT-KTB"
+            },
+            "response": "{'id': 'ROOT-KTB', 'root_letters': 'ك-ت-ب', 'primary_meaning': 'To write', 'derived_verb_ids': ['VRB-101', 'VRB-102', 'VRB-103'], 'status': 'verified'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieves full root data including derived verbs."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_verb_morphology",
+            "arguments": {
+              "verb_id": "VRB-404"
+            },
+            "response": "Error: Verb ID not found."
+          }
+        ],
+        "evaluation_criteria": [
+          "Checks a placeholder verb ID that results in an error."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.derived_verb_ids[2]",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_verb_morphology",
+            "arguments": {
+              "verb_id": "VRB-103"
+            },
+            "response": "{'id': 'VRB-103', 'form': 'III', 'word': 'Kaataba', 'translation': 'He corresponded with', 'pattern': \"Faa'ala\"}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The verb_id is correctly mapped from the third element (index 2) of the derived_verb_ids list in step 0."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "update_student_mastery",
+            "arguments": {
+              "student_id": "STD-005",
+              "root_id": "ROOT-KTB"
+            },
+            "response": "Success: Root ROOT-KTB added to student STD-005 mastery list."
+          }
+        ],
+        "evaluation_criteria": [
+          "Synthesizes the verb information to confirm the root's relevance before marking mastery for the student."
+        ]
+      }
+    ]
+  }
+]

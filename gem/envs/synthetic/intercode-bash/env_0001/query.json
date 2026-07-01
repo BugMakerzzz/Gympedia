@@ -1,0 +1,38 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "Please extract and sort all log entries from the target data.",
+    "step_path": [
+      "Identify target resources",
+      "Execute data retrieval",
+      "Aggregate and format results"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "I need to gather and sort all user data from the target information.",
+    "step_path": [
+      "Identify target resources",
+      "Execute data retrieval",
+      "Aggregate and format results"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "Can you provide a line count for the extracted log entries and save it to a summary report?",
+    "step_path": [
+      "Identify target resources",
+      "Execute data retrieval",
+      "Aggregate and format results"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "Please create a summary report for the retrieved user data entries.",
+    "step_path": [
+      "Identify target resources",
+      "Execute data retrieval",
+      "Aggregate and format results"
+    ]
+  }
+]

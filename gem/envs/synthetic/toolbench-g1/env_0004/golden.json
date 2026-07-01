@@ -1,0 +1,241 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_condition_by_name",
+            "arguments": {
+              "name_query": "Measles (Rubeola)"
+            },
+            "response": "{'id': 'COND-ME-01', 'name': 'Measles (Rubeola)', 'symptoms': ['High fever', 'Cough', 'Runny nose', 'Koplik spots', 'Red rash'], 'prevention_id': 'PREV-VAC-99', 'material_id': 'MAT-7721', 'severity': 'High'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Tool call uses exact name from initial_state."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.material_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_material_details",
+            "arguments": {
+              "material_id": "MAT-7721"
+            },
+            "response": "{'id': 'MAT-7721', 'title': 'Measles: A Guide for Parents', 'reading_level': 'Grade 6', 'word_count': 850, 'last_reviewed': '2024-11-15'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Argument material_id is retrieved from step 0 response."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.prevention_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_prevention_info",
+            "arguments": {
+              "prevention_id": "PREV-VAC-99"
+            },
+            "response": "{'id': 'PREV-VAC-99', 'method': 'MMR Vaccination', 'efficacy_rate': '97%', 'recommended_age': '12-15 months and 4-6 years'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Argument prevention_id is retrieved from step 0 response.",
+          "Final output uses ## Measles (Rubeola) header.",
+          "Final output includes IDs COND-ME-01 and PREV-VAC-99."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_condition_by_name",
+            "arguments": {
+              "name_query": "Hand, Foot, and Mouth Disease"
+            },
+            "response": "{'id': 'COND-HF-02', 'name': 'Hand, Foot, and Mouth Disease', 'symptoms': ['Fever', 'Sore throat', 'Painful sores in mouth', 'Skin rash on palms'], 'prevention_id': 'PREV-HYG-12', 'material_id': 'MAT-3340', 'severity': 'Moderate'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Tool call uses exact name from initial_state."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.prevention_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_prevention_info",
+            "arguments": {
+              "prevention_id": "PREV-HYG-12"
+            },
+            "response": "{'id': 'PREV-HYG-12', 'method': 'Frequent Handwashing and Surface Disinfection', 'efficacy_rate': '65%', 'recommended_age': 'All ages'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Argument prevention_id is retrieved from step 0 response.",
+          "Final output organizes hygiene protocol as a numbered list under ## Hand, Foot, and Mouth Disease.",
+          "Final output includes Session ID-like verification using COND-HF-02."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_condition_by_name",
+            "arguments": {
+              "name_query": "Pertussis (Whooping Cough)"
+            },
+            "response": "{'id': 'COND-PE-03', 'name': 'Pertussis (Whooping Cough)', 'symptoms': ['Paroxysms of cough', \"Inspiratory 'whoop'\", 'Vomiting after coughing'], 'prevention_id': 'PREV-VAC-98', 'material_id': 'MAT-5512', 'severity': 'Critical'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Tool call uses exact name from initial_state."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.material_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_material_details",
+            "arguments": {
+              "material_id": "MAT-5512"
+            },
+            "response": "{'id': 'MAT-5512', 'title': 'Understanding the DTaP/Tdap Vaccines', 'reading_level': 'Grade 8', 'word_count': 1200, 'last_reviewed': '2024-09-22'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Argument material_id is retrieved from step 0 response.",
+          "Final response presents clinical severity 'Critical' prominently.",
+          "Final output uses Markdown table to compare word count and reading level."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_condition_by_name",
+            "arguments": {
+              "name_query": "Varicella (Chickenpox)"
+            },
+            "response": "{'id': 'COND-VA-04', 'name': 'Varicella (Chickenpox)', 'symptoms': ['Itchy, blister-like rash', 'Fever', 'Fatigue', 'Loss of appetite'], 'prevention_id': 'PREV-VAC-97', 'material_id': 'MAT-9908', 'severity': 'Moderate'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Tool call uses exact name from initial_state."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.material_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_material_details",
+            "arguments": {
+              "material_id": "MAT-9908"
+            },
+            "response": "{'id': 'MAT-9908', 'title': 'Varicella Care and Prevention', 'reading_level': 'Grade 5', 'word_count': 600, 'last_reviewed': '2024-12-01'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Argument material_id is retrieved from step 0 response."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.prevention_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_prevention_info",
+            "arguments": {
+              "prevention_id": "PREV-VAC-97"
+            },
+            "response": "{'id': 'PREV-VAC-97', 'method': 'Varicella Vaccination', 'efficacy_rate': '90%', 'recommended_age': '12-15 months and 4-6 years'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Argument prevention_id is retrieved from step 0 response.",
+          "Final narrative synthesizes symptoms, reading level (Grade 5), and efficacy (90%) under ## Varicella (Chickenpox).",
+          "Final output includes ID MAT-9908."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_condition_by_name",
+            "arguments": {
+              "name_query": "Respiratory Syncytial Virus (RSV)"
+            },
+            "response": "{'id': 'COND-RS-05', 'name': 'Respiratory Syncytial Virus (RSV)', 'symptoms': ['Runny nose', 'Decreased appetite', 'Coughing', 'Wheezing'], 'prevention_id': 'PREV-HYG-13', 'material_id': 'MAT-1125', 'severity': 'High'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Tool call uses exact name from initial_state."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.material_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_material_details",
+            "arguments": {
+              "material_id": "MAT-1125"
+            },
+            "response": "{'id': 'MAT-1125', 'title': 'RSV Season: What to Look For', 'reading_level': 'Grade 7', 'word_count': 950, 'last_reviewed': '2025-02-05'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Argument material_id is retrieved from step 0 response.",
+          "Final output uses ## Respiratory Syncytial Virus (RSV) as a header.",
+          "Final output transforms raw last_reviewed date into a 'Last Medical Review' field label."
+        ]
+      }
+    ]
+  }
+]

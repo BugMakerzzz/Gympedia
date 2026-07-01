@@ -98,8 +98,7 @@ class MultiAgentEnv(Env):
     def reset(
         self, seed: Optional[int] = None
     ) -> Tuple[Dict[str, str], Dict[str, Any]]:
-        if seed is not None:
-            self._np_random = self._make_np_random(seed)
+        super().reset(seed=seed)
 
         self.agents = self.possible_agents.copy()
 

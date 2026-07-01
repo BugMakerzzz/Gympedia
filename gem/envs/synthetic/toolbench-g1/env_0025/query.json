@@ -1,0 +1,47 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "Find all asteroid samples in the database, retrieve the chemical analysis for the Ryugu sample, and interpret how it compares to the solar standard nebula profile.",
+    "skill_path": [
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "I need the chemical analysis for sample SAMP-9950. If you can't find it, please list all carbonaceous samples and provide the chemical analysis for the Murchison meteorite instead.",
+    "skill_path": [
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "Search for any cometary samples, get their chemical analysis, and then run a comparison against the solar standard to see if there are any presolar signatures.",
+    "skill_path": [
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "Provide a full list of all celestial samples in the system. From that list, find the Allende meteorite, get its chemical analysis, and compare it to the solar standard.",
+    "skill_path": [
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 4,
+    "instruction": "Search for all samples classified as CV3, then retrieve the chemical analysis for the Allende meteorite and check its deviation from the solar standard.",
+    "skill_path": [
+      "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  }
+]

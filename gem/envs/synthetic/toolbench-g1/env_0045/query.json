@@ -1,0 +1,42 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "Find meteorites classified as CV3 and provide their spectroscopic analysis along with details about their parent body.",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "I need to look up CM2 meteorites. Please provide their spectroscopic analysis results and information regarding their parent body.",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "Search the archive for Martian meteorites and give me a summary of their spectroscopic data and parent body characteristics.",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "Could you get the spectroscopic analysis for meteorites classified as CI1?",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 4,
+    "instruction": "Search for Enstatite meteorites and provide their spectroscopic analysis and parent body info.",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  }
+]

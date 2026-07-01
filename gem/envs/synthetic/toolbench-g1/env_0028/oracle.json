@@ -1,0 +1,1603 @@
+{
+  "meta": {
+    "env": "synthetic:toolbench-g1:env_0028",
+    "model": "oracle",
+    "num_examples": 5,
+    "avg_reward": 1.0,
+    "created_at": "2026-05-24T11:56:34.549319+00:00"
+  },
+  "episodes": [
+    {
+      "episode_id": 0,
+      "num_steps": 4,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0028",
+        "query_id": 0,
+        "instruction": "I'm looking for roots related to cooking. If that doesn't return anything, please search for roots in the 'education' field, find the words linked to that root, and check if there's any Maghrebi dialect data for the word 'school'."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Search for Semitic triliteral roots by their semantic field or meaning.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"semantic_field\": {\n          \"type\": \"string\",\n          \"description\": \"The category of meaning (e.g., 'writing', 'education').\"\n        }\n      },\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_lexemes_by_root\",\n    \"description\": \"Retrieve all derived words (lexemes) for a specific root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The triliteral root identifier (e.g., 'K-T-B').\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_dialect_data\",\n    \"description\": \"Fetch regional dialect variations and pronunciations for a specific lexeme ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"lexeme_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique lexeme identifier (e.g., 'LEX-101').\"\n        }\n      },\n      \"required\": [\n        \"lexeme_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nI'm looking for roots related to cooking. If that doesn't return anything, please search for roots in the 'education' field, find the words linked to that root, and check if there's any Maghrebi dialect data for the word 'school'."
+        },
+        {
+          "role": "assistant",
+          "content": "[search_roots(semantic_field=\"cooking\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'total_results': 0, 'roots': []}"
+        },
+        {
+          "role": "assistant",
+          "content": "[search_roots(semantic_field=\"education\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'total_results': 1, 'roots': [{'root_id': 'D-R-S', 'semantic_field': 'education', 'occurrence_count': 1850, 'primary_meaning': 'to study/tread'}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_lexemes_by_root(root_id=\"D-R-S\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'root_id': 'D-R-S', 'lexeme_count': 1, 'results': [{'id': 'LEX-106', 'root_id': 'D-R-S', 'word': 'Madrasa', 'type': 'Noun', 'meaning': 'School', 'frequency_rank': 40}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_dialect_data(lexeme_id=\"LEX-106\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Search for Semitic triliteral roots by their semantic field or meaning.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"semantic_field\": {\n          \"type\": \"string\",\n          \"description\": \"The category of meaning (e.g., 'writing', 'education').\"\n        }\n      },\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_lexemes_by_root\",\n    \"description\": \"Retrieve all derived words (lexemes) for a specific root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The triliteral root identifier (e.g., 'K-T-B').\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_dialect_data\",\n    \"description\": \"Fetch regional dialect variations and pronunciations for a specific lexeme ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"lexeme_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique lexeme identifier (e.g., 'LEX-101').\"\n        }\n      },\n      \"required\": [\n        \"lexeme_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nI'm looking for roots related to cooking. If that doesn't return anything, please search for roots in the 'education' field, find the words linked to that root, and check if there's any Maghrebi dialect data for the word 'school'.",
+          "action": "[search_roots(semantic_field=\"cooking\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'total_results': 0, 'roots': []}",
+          "info": {
+            "agent_action": "[search_roots(semantic_field=\"cooking\")]",
+            "tool_output": {
+              "tool_name": "search_roots",
+              "result": "{'total_results': 0, 'roots': []}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_field": "cooking"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_field": "education"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_lexemes_by_root",
+                "args": {
+                  "root_id": "D-R-S"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_dialect_data",
+                "args": {
+                  "lexeme_id": "LEX-106"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_field": "cooking"
+                },
+                "response": "{'total_results': 0, 'roots': []}"
+              },
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_field": "education"
+                },
+                "response": "{'total_results': 1, 'roots': [{'root_id': 'D-R-S', 'semantic_field': 'education', 'occurrence_count': 1850, 'primary_meaning': 'to study/tread'}]}"
+              },
+              {
+                "tool_name": "get_lexemes_by_root",
+                "arguments": {
+                  "root_id": "D-R-S"
+                },
+                "response": "{'root_id': 'D-R-S', 'lexeme_count': 1, 'results': [{'id': 'LEX-106', 'root_id': 'D-R-S', 'word': 'Madrasa', 'type': 'Noun', 'meaning': 'School', 'frequency_rank': 40}]}"
+              },
+              {
+                "tool_name": "get_dialect_data",
+                "arguments": {
+                  "lexeme_id": "LEX-106"
+                },
+                "response": "{'lexeme_id': 'LEX-106', 'variations': [{'lexeme_id': 'LEX-106', 'dialect': 'Maghrebi', 'pronunciation': 'Mdarsa', 'usage_notes': 'Vowel shortening is characteristic.'}]}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 0
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'total_results': 0, 'roots': []}",
+          "action": "[search_roots(semantic_field=\"education\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'total_results': 1, 'roots': [{'root_id': 'D-R-S', 'semantic_field': 'education', 'occurrence_count': 1850, 'primary_meaning': 'to study/tread'}]}",
+          "info": {
+            "agent_action": "[search_roots(semantic_field=\"education\")]",
+            "tool_output": {
+              "tool_name": "search_roots",
+              "result": "{'total_results': 1, 'roots': [{'root_id': 'D-R-S', 'semantic_field': 'education', 'occurrence_count': 1850, 'primary_meaning': 'to study/tread'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_field": "cooking"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_field": "education"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_lexemes_by_root",
+                "args": {
+                  "root_id": "D-R-S"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_dialect_data",
+                "args": {
+                  "lexeme_id": "LEX-106"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_field": "cooking"
+                },
+                "response": "{'total_results': 0, 'roots': []}"
+              },
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_field": "education"
+                },
+                "response": "{'total_results': 1, 'roots': [{'root_id': 'D-R-S', 'semantic_field': 'education', 'occurrence_count': 1850, 'primary_meaning': 'to study/tread'}]}"
+              },
+              {
+                "tool_name": "get_lexemes_by_root",
+                "arguments": {
+                  "root_id": "D-R-S"
+                },
+                "response": "{'root_id': 'D-R-S', 'lexeme_count': 1, 'results': [{'id': 'LEX-106', 'root_id': 'D-R-S', 'word': 'Madrasa', 'type': 'Noun', 'meaning': 'School', 'frequency_rank': 40}]}"
+              },
+              {
+                "tool_name": "get_dialect_data",
+                "arguments": {
+                  "lexeme_id": "LEX-106"
+                },
+                "response": "{'lexeme_id': 'LEX-106', 'variations': [{'lexeme_id': 'LEX-106', 'dialect': 'Maghrebi', 'pronunciation': 'Mdarsa', 'usage_notes': 'Vowel shortening is characteristic.'}]}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 0
+          }
+        },
+        {
+          "step": 2,
+          "observation": "{'total_results': 1, 'roots': [{'root_id': 'D-R-S', 'semantic_field': 'education', 'occurrence_count': 1850, 'primary_meaning': 'to study/tread'}]}",
+          "action": "[get_lexemes_by_root(root_id=\"D-R-S\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'root_id': 'D-R-S', 'lexeme_count': 1, 'results': [{'id': 'LEX-106', 'root_id': 'D-R-S', 'word': 'Madrasa', 'type': 'Noun', 'meaning': 'School', 'frequency_rank': 40}]}",
+          "info": {
+            "agent_action": "[get_lexemes_by_root(root_id=\"D-R-S\")]",
+            "tool_output": {
+              "tool_name": "get_lexemes_by_root",
+              "result": "{'root_id': 'D-R-S', 'lexeme_count': 1, 'results': [{'id': 'LEX-106', 'root_id': 'D-R-S', 'word': 'Madrasa', 'type': 'Noun', 'meaning': 'School', 'frequency_rank': 40}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_field": "cooking"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_field": "education"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_lexemes_by_root",
+                "args": {
+                  "root_id": "D-R-S"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_dialect_data",
+                "args": {
+                  "lexeme_id": "LEX-106"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_field": "cooking"
+                },
+                "response": "{'total_results': 0, 'roots': []}"
+              },
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_field": "education"
+                },
+                "response": "{'total_results': 1, 'roots': [{'root_id': 'D-R-S', 'semantic_field': 'education', 'occurrence_count': 1850, 'primary_meaning': 'to study/tread'}]}"
+              },
+              {
+                "tool_name": "get_lexemes_by_root",
+                "arguments": {
+                  "root_id": "D-R-S"
+                },
+                "response": "{'root_id': 'D-R-S', 'lexeme_count': 1, 'results': [{'id': 'LEX-106', 'root_id': 'D-R-S', 'word': 'Madrasa', 'type': 'Noun', 'meaning': 'School', 'frequency_rank': 40}]}"
+              },
+              {
+                "tool_name": "get_dialect_data",
+                "arguments": {
+                  "lexeme_id": "LEX-106"
+                },
+                "response": "{'lexeme_id': 'LEX-106', 'variations': [{'lexeme_id': 'LEX-106', 'dialect': 'Maghrebi', 'pronunciation': 'Mdarsa', 'usage_notes': 'Vowel shortening is characteristic.'}]}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 0
+          }
+        },
+        {
+          "step": 3,
+          "observation": "{'root_id': 'D-R-S', 'lexeme_count': 1, 'results': [{'id': 'LEX-106', 'root_id': 'D-R-S', 'word': 'Madrasa', 'type': 'Noun', 'meaning': 'School', 'frequency_rank': 40}]}",
+          "action": "[get_dialect_data(lexeme_id=\"LEX-106\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_dialect_data(lexeme_id=\"LEX-106\")]",
+            "tool_output": {
+              "tool_name": "get_dialect_data",
+              "result": "{'lexeme_id': 'LEX-106', 'variations': [{'lexeme_id': 'LEX-106', 'dialect': 'Maghrebi', 'pronunciation': 'Mdarsa', 'usage_notes': 'Vowel shortening is characteristic.'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_field": "cooking"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_field": "education"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_lexemes_by_root",
+                "args": {
+                  "root_id": "D-R-S"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_dialect_data",
+                "args": {
+                  "lexeme_id": "LEX-106"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_field": "cooking"
+                },
+                "response": "{'total_results': 0, 'roots': []}"
+              },
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_field": "education"
+                },
+                "response": "{'total_results': 1, 'roots': [{'root_id': 'D-R-S', 'semantic_field': 'education', 'occurrence_count': 1850, 'primary_meaning': 'to study/tread'}]}"
+              },
+              {
+                "tool_name": "get_lexemes_by_root",
+                "arguments": {
+                  "root_id": "D-R-S"
+                },
+                "response": "{'root_id': 'D-R-S', 'lexeme_count': 1, 'results': [{'id': 'LEX-106', 'root_id': 'D-R-S', 'word': 'Madrasa', 'type': 'Noun', 'meaning': 'School', 'frequency_rank': 40}]}"
+              },
+              {
+                "tool_name": "get_dialect_data",
+                "arguments": {
+                  "lexeme_id": "LEX-106"
+                },
+                "response": "{'lexeme_id': 'LEX-106', 'variations': [{'lexeme_id': 'LEX-106', 'dialect': 'Maghrebi', 'pronunciation': 'Mdarsa', 'usage_notes': 'Vowel shortening is characteristic.'}]}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 0
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 1,
+      "num_steps": 4,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0028",
+        "query_id": 1,
+        "instruction": "Can you find dialect info for the lexeme INVALID-ID-000? If that’s not a valid ID, search for the root for 'writing', give me the list of words derived from it, and check for Levantine dialect details for the word meaning 'library'."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Search for Semitic triliteral roots by their semantic field or meaning.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"semantic_field\": {\n          \"type\": \"string\",\n          \"description\": \"The category of meaning (e.g., 'writing', 'education').\"\n        }\n      },\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_lexemes_by_root\",\n    \"description\": \"Retrieve all derived words (lexemes) for a specific root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The triliteral root identifier (e.g., 'K-T-B').\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_dialect_data\",\n    \"description\": \"Fetch regional dialect variations and pronunciations for a specific lexeme ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"lexeme_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique lexeme identifier (e.g., 'LEX-101').\"\n        }\n      },\n      \"required\": [\n        \"lexeme_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nCan you find dialect info for the lexeme INVALID-ID-000? If that’s not a valid ID, search for the root for 'writing', give me the list of words derived from it, and check for Levantine dialect details for the word meaning 'library'."
+        },
+        {
+          "role": "assistant",
+          "content": "[get_dialect_data(lexeme_id=\"INVALID-ID-000\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'lexeme_id': 'INVALID-ID-000', 'variations': []}"
+        },
+        {
+          "role": "assistant",
+          "content": "[search_roots(semantic_field=\"writing\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'total_results': 1, 'roots': [{'root_id': 'K-T-B', 'semantic_field': 'writing', 'occurrence_count': 4520, 'primary_meaning': 'to write'}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_lexemes_by_root(root_id=\"K-T-B\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'root_id': 'K-T-B', 'lexeme_count': 2, 'results': [{'id': 'LEX-101', 'root_id': 'K-T-B', 'word': 'Kitāb', 'type': 'Noun', 'meaning': 'Book', 'frequency_rank': 12}, {'id': 'LEX-102', 'root_id': 'K-T-B', 'word': 'Maktaba', 'type': 'Noun', 'meaning': 'Library/Bookstore', 'frequency_rank': 85}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_dialect_data(lexeme_id=\"LEX-102\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Search for Semitic triliteral roots by their semantic field or meaning.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"semantic_field\": {\n          \"type\": \"string\",\n          \"description\": \"The category of meaning (e.g., 'writing', 'education').\"\n        }\n      },\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_lexemes_by_root\",\n    \"description\": \"Retrieve all derived words (lexemes) for a specific root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The triliteral root identifier (e.g., 'K-T-B').\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_dialect_data\",\n    \"description\": \"Fetch regional dialect variations and pronunciations for a specific lexeme ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"lexeme_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique lexeme identifier (e.g., 'LEX-101').\"\n        }\n      },\n      \"required\": [\n        \"lexeme_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nCan you find dialect info for the lexeme INVALID-ID-000? If that’s not a valid ID, search for the root for 'writing', give me the list of words derived from it, and check for Levantine dialect details for the word meaning 'library'.",
+          "action": "[get_dialect_data(lexeme_id=\"INVALID-ID-000\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'lexeme_id': 'INVALID-ID-000', 'variations': []}",
+          "info": {
+            "agent_action": "[get_dialect_data(lexeme_id=\"INVALID-ID-000\")]",
+            "tool_output": {
+              "tool_name": "get_dialect_data",
+              "result": "{'lexeme_id': 'INVALID-ID-000', 'variations': []}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_dialect_data",
+                "args": {
+                  "lexeme_id": "INVALID-ID-000"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_field": "writing"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_lexemes_by_root",
+                "args": {
+                  "root_id": "K-T-B"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_dialect_data",
+                "args": {
+                  "lexeme_id": "LEX-102"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_dialect_data",
+                "arguments": {
+                  "lexeme_id": "INVALID-ID-000"
+                },
+                "response": "{'lexeme_id': 'INVALID-ID-000', 'variations': []}"
+              },
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_field": "writing"
+                },
+                "response": "{'total_results': 1, 'roots': [{'root_id': 'K-T-B', 'semantic_field': 'writing', 'occurrence_count': 4520, 'primary_meaning': 'to write'}]}"
+              },
+              {
+                "tool_name": "get_lexemes_by_root",
+                "arguments": {
+                  "root_id": "K-T-B"
+                },
+                "response": "{'root_id': 'K-T-B', 'lexeme_count': 2, 'results': [{'id': 'LEX-101', 'root_id': 'K-T-B', 'word': 'Kitāb', 'type': 'Noun', 'meaning': 'Book', 'frequency_rank': 12}, {'id': 'LEX-102', 'root_id': 'K-T-B', 'word': 'Maktaba', 'type': 'Noun', 'meaning': 'Library/Bookstore', 'frequency_rank': 85}]}"
+              },
+              {
+                "tool_name": "get_dialect_data",
+                "arguments": {
+                  "lexeme_id": "LEX-102"
+                },
+                "response": "{'lexeme_id': 'LEX-102', 'variations': [{'lexeme_id': 'LEX-102', 'dialect': 'Levantine', 'pronunciation': 'Maktabeh', 'usage_notes': 'Often refers to office desks specifically in casual contexts.'}]}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 1
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'lexeme_id': 'INVALID-ID-000', 'variations': []}",
+          "action": "[search_roots(semantic_field=\"writing\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'total_results': 1, 'roots': [{'root_id': 'K-T-B', 'semantic_field': 'writing', 'occurrence_count': 4520, 'primary_meaning': 'to write'}]}",
+          "info": {
+            "agent_action": "[search_roots(semantic_field=\"writing\")]",
+            "tool_output": {
+              "tool_name": "search_roots",
+              "result": "{'total_results': 1, 'roots': [{'root_id': 'K-T-B', 'semantic_field': 'writing', 'occurrence_count': 4520, 'primary_meaning': 'to write'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_dialect_data",
+                "args": {
+                  "lexeme_id": "INVALID-ID-000"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_field": "writing"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_lexemes_by_root",
+                "args": {
+                  "root_id": "K-T-B"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_dialect_data",
+                "args": {
+                  "lexeme_id": "LEX-102"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_dialect_data",
+                "arguments": {
+                  "lexeme_id": "INVALID-ID-000"
+                },
+                "response": "{'lexeme_id': 'INVALID-ID-000', 'variations': []}"
+              },
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_field": "writing"
+                },
+                "response": "{'total_results': 1, 'roots': [{'root_id': 'K-T-B', 'semantic_field': 'writing', 'occurrence_count': 4520, 'primary_meaning': 'to write'}]}"
+              },
+              {
+                "tool_name": "get_lexemes_by_root",
+                "arguments": {
+                  "root_id": "K-T-B"
+                },
+                "response": "{'root_id': 'K-T-B', 'lexeme_count': 2, 'results': [{'id': 'LEX-101', 'root_id': 'K-T-B', 'word': 'Kitāb', 'type': 'Noun', 'meaning': 'Book', 'frequency_rank': 12}, {'id': 'LEX-102', 'root_id': 'K-T-B', 'word': 'Maktaba', 'type': 'Noun', 'meaning': 'Library/Bookstore', 'frequency_rank': 85}]}"
+              },
+              {
+                "tool_name": "get_dialect_data",
+                "arguments": {
+                  "lexeme_id": "LEX-102"
+                },
+                "response": "{'lexeme_id': 'LEX-102', 'variations': [{'lexeme_id': 'LEX-102', 'dialect': 'Levantine', 'pronunciation': 'Maktabeh', 'usage_notes': 'Often refers to office desks specifically in casual contexts.'}]}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 1
+          }
+        },
+        {
+          "step": 2,
+          "observation": "{'total_results': 1, 'roots': [{'root_id': 'K-T-B', 'semantic_field': 'writing', 'occurrence_count': 4520, 'primary_meaning': 'to write'}]}",
+          "action": "[get_lexemes_by_root(root_id=\"K-T-B\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'root_id': 'K-T-B', 'lexeme_count': 2, 'results': [{'id': 'LEX-101', 'root_id': 'K-T-B', 'word': 'Kitāb', 'type': 'Noun', 'meaning': 'Book', 'frequency_rank': 12}, {'id': 'LEX-102', 'root_id': 'K-T-B', 'word': 'Maktaba', 'type': 'Noun', 'meaning': 'Library/Bookstore', 'frequency_rank': 85}]}",
+          "info": {
+            "agent_action": "[get_lexemes_by_root(root_id=\"K-T-B\")]",
+            "tool_output": {
+              "tool_name": "get_lexemes_by_root",
+              "result": "{'root_id': 'K-T-B', 'lexeme_count': 2, 'results': [{'id': 'LEX-101', 'root_id': 'K-T-B', 'word': 'Kitāb', 'type': 'Noun', 'meaning': 'Book', 'frequency_rank': 12}, {'id': 'LEX-102', 'root_id': 'K-T-B', 'word': 'Maktaba', 'type': 'Noun', 'meaning': 'Library/Bookstore', 'frequency_rank': 85}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_dialect_data",
+                "args": {
+                  "lexeme_id": "INVALID-ID-000"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_field": "writing"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_lexemes_by_root",
+                "args": {
+                  "root_id": "K-T-B"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_dialect_data",
+                "args": {
+                  "lexeme_id": "LEX-102"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_dialect_data",
+                "arguments": {
+                  "lexeme_id": "INVALID-ID-000"
+                },
+                "response": "{'lexeme_id': 'INVALID-ID-000', 'variations': []}"
+              },
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_field": "writing"
+                },
+                "response": "{'total_results': 1, 'roots': [{'root_id': 'K-T-B', 'semantic_field': 'writing', 'occurrence_count': 4520, 'primary_meaning': 'to write'}]}"
+              },
+              {
+                "tool_name": "get_lexemes_by_root",
+                "arguments": {
+                  "root_id": "K-T-B"
+                },
+                "response": "{'root_id': 'K-T-B', 'lexeme_count': 2, 'results': [{'id': 'LEX-101', 'root_id': 'K-T-B', 'word': 'Kitāb', 'type': 'Noun', 'meaning': 'Book', 'frequency_rank': 12}, {'id': 'LEX-102', 'root_id': 'K-T-B', 'word': 'Maktaba', 'type': 'Noun', 'meaning': 'Library/Bookstore', 'frequency_rank': 85}]}"
+              },
+              {
+                "tool_name": "get_dialect_data",
+                "arguments": {
+                  "lexeme_id": "LEX-102"
+                },
+                "response": "{'lexeme_id': 'LEX-102', 'variations': [{'lexeme_id': 'LEX-102', 'dialect': 'Levantine', 'pronunciation': 'Maktabeh', 'usage_notes': 'Often refers to office desks specifically in casual contexts.'}]}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 1
+          }
+        },
+        {
+          "step": 3,
+          "observation": "{'root_id': 'K-T-B', 'lexeme_count': 2, 'results': [{'id': 'LEX-101', 'root_id': 'K-T-B', 'word': 'Kitāb', 'type': 'Noun', 'meaning': 'Book', 'frequency_rank': 12}, {'id': 'LEX-102', 'root_id': 'K-T-B', 'word': 'Maktaba', 'type': 'Noun', 'meaning': 'Library/Bookstore', 'frequency_rank': 85}]}",
+          "action": "[get_dialect_data(lexeme_id=\"LEX-102\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_dialect_data(lexeme_id=\"LEX-102\")]",
+            "tool_output": {
+              "tool_name": "get_dialect_data",
+              "result": "{'lexeme_id': 'LEX-102', 'variations': [{'lexeme_id': 'LEX-102', 'dialect': 'Levantine', 'pronunciation': 'Maktabeh', 'usage_notes': 'Often refers to office desks specifically in casual contexts.'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_dialect_data",
+                "args": {
+                  "lexeme_id": "INVALID-ID-000"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_field": "writing"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_lexemes_by_root",
+                "args": {
+                  "root_id": "K-T-B"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_dialect_data",
+                "args": {
+                  "lexeme_id": "LEX-102"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_dialect_data",
+                "arguments": {
+                  "lexeme_id": "INVALID-ID-000"
+                },
+                "response": "{'lexeme_id': 'INVALID-ID-000', 'variations': []}"
+              },
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_field": "writing"
+                },
+                "response": "{'total_results': 1, 'roots': [{'root_id': 'K-T-B', 'semantic_field': 'writing', 'occurrence_count': 4520, 'primary_meaning': 'to write'}]}"
+              },
+              {
+                "tool_name": "get_lexemes_by_root",
+                "arguments": {
+                  "root_id": "K-T-B"
+                },
+                "response": "{'root_id': 'K-T-B', 'lexeme_count': 2, 'results': [{'id': 'LEX-101', 'root_id': 'K-T-B', 'word': 'Kitāb', 'type': 'Noun', 'meaning': 'Book', 'frequency_rank': 12}, {'id': 'LEX-102', 'root_id': 'K-T-B', 'word': 'Maktaba', 'type': 'Noun', 'meaning': 'Library/Bookstore', 'frequency_rank': 85}]}"
+              },
+              {
+                "tool_name": "get_dialect_data",
+                "arguments": {
+                  "lexeme_id": "LEX-102"
+                },
+                "response": "{'lexeme_id': 'LEX-102', 'variations': [{'lexeme_id': 'LEX-102', 'dialect': 'Levantine', 'pronunciation': 'Maktabeh', 'usage_notes': 'Often refers to office desks specifically in casual contexts.'}]}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 1
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 2,
+      "num_steps": 3,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0028",
+        "query_id": 2,
+        "instruction": "Find the root for 'peace/safety' and show me its lexemes. I'd also like to know if there's any dialect data for the word 'Salām'."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Search for Semitic triliteral roots by their semantic field or meaning.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"semantic_field\": {\n          \"type\": \"string\",\n          \"description\": \"The category of meaning (e.g., 'writing', 'education').\"\n        }\n      },\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_lexemes_by_root\",\n    \"description\": \"Retrieve all derived words (lexemes) for a specific root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The triliteral root identifier (e.g., 'K-T-B').\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_dialect_data\",\n    \"description\": \"Fetch regional dialect variations and pronunciations for a specific lexeme ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"lexeme_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique lexeme identifier (e.g., 'LEX-101').\"\n        }\n      },\n      \"required\": [\n        \"lexeme_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nFind the root for 'peace/safety' and show me its lexemes. I'd also like to know if there's any dialect data for the word 'Salām'."
+        },
+        {
+          "role": "assistant",
+          "content": "[search_roots(semantic_field=\"peace/safety\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'total_results': 1, 'roots': [{'root_id': 'S-L-M', 'semantic_field': 'peace/safety', 'occurrence_count': 3890, 'primary_meaning': 'to be safe/whole/at peace'}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_lexemes_by_root(root_id=\"S-L-M\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'root_id': 'S-L-M', 'lexeme_count': 2, 'results': [{'id': 'LEX-103', 'root_id': 'S-L-M', 'word': 'Salām', 'type': 'Noun', 'meaning': 'Peace', 'frequency_rank': 5}, {'id': 'LEX-104', 'root_id': 'S-L-M', 'word': 'Islām', 'type': 'Noun', 'meaning': 'Submission/Islam', 'frequency_rank': 22}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_dialect_data(lexeme_id=\"LEX-103\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Search for Semitic triliteral roots by their semantic field or meaning.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"semantic_field\": {\n          \"type\": \"string\",\n          \"description\": \"The category of meaning (e.g., 'writing', 'education').\"\n        }\n      },\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_lexemes_by_root\",\n    \"description\": \"Retrieve all derived words (lexemes) for a specific root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The triliteral root identifier (e.g., 'K-T-B').\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_dialect_data\",\n    \"description\": \"Fetch regional dialect variations and pronunciations for a specific lexeme ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"lexeme_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique lexeme identifier (e.g., 'LEX-101').\"\n        }\n      },\n      \"required\": [\n        \"lexeme_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nFind the root for 'peace/safety' and show me its lexemes. I'd also like to know if there's any dialect data for the word 'Salām'.",
+          "action": "[search_roots(semantic_field=\"peace/safety\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'total_results': 1, 'roots': [{'root_id': 'S-L-M', 'semantic_field': 'peace/safety', 'occurrence_count': 3890, 'primary_meaning': 'to be safe/whole/at peace'}]}",
+          "info": {
+            "agent_action": "[search_roots(semantic_field=\"peace/safety\")]",
+            "tool_output": {
+              "tool_name": "search_roots",
+              "result": "{'total_results': 1, 'roots': [{'root_id': 'S-L-M', 'semantic_field': 'peace/safety', 'occurrence_count': 3890, 'primary_meaning': 'to be safe/whole/at peace'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_field": "peace/safety"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_lexemes_by_root",
+                "args": {
+                  "root_id": "S-L-M"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_dialect_data",
+                "args": {
+                  "lexeme_id": "LEX-103"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_field": "peace/safety"
+                },
+                "response": "{'total_results': 1, 'roots': [{'root_id': 'S-L-M', 'semantic_field': 'peace/safety', 'occurrence_count': 3890, 'primary_meaning': 'to be safe/whole/at peace'}]}"
+              },
+              {
+                "tool_name": "get_lexemes_by_root",
+                "arguments": {
+                  "root_id": "S-L-M"
+                },
+                "response": "{'root_id': 'S-L-M', 'lexeme_count': 2, 'results': [{'id': 'LEX-103', 'root_id': 'S-L-M', 'word': 'Salām', 'type': 'Noun', 'meaning': 'Peace', 'frequency_rank': 5}, {'id': 'LEX-104', 'root_id': 'S-L-M', 'word': 'Islām', 'type': 'Noun', 'meaning': 'Submission/Islam', 'frequency_rank': 22}]}"
+              },
+              {
+                "tool_name": "get_dialect_data",
+                "arguments": {
+                  "lexeme_id": "LEX-103"
+                },
+                "response": "{'lexeme_id': 'LEX-103', 'variations': []}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 2
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'total_results': 1, 'roots': [{'root_id': 'S-L-M', 'semantic_field': 'peace/safety', 'occurrence_count': 3890, 'primary_meaning': 'to be safe/whole/at peace'}]}",
+          "action": "[get_lexemes_by_root(root_id=\"S-L-M\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'root_id': 'S-L-M', 'lexeme_count': 2, 'results': [{'id': 'LEX-103', 'root_id': 'S-L-M', 'word': 'Salām', 'type': 'Noun', 'meaning': 'Peace', 'frequency_rank': 5}, {'id': 'LEX-104', 'root_id': 'S-L-M', 'word': 'Islām', 'type': 'Noun', 'meaning': 'Submission/Islam', 'frequency_rank': 22}]}",
+          "info": {
+            "agent_action": "[get_lexemes_by_root(root_id=\"S-L-M\")]",
+            "tool_output": {
+              "tool_name": "get_lexemes_by_root",
+              "result": "{'root_id': 'S-L-M', 'lexeme_count': 2, 'results': [{'id': 'LEX-103', 'root_id': 'S-L-M', 'word': 'Salām', 'type': 'Noun', 'meaning': 'Peace', 'frequency_rank': 5}, {'id': 'LEX-104', 'root_id': 'S-L-M', 'word': 'Islām', 'type': 'Noun', 'meaning': 'Submission/Islam', 'frequency_rank': 22}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_field": "peace/safety"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_lexemes_by_root",
+                "args": {
+                  "root_id": "S-L-M"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_dialect_data",
+                "args": {
+                  "lexeme_id": "LEX-103"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_field": "peace/safety"
+                },
+                "response": "{'total_results': 1, 'roots': [{'root_id': 'S-L-M', 'semantic_field': 'peace/safety', 'occurrence_count': 3890, 'primary_meaning': 'to be safe/whole/at peace'}]}"
+              },
+              {
+                "tool_name": "get_lexemes_by_root",
+                "arguments": {
+                  "root_id": "S-L-M"
+                },
+                "response": "{'root_id': 'S-L-M', 'lexeme_count': 2, 'results': [{'id': 'LEX-103', 'root_id': 'S-L-M', 'word': 'Salām', 'type': 'Noun', 'meaning': 'Peace', 'frequency_rank': 5}, {'id': 'LEX-104', 'root_id': 'S-L-M', 'word': 'Islām', 'type': 'Noun', 'meaning': 'Submission/Islam', 'frequency_rank': 22}]}"
+              },
+              {
+                "tool_name": "get_dialect_data",
+                "arguments": {
+                  "lexeme_id": "LEX-103"
+                },
+                "response": "{'lexeme_id': 'LEX-103', 'variations': []}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 2
+          }
+        },
+        {
+          "step": 2,
+          "observation": "{'root_id': 'S-L-M', 'lexeme_count': 2, 'results': [{'id': 'LEX-103', 'root_id': 'S-L-M', 'word': 'Salām', 'type': 'Noun', 'meaning': 'Peace', 'frequency_rank': 5}, {'id': 'LEX-104', 'root_id': 'S-L-M', 'word': 'Islām', 'type': 'Noun', 'meaning': 'Submission/Islam', 'frequency_rank': 22}]}",
+          "action": "[get_dialect_data(lexeme_id=\"LEX-103\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_dialect_data(lexeme_id=\"LEX-103\")]",
+            "tool_output": {
+              "tool_name": "get_dialect_data",
+              "result": "{'lexeme_id': 'LEX-103', 'variations': []}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_field": "peace/safety"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_lexemes_by_root",
+                "args": {
+                  "root_id": "S-L-M"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_dialect_data",
+                "args": {
+                  "lexeme_id": "LEX-103"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_field": "peace/safety"
+                },
+                "response": "{'total_results': 1, 'roots': [{'root_id': 'S-L-M', 'semantic_field': 'peace/safety', 'occurrence_count': 3890, 'primary_meaning': 'to be safe/whole/at peace'}]}"
+              },
+              {
+                "tool_name": "get_lexemes_by_root",
+                "arguments": {
+                  "root_id": "S-L-M"
+                },
+                "response": "{'root_id': 'S-L-M', 'lexeme_count': 2, 'results': [{'id': 'LEX-103', 'root_id': 'S-L-M', 'word': 'Salām', 'type': 'Noun', 'meaning': 'Peace', 'frequency_rank': 5}, {'id': 'LEX-104', 'root_id': 'S-L-M', 'word': 'Islām', 'type': 'Noun', 'meaning': 'Submission/Islam', 'frequency_rank': 22}]}"
+              },
+              {
+                "tool_name": "get_dialect_data",
+                "arguments": {
+                  "lexeme_id": "LEX-103"
+                },
+                "response": "{'lexeme_id': 'LEX-103', 'variations': []}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 2
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 3,
+      "num_steps": 4,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0028",
+        "query_id": 3,
+        "instruction": "Retrieve dialect information for 'Q-R-A'. If that's not found, look up roots for 'reading', find the words from that root, and check for any dialectal info for the word 'recitation'."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Search for Semitic triliteral roots by their semantic field or meaning.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"semantic_field\": {\n          \"type\": \"string\",\n          \"description\": \"The category of meaning (e.g., 'writing', 'education').\"\n        }\n      },\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_lexemes_by_root\",\n    \"description\": \"Retrieve all derived words (lexemes) for a specific root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The triliteral root identifier (e.g., 'K-T-B').\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_dialect_data\",\n    \"description\": \"Fetch regional dialect variations and pronunciations for a specific lexeme ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"lexeme_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique lexeme identifier (e.g., 'LEX-101').\"\n        }\n      },\n      \"required\": [\n        \"lexeme_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nRetrieve dialect information for 'Q-R-A'. If that's not found, look up roots for 'reading', find the words from that root, and check for any dialectal info for the word 'recitation'."
+        },
+        {
+          "role": "assistant",
+          "content": "[get_dialect_data(lexeme_id=\"Q-R-A\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'lexeme_id': 'Q-R-A', 'variations': []}"
+        },
+        {
+          "role": "assistant",
+          "content": "[search_roots(semantic_field=\"reading\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'total_results': 1, 'roots': [{'root_id': 'Q-R-A', 'semantic_field': 'reading', 'occurrence_count': 2105, 'primary_meaning': 'to read/recite'}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_lexemes_by_root(root_id=\"Q-R-A\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'root_id': 'Q-R-A', 'lexeme_count': 1, 'results': [{'id': 'LEX-105', 'root_id': 'Q-R-A', 'word': \"Qur'ān\", 'type': 'Noun', 'meaning': 'Recitation/Quran', 'frequency_rank': 1}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_dialect_data(lexeme_id=\"LEX-105\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Search for Semitic triliteral roots by their semantic field or meaning.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"semantic_field\": {\n          \"type\": \"string\",\n          \"description\": \"The category of meaning (e.g., 'writing', 'education').\"\n        }\n      },\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_lexemes_by_root\",\n    \"description\": \"Retrieve all derived words (lexemes) for a specific root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The triliteral root identifier (e.g., 'K-T-B').\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_dialect_data\",\n    \"description\": \"Fetch regional dialect variations and pronunciations for a specific lexeme ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"lexeme_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique lexeme identifier (e.g., 'LEX-101').\"\n        }\n      },\n      \"required\": [\n        \"lexeme_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nRetrieve dialect information for 'Q-R-A'. If that's not found, look up roots for 'reading', find the words from that root, and check for any dialectal info for the word 'recitation'.",
+          "action": "[get_dialect_data(lexeme_id=\"Q-R-A\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'lexeme_id': 'Q-R-A', 'variations': []}",
+          "info": {
+            "agent_action": "[get_dialect_data(lexeme_id=\"Q-R-A\")]",
+            "tool_output": {
+              "tool_name": "get_dialect_data",
+              "result": "{'lexeme_id': 'Q-R-A', 'variations': []}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_dialect_data",
+                "args": {
+                  "lexeme_id": "Q-R-A"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_field": "reading"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_lexemes_by_root",
+                "args": {
+                  "root_id": "Q-R-A"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_dialect_data",
+                "args": {
+                  "lexeme_id": "LEX-105"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_dialect_data",
+                "arguments": {
+                  "lexeme_id": "Q-R-A"
+                },
+                "response": "{'lexeme_id': 'Q-R-A', 'variations': []}"
+              },
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_field": "reading"
+                },
+                "response": "{'total_results': 1, 'roots': [{'root_id': 'Q-R-A', 'semantic_field': 'reading', 'occurrence_count': 2105, 'primary_meaning': 'to read/recite'}]}"
+              },
+              {
+                "tool_name": "get_lexemes_by_root",
+                "arguments": {
+                  "root_id": "Q-R-A"
+                },
+                "response": "{'root_id': 'Q-R-A', 'lexeme_count': 1, 'results': [{'id': 'LEX-105', 'root_id': 'Q-R-A', 'word': \"Qur'ān\", 'type': 'Noun', 'meaning': 'Recitation/Quran', 'frequency_rank': 1}]}"
+              },
+              {
+                "tool_name": "get_dialect_data",
+                "arguments": {
+                  "lexeme_id": "LEX-105"
+                },
+                "response": "Error 504: Gateway Timeout. Please retry once."
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 3
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'lexeme_id': 'Q-R-A', 'variations': []}",
+          "action": "[search_roots(semantic_field=\"reading\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'total_results': 1, 'roots': [{'root_id': 'Q-R-A', 'semantic_field': 'reading', 'occurrence_count': 2105, 'primary_meaning': 'to read/recite'}]}",
+          "info": {
+            "agent_action": "[search_roots(semantic_field=\"reading\")]",
+            "tool_output": {
+              "tool_name": "search_roots",
+              "result": "{'total_results': 1, 'roots': [{'root_id': 'Q-R-A', 'semantic_field': 'reading', 'occurrence_count': 2105, 'primary_meaning': 'to read/recite'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_dialect_data",
+                "args": {
+                  "lexeme_id": "Q-R-A"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_field": "reading"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_lexemes_by_root",
+                "args": {
+                  "root_id": "Q-R-A"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_dialect_data",
+                "args": {
+                  "lexeme_id": "LEX-105"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_dialect_data",
+                "arguments": {
+                  "lexeme_id": "Q-R-A"
+                },
+                "response": "{'lexeme_id': 'Q-R-A', 'variations': []}"
+              },
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_field": "reading"
+                },
+                "response": "{'total_results': 1, 'roots': [{'root_id': 'Q-R-A', 'semantic_field': 'reading', 'occurrence_count': 2105, 'primary_meaning': 'to read/recite'}]}"
+              },
+              {
+                "tool_name": "get_lexemes_by_root",
+                "arguments": {
+                  "root_id": "Q-R-A"
+                },
+                "response": "{'root_id': 'Q-R-A', 'lexeme_count': 1, 'results': [{'id': 'LEX-105', 'root_id': 'Q-R-A', 'word': \"Qur'ān\", 'type': 'Noun', 'meaning': 'Recitation/Quran', 'frequency_rank': 1}]}"
+              },
+              {
+                "tool_name": "get_dialect_data",
+                "arguments": {
+                  "lexeme_id": "LEX-105"
+                },
+                "response": "Error 504: Gateway Timeout. Please retry once."
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 3
+          }
+        },
+        {
+          "step": 2,
+          "observation": "{'total_results': 1, 'roots': [{'root_id': 'Q-R-A', 'semantic_field': 'reading', 'occurrence_count': 2105, 'primary_meaning': 'to read/recite'}]}",
+          "action": "[get_lexemes_by_root(root_id=\"Q-R-A\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'root_id': 'Q-R-A', 'lexeme_count': 1, 'results': [{'id': 'LEX-105', 'root_id': 'Q-R-A', 'word': \"Qur'ān\", 'type': 'Noun', 'meaning': 'Recitation/Quran', 'frequency_rank': 1}]}",
+          "info": {
+            "agent_action": "[get_lexemes_by_root(root_id=\"Q-R-A\")]",
+            "tool_output": {
+              "tool_name": "get_lexemes_by_root",
+              "result": "{'root_id': 'Q-R-A', 'lexeme_count': 1, 'results': [{'id': 'LEX-105', 'root_id': 'Q-R-A', 'word': \"Qur'ān\", 'type': 'Noun', 'meaning': 'Recitation/Quran', 'frequency_rank': 1}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_dialect_data",
+                "args": {
+                  "lexeme_id": "Q-R-A"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_field": "reading"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_lexemes_by_root",
+                "args": {
+                  "root_id": "Q-R-A"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_dialect_data",
+                "args": {
+                  "lexeme_id": "LEX-105"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_dialect_data",
+                "arguments": {
+                  "lexeme_id": "Q-R-A"
+                },
+                "response": "{'lexeme_id': 'Q-R-A', 'variations': []}"
+              },
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_field": "reading"
+                },
+                "response": "{'total_results': 1, 'roots': [{'root_id': 'Q-R-A', 'semantic_field': 'reading', 'occurrence_count': 2105, 'primary_meaning': 'to read/recite'}]}"
+              },
+              {
+                "tool_name": "get_lexemes_by_root",
+                "arguments": {
+                  "root_id": "Q-R-A"
+                },
+                "response": "{'root_id': 'Q-R-A', 'lexeme_count': 1, 'results': [{'id': 'LEX-105', 'root_id': 'Q-R-A', 'word': \"Qur'ān\", 'type': 'Noun', 'meaning': 'Recitation/Quran', 'frequency_rank': 1}]}"
+              },
+              {
+                "tool_name": "get_dialect_data",
+                "arguments": {
+                  "lexeme_id": "LEX-105"
+                },
+                "response": "Error 504: Gateway Timeout. Please retry once."
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 3
+          }
+        },
+        {
+          "step": 3,
+          "observation": "{'root_id': 'Q-R-A', 'lexeme_count': 1, 'results': [{'id': 'LEX-105', 'root_id': 'Q-R-A', 'word': \"Qur'ān\", 'type': 'Noun', 'meaning': 'Recitation/Quran', 'frequency_rank': 1}]}",
+          "action": "[get_dialect_data(lexeme_id=\"LEX-105\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_dialect_data(lexeme_id=\"LEX-105\")]",
+            "tool_output": {
+              "tool_name": "get_dialect_data",
+              "result": "Error 504: Gateway Timeout. Please retry once.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_dialect_data",
+                "args": {
+                  "lexeme_id": "Q-R-A"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_field": "reading"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_lexemes_by_root",
+                "args": {
+                  "root_id": "Q-R-A"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_dialect_data",
+                "args": {
+                  "lexeme_id": "LEX-105"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_dialect_data",
+                "arguments": {
+                  "lexeme_id": "Q-R-A"
+                },
+                "response": "{'lexeme_id': 'Q-R-A', 'variations': []}"
+              },
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_field": "reading"
+                },
+                "response": "{'total_results': 1, 'roots': [{'root_id': 'Q-R-A', 'semantic_field': 'reading', 'occurrence_count': 2105, 'primary_meaning': 'to read/recite'}]}"
+              },
+              {
+                "tool_name": "get_lexemes_by_root",
+                "arguments": {
+                  "root_id": "Q-R-A"
+                },
+                "response": "{'root_id': 'Q-R-A', 'lexeme_count': 1, 'results': [{'id': 'LEX-105', 'root_id': 'Q-R-A', 'word': \"Qur'ān\", 'type': 'Noun', 'meaning': 'Recitation/Quran', 'frequency_rank': 1}]}"
+              },
+              {
+                "tool_name": "get_dialect_data",
+                "arguments": {
+                  "lexeme_id": "LEX-105"
+                },
+                "response": "Error 504: Gateway Timeout. Please retry once."
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 3
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 4,
+      "num_steps": 3,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0028",
+        "query_id": 4,
+        "instruction": "I'm interested in roots related to agriculture. If you find nothing, try the field of 'beauty/goodness' instead and let me know what words are derived from that root."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Search for Semitic triliteral roots by their semantic field or meaning.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"semantic_field\": {\n          \"type\": \"string\",\n          \"description\": \"The category of meaning (e.g., 'writing', 'education').\"\n        }\n      },\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_lexemes_by_root\",\n    \"description\": \"Retrieve all derived words (lexemes) for a specific root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The triliteral root identifier (e.g., 'K-T-B').\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_dialect_data\",\n    \"description\": \"Fetch regional dialect variations and pronunciations for a specific lexeme ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"lexeme_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique lexeme identifier (e.g., 'LEX-101').\"\n        }\n      },\n      \"required\": [\n        \"lexeme_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nI'm interested in roots related to agriculture. If you find nothing, try the field of 'beauty/goodness' instead and let me know what words are derived from that root."
+        },
+        {
+          "role": "assistant",
+          "content": "[search_roots(semantic_field=\"agriculture\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'total_results': 0, 'roots': []}"
+        },
+        {
+          "role": "assistant",
+          "content": "[search_roots(semantic_field=\"beauty/goodness\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'total_results': 1, 'roots': [{'root_id': 'H-S-N', 'semantic_field': 'beauty/goodness', 'occurrence_count': 1240, 'primary_meaning': 'to be good/beautiful'}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_lexemes_by_root(root_id=\"H-S-N\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Search for Semitic triliteral roots by their semantic field or meaning.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"semantic_field\": {\n          \"type\": \"string\",\n          \"description\": \"The category of meaning (e.g., 'writing', 'education').\"\n        }\n      },\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_lexemes_by_root\",\n    \"description\": \"Retrieve all derived words (lexemes) for a specific root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The triliteral root identifier (e.g., 'K-T-B').\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_dialect_data\",\n    \"description\": \"Fetch regional dialect variations and pronunciations for a specific lexeme ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"lexeme_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique lexeme identifier (e.g., 'LEX-101').\"\n        }\n      },\n      \"required\": [\n        \"lexeme_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nI'm interested in roots related to agriculture. If you find nothing, try the field of 'beauty/goodness' instead and let me know what words are derived from that root.",
+          "action": "[search_roots(semantic_field=\"agriculture\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'total_results': 0, 'roots': []}",
+          "info": {
+            "agent_action": "[search_roots(semantic_field=\"agriculture\")]",
+            "tool_output": {
+              "tool_name": "search_roots",
+              "result": "{'total_results': 0, 'roots': []}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_field": "agriculture"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_field": "beauty/goodness"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_lexemes_by_root",
+                "args": {
+                  "root_id": "H-S-N"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_field": "agriculture"
+                },
+                "response": "{'total_results': 0, 'roots': []}"
+              },
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_field": "beauty/goodness"
+                },
+                "response": "{'total_results': 1, 'roots': [{'root_id': 'H-S-N', 'semantic_field': 'beauty/goodness', 'occurrence_count': 1240, 'primary_meaning': 'to be good/beautiful'}]}"
+              },
+              {
+                "tool_name": "get_lexemes_by_root",
+                "arguments": {
+                  "root_id": "H-S-N"
+                },
+                "response": "No lexemes found for root H-S-N. This root may exist in classical texts only."
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 4
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'total_results': 0, 'roots': []}",
+          "action": "[search_roots(semantic_field=\"beauty/goodness\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'total_results': 1, 'roots': [{'root_id': 'H-S-N', 'semantic_field': 'beauty/goodness', 'occurrence_count': 1240, 'primary_meaning': 'to be good/beautiful'}]}",
+          "info": {
+            "agent_action": "[search_roots(semantic_field=\"beauty/goodness\")]",
+            "tool_output": {
+              "tool_name": "search_roots",
+              "result": "{'total_results': 1, 'roots': [{'root_id': 'H-S-N', 'semantic_field': 'beauty/goodness', 'occurrence_count': 1240, 'primary_meaning': 'to be good/beautiful'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_field": "agriculture"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_field": "beauty/goodness"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_lexemes_by_root",
+                "args": {
+                  "root_id": "H-S-N"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_field": "agriculture"
+                },
+                "response": "{'total_results': 0, 'roots': []}"
+              },
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_field": "beauty/goodness"
+                },
+                "response": "{'total_results': 1, 'roots': [{'root_id': 'H-S-N', 'semantic_field': 'beauty/goodness', 'occurrence_count': 1240, 'primary_meaning': 'to be good/beautiful'}]}"
+              },
+              {
+                "tool_name": "get_lexemes_by_root",
+                "arguments": {
+                  "root_id": "H-S-N"
+                },
+                "response": "No lexemes found for root H-S-N. This root may exist in classical texts only."
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 4
+          }
+        },
+        {
+          "step": 2,
+          "observation": "{'total_results': 1, 'roots': [{'root_id': 'H-S-N', 'semantic_field': 'beauty/goodness', 'occurrence_count': 1240, 'primary_meaning': 'to be good/beautiful'}]}",
+          "action": "[get_lexemes_by_root(root_id=\"H-S-N\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_lexemes_by_root(root_id=\"H-S-N\")]",
+            "tool_output": {
+              "tool_name": "get_lexemes_by_root",
+              "result": "No lexemes found for root H-S-N. This root may exist in classical texts only.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_field": "agriculture"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_field": "beauty/goodness"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_lexemes_by_root",
+                "args": {
+                  "root_id": "H-S-N"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_field": "agriculture"
+                },
+                "response": "{'total_results': 0, 'roots': []}"
+              },
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_field": "beauty/goodness"
+                },
+                "response": "{'total_results': 1, 'roots': [{'root_id': 'H-S-N', 'semantic_field': 'beauty/goodness', 'occurrence_count': 1240, 'primary_meaning': 'to be good/beautiful'}]}"
+              },
+              {
+                "tool_name": "get_lexemes_by_root",
+                "arguments": {
+                  "root_id": "H-S-N"
+                },
+                "response": "No lexemes found for root H-S-N. This root may exist in classical texts only."
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 4
+          }
+        }
+      ],
+      "error": null
+    }
+  ]
+}

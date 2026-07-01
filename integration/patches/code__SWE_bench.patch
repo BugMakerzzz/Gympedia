@@ -1,0 +1,124 @@
+diff --git a/swebench/inference/make_datasets/create_instance.py b/swebench/inference/make_datasets/create_instance.py
+index 32ec74b..9c346a7 100644
+--- a/swebench/inference/make_datasets/create_instance.py
++++ b/swebench/inference/make_datasets/create_instance.py
+@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
+ import unidiff
+ from tqdm.auto import tqdm
+ 
+-from swebench.inference.make_datasets.tokenize_dataset import TOKENIZER_FUNCS
++# from swebench.inference.make_datasets.tokenize_dataset import TOKENIZER_FUNCS
+ from swebench.inference.make_datasets.utils import (
+     AutoContextManager,
+     ingest_directory_contents,
+@@ -384,7 +384,7 @@ def add_text_inputs(
+             assert tokenizer_name is not None, (
+                 "Must specify tokenizer_name if using max_context_len"
+             )
+-            tokenizer, tokenizer_func = TOKENIZER_FUNCS[tokenizer_name]
++            # tokenizer, tokenizer_func = TOKENIZER_FUNCS[tokenizer_name]
+ 
+         # Add retrieval results if needed
+         if file_source in {"bm25"}:
+diff --git a/swebench/inference/make_datasets/create_text_dataset.py b/swebench/inference/make_datasets/create_text_dataset.py
+index ffb27bd..172b06b 100755
+--- a/swebench/inference/make_datasets/create_text_dataset.py
++++ b/swebench/inference/make_datasets/create_text_dataset.py
+@@ -16,7 +16,7 @@ from swebench.inference.make_datasets.create_instance import (
+     add_text_inputs,
+     PROMPT_FUNCTIONS,
+ )
+-from swebench.inference.make_datasets.tokenize_dataset import TOKENIZER_FUNCS
++# from swebench.inference.make_datasets.tokenize_dataset import TOKENIZER_FUNCS
+ 
+ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+ logger = logging.getLogger(__name__)
+@@ -111,6 +111,34 @@ def construct_output_filename(
+     return output_file
+ 
+ 
++def load_input_dataset(dataset_name_or_path):
++    """
++    Load a dataset from:
++    1) HuggingFace dataset id, or
++    2) local save_to_disk directory, or
++    3) local parquet-exported dataset repository (data/*.parquet).
++    """
++    path = Path(dataset_name_or_path)
++    if not path.exists():
++        return load_dataset(dataset_name_or_path)
++    try:
++        return load_from_disk(dataset_name_or_path)
++    except FileNotFoundError:
++        parquet_files = sorted(path.glob("data/*.parquet"))
++        if not parquet_files:
++            raise
++        data_files = {}
++        for parquet_file in parquet_files:
++            split = parquet_file.name.split("-", 1)[0]
++            data_files.setdefault(split, []).append(parquet_file.as_posix())
++        logger.warning(
++            "%s exists but is not a load_from_disk dataset. Falling back to parquet files: %s",
++            dataset_name_or_path,
++            {k: len(v) for k, v in data_files.items()},
++        )
++        return load_dataset("parquet", data_files=data_files)
++
++
+ def main(
+     dataset_name_or_path,
+     splits,
+@@ -150,11 +178,12 @@ def main(
+             del existing_dataset  # don't store in memory
+ 
+     # Load dataset
+-    dataset = (
+-        load_from_disk(dataset_name_or_path)
+-        if Path(dataset_name_or_path).exists()
+-        else load_dataset(dataset_name_or_path)
+-    )
++    # dataset = (
++    #     load_from_disk(dataset_name_or_path)
++    #     if Path(dataset_name_or_path).exists()
++    #     else load_dataset(dataset_name_or_path)
++    # )
++    dataset = load_input_dataset(dataset_name_or_path)
+     logger.info(f"Found {set(dataset.keys())} splits")
+     if set(splits) - set(dataset.keys()) != set():
+         raise ValueError(f"Unknown splits {set(splits) - set(dataset.keys())}")
+@@ -191,7 +220,7 @@ def main(
+             k=k,
+             prompt_style=prompt_style,
+             file_source=file_source,
+-            max_context_len=max_context_len,
++            max_context_len=None,
+             tokenizer_name=tokenizer_name,
+             progress_file=progress_file,
+         )
+@@ -309,7 +338,6 @@ if __name__ == "__main__":
+         "--tokenizer_name",
+         type=str,
+         default=None,
+-        choices=TOKENIZER_FUNCS.keys(),
+         help="Tokenizer to use for max_context_len. Only needed if max_context_len is specified.",
+     )
+     parser.add_argument(
+diff --git a/swebench/inference/make_datasets/tokenize_dataset.py b/swebench/inference/make_datasets/tokenize_dataset.py
+index c02ec3f..b2fa3ee 100755
+--- a/swebench/inference/make_datasets/tokenize_dataset.py
++++ b/swebench/inference/make_datasets/tokenize_dataset.py
+@@ -28,10 +28,10 @@ def llama(text, tokenizer):
+     ]
+ 
+ 
+-TOKENIZER_FUNCS = {
+-    "cl100k": (tiktoken.get_encoding("cl100k_base"), cl100k),
+-    "llama": (LlamaTokenizer.from_pretrained("togethercomputer/LLaMA-2-7B-32K"), llama),
+-}
++# TOKENIZER_FUNCS = {
++#     "cl100k": (tiktoken.get_encoding("cl100k_base"), cl100k),
++#     "llama": (LlamaTokenizer.from_pretrained("togethercomputer/LLaMA-2-7B-32K"), llama),
++# }
+ 
+ 
+ def extract_fields(instance, tokenizer_name, tokenizer, tokenizer_func, eos_token):

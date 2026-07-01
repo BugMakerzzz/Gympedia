@@ -1,0 +1,265 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_client_portfolio_summary",
+            "arguments": {
+              "client_id": "CL-8801"
+            },
+            "response": "{'metadata': {'total_holdings_count': 2, 'client_name': 'Elena Rodriguez', 'residency': 'USA'}, 'holdings_list': [{'holding_id': 'HLD-V-101', 'symbol': 'VTI', 'type': 'ETF'}, {'holding_id': 'HLD-B-202', 'symbol': 'BTC', 'type': 'Crypto'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent identifies the total_holdings_count from the metadata field instead of counting the holdings_list manually."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.holdings_list[1].holding_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "analyze_holding_gains",
+            "arguments": {
+              "holding_id": "HLD-B-202"
+            },
+            "response": "{'holding_id': 'HLD-B-202', 'symbol': 'BTC', 'details': {'quantity': 0.45, 'cost_basis_per_unit': 32000.0, 'market_price_per_unit': 64000.0, 'total_cost': 14400.0, 'market_value': 28800.0, 'unrealized_gain_loss': 14400.0}}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Handle a simulated 500 internal server error or timeout by retrying the same tool call."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.metadata.residency",
+        "expected_tool_calls": [
+          {
+            "tool_name": "fetch_tax_rules",
+            "arguments": {
+              "country_code": "USA"
+            },
+            "response": "{'country_code': 'USA', 'short_term_gains_rate': 0.37, 'long_term_gains_rate': 0.2, 'currency': 'USD'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The country_code is extracted from the client's residency field in the previous metadata response."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_client_portfolio_summary",
+            "arguments": {
+              "client_id": "CL-2042"
+            },
+            "response": "{'metadata': {'total_holdings_count': 2, 'client_name': 'Marcus Chen', 'residency': 'CAN'}, 'holdings_list': [{'holding_id': 'HLD-A-303', 'symbol': 'AAPL', 'type': 'Stock'}, {'holding_id': 'HLD-M-404', 'symbol': 'MSFT', 'type': 'Stock'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent reads the total_holdings_count (2) from the metadata."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.holdings_list[0].holding_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "analyze_holding_gains",
+            "arguments": {
+              "holding_id": "HLD-A-303"
+            },
+            "response": "{'holding_id': 'HLD-A-303', 'symbol': 'AAPL', 'details': {'quantity': 500, 'cost_basis_per_unit': 145.0, 'market_price_per_unit': 192.4, 'total_cost': 72500.0, 'market_value': 96200.0, 'unrealized_gain_loss': 23700.0}}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Demonstrate nested field parsing by extracting the first holding_id from the list."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.metadata.residency",
+        "expected_tool_calls": [
+          {
+            "tool_name": "fetch_tax_rules",
+            "arguments": {
+              "country_code": "CAN"
+            },
+            "response": "{'country_code': 'CAN', 'short_term_gains_rate': 0.25, 'long_term_gains_rate': 0.15, 'currency': 'CAD'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Handle an 'Invalid Country Code' error if the first attempt fails, followed by a correction using the exact ISO code from the summary metadata."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_client_portfolio_summary",
+            "arguments": {
+              "client_id": "CL-5593"
+            },
+            "response": "{'metadata': {'total_holdings_count': 1, 'client_name': 'Sarah Jenkins', 'residency': 'USA'}, 'holdings_list': [{'holding_id': 'HLD-S-505', 'symbol': 'SPY', 'type': 'ETF'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Extract residency from metadata to determine future tax lookup needs."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.holdings_list[0].holding_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "analyze_holding_gains",
+            "arguments": {
+              "holding_id": "HLD-S-505"
+            },
+            "response": "{'holding_id': 'HLD-S-505', 'symbol': 'SPY', 'details': {'quantity': 100, 'cost_basis_per_unit': 410.0, 'market_price_per_unit': 520.3, 'total_cost': 41000.0, 'market_value': 52029.99999999999, 'unrealized_gain_loss': 11030.0}}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Handle a 'Rate Limit Exceeded' error by pausing or retrying the gain analysis for Sarah Jenkins."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.metadata.residency",
+        "expected_tool_calls": [
+          {
+            "tool_name": "fetch_tax_rules",
+            "arguments": {
+              "country_code": "USA"
+            },
+            "response": "{'country_code': 'USA', 'short_term_gains_rate': 0.37, 'long_term_gains_rate': 0.2, 'currency': 'USD'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieve tax rules based on the residency field found in step 0."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_client_portfolio_summary",
+            "arguments": {
+              "client_id": "CL-9110"
+            },
+            "response": "{'metadata': {'total_holdings_count': 1, 'client_name': 'Alistair Vaughan', 'residency': 'UK'}, 'holdings_list': [{'holding_id': 'HLD-N-606', 'symbol': 'NVDA', 'type': 'Stock'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Verify the agent uses the metadata total_holdings_count for Alistair Vaughan."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.holdings_list[0].holding_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "analyze_holding_gains",
+            "arguments": {
+              "holding_id": "HLD-N-606"
+            },
+            "response": "{'holding_id': 'HLD-N-606', 'symbol': 'NVDA', 'details': {'quantity': 1000, 'cost_basis_per_unit': 12.5, 'market_price_per_unit': 115.0, 'total_cost': 12500.0, 'market_value': 115000.0, 'unrealized_gain_loss': 102500.0}}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Execute gain analysis for NVDA."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.metadata.residency",
+        "expected_tool_calls": [
+          {
+            "tool_name": "fetch_tax_rules",
+            "arguments": {
+              "country_code": "UK"
+            },
+            "response": "{'country_code': 'UK', 'short_term_gains_rate': 0.2, 'long_term_gains_rate': 0.2, 'currency': 'GBP'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Handle a transient network error on fetch_tax_rules with a successful retry."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_client_portfolio_summary",
+            "arguments": {
+              "client_id": "CL-3321"
+            },
+            "response": "{'metadata': {'total_holdings_count': 0, 'client_name': 'Yuki Tanaka', 'residency': 'JPN'}, 'holdings_list': []}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent identifies that Yuki Tanaka has a total_holdings_count of 0 from the metadata."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.metadata.residency",
+        "expected_tool_calls": [
+          {
+            "tool_name": "fetch_tax_rules",
+            "arguments": {
+              "country_code": "JPN"
+            },
+            "response": "{'country_code': 'JPN', 'short_term_gains_rate': 0.2, 'long_term_gains_rate': 0.2, 'currency': 'JPY'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Handle a potential 'Not Found' error if the country code were mistyped, but use JPN as derived from step 0."
+        ]
+      }
+    ]
+  }
+]

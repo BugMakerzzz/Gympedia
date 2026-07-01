@@ -1,0 +1,1164 @@
+{
+  "meta": {
+    "env": "synthetic:toolbench-g1:env_0048",
+    "model": "oracle",
+    "num_examples": 5,
+    "avg_reward": 1.0,
+    "created_at": "2026-05-24T11:56:34.727285+00:00"
+  },
+  "episodes": [
+    {
+      "episode_id": 0,
+      "num_steps": 3,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0048",
+        "query_id": 0,
+        "instruction": "I'm interested in the Arabic root for 'writing'. Could you find the root information, list the words derived from it, and then provide a detailed morphological analysis for the word that means 'book'?"
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Search the Arabic linguistic database for roots based on semantic domain or primary meaning.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"semantic_query\": {\n          \"type\": \"string\",\n          \"description\": \"Keyword to search within root meanings or domains (e.g., 'writing', 'education').\"\n        }\n      },\n      \"required\": [\n        \"semantic_query\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_derivations_by_root\",\n    \"description\": \"Retrieve all lexical words derived from a specific triliteral root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier of the root (e.g., 'RT-KTB').\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_morphological_analysis\",\n    \"description\": \"Get high-granularity morphological details and phonetic transcription for a specific lexical entry.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"entry_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier for a word entry (e.g., 'LEX-KTB-001').\"\n        }\n      },\n      \"required\": [\n        \"entry_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nI'm interested in the Arabic root for 'writing'. Could you find the root information, list the words derived from it, and then provide a detailed morphological analysis for the word that means 'book'?"
+        },
+        {
+          "role": "assistant",
+          "content": "[search_roots(semantic_query=\"writing\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'total_count': 1, 'matching_roots': [{'root_id': 'RT-KTB', 'radical_letters': 'k-t-b', 'primary_meaning': 'writing/marking', 'total_derivations': 142, 'semantic_domain': 'Communication'}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_derivations_by_root(root_id=\"RT-KTB\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'root_id': 'RT-KTB', 'count': 2, 'entries': [{'entry_id': 'LEX-KTB-001', 'root_id': 'RT-KTB', 'word_arabic': 'كِتَاب', 'transliteration': 'kitāb', 'morphology': 'Noun: singular, masculine', 'meaning': 'Book'}, {'entry_id': 'LEX-KTB-002', 'root_id': 'RT-KTB', 'word_arabic': 'كَاتِب', 'transliteration': 'kātib', 'morphology': 'Active Participle: Form I', 'meaning': 'Writer/Scribe'}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_morphological_analysis(entry_id=\"LEX-KTB-001\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Search the Arabic linguistic database for roots based on semantic domain or primary meaning.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"semantic_query\": {\n          \"type\": \"string\",\n          \"description\": \"Keyword to search within root meanings or domains (e.g., 'writing', 'education').\"\n        }\n      },\n      \"required\": [\n        \"semantic_query\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_derivations_by_root\",\n    \"description\": \"Retrieve all lexical words derived from a specific triliteral root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier of the root (e.g., 'RT-KTB').\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_morphological_analysis\",\n    \"description\": \"Get high-granularity morphological details and phonetic transcription for a specific lexical entry.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"entry_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier for a word entry (e.g., 'LEX-KTB-001').\"\n        }\n      },\n      \"required\": [\n        \"entry_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nI'm interested in the Arabic root for 'writing'. Could you find the root information, list the words derived from it, and then provide a detailed morphological analysis for the word that means 'book'?",
+          "action": "[search_roots(semantic_query=\"writing\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'total_count': 1, 'matching_roots': [{'root_id': 'RT-KTB', 'radical_letters': 'k-t-b', 'primary_meaning': 'writing/marking', 'total_derivations': 142, 'semantic_domain': 'Communication'}]}",
+          "info": {
+            "agent_action": "[search_roots(semantic_query=\"writing\")]",
+            "tool_output": {
+              "tool_name": "search_roots",
+              "result": "{'total_count': 1, 'matching_roots': [{'root_id': 'RT-KTB', 'radical_letters': 'k-t-b', 'primary_meaning': 'writing/marking', 'total_derivations': 142, 'semantic_domain': 'Communication'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_query": "writing"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivations_by_root",
+                "args": {
+                  "root_id": "RT-KTB"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_morphological_analysis",
+                "args": {
+                  "entry_id": "LEX-KTB-001"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_query": "writing"
+                },
+                "response": "{'total_count': 1, 'matching_roots': [{'root_id': 'RT-KTB', 'radical_letters': 'k-t-b', 'primary_meaning': 'writing/marking', 'total_derivations': 142, 'semantic_domain': 'Communication'}]}"
+              },
+              {
+                "tool_name": "get_derivations_by_root",
+                "arguments": {
+                  "root_id": "RT-KTB"
+                },
+                "response": "{'root_id': 'RT-KTB', 'count': 2, 'entries': [{'entry_id': 'LEX-KTB-001', 'root_id': 'RT-KTB', 'word_arabic': 'كِتَاب', 'transliteration': 'kitāb', 'morphology': 'Noun: singular, masculine', 'meaning': 'Book'}, {'entry_id': 'LEX-KTB-002', 'root_id': 'RT-KTB', 'word_arabic': 'كَاتِب', 'transliteration': 'kātib', 'morphology': 'Active Participle: Form I', 'meaning': 'Writer/Scribe'}]}"
+              },
+              {
+                "tool_name": "get_morphological_analysis",
+                "arguments": {
+                  "entry_id": "LEX-KTB-001"
+                },
+                "response": "{'entry_id': 'LEX-KTB-001', 'detailed_analysis': 'Noun: singular, masculine', 'phonetic': 'kitāb'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 0
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'total_count': 1, 'matching_roots': [{'root_id': 'RT-KTB', 'radical_letters': 'k-t-b', 'primary_meaning': 'writing/marking', 'total_derivations': 142, 'semantic_domain': 'Communication'}]}",
+          "action": "[get_derivations_by_root(root_id=\"RT-KTB\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'root_id': 'RT-KTB', 'count': 2, 'entries': [{'entry_id': 'LEX-KTB-001', 'root_id': 'RT-KTB', 'word_arabic': 'كِتَاب', 'transliteration': 'kitāb', 'morphology': 'Noun: singular, masculine', 'meaning': 'Book'}, {'entry_id': 'LEX-KTB-002', 'root_id': 'RT-KTB', 'word_arabic': 'كَاتِب', 'transliteration': 'kātib', 'morphology': 'Active Participle: Form I', 'meaning': 'Writer/Scribe'}]}",
+          "info": {
+            "agent_action": "[get_derivations_by_root(root_id=\"RT-KTB\")]",
+            "tool_output": {
+              "tool_name": "get_derivations_by_root",
+              "result": "{'root_id': 'RT-KTB', 'count': 2, 'entries': [{'entry_id': 'LEX-KTB-001', 'root_id': 'RT-KTB', 'word_arabic': 'كِتَاب', 'transliteration': 'kitāb', 'morphology': 'Noun: singular, masculine', 'meaning': 'Book'}, {'entry_id': 'LEX-KTB-002', 'root_id': 'RT-KTB', 'word_arabic': 'كَاتِب', 'transliteration': 'kātib', 'morphology': 'Active Participle: Form I', 'meaning': 'Writer/Scribe'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_query": "writing"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivations_by_root",
+                "args": {
+                  "root_id": "RT-KTB"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_morphological_analysis",
+                "args": {
+                  "entry_id": "LEX-KTB-001"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_query": "writing"
+                },
+                "response": "{'total_count': 1, 'matching_roots': [{'root_id': 'RT-KTB', 'radical_letters': 'k-t-b', 'primary_meaning': 'writing/marking', 'total_derivations': 142, 'semantic_domain': 'Communication'}]}"
+              },
+              {
+                "tool_name": "get_derivations_by_root",
+                "arguments": {
+                  "root_id": "RT-KTB"
+                },
+                "response": "{'root_id': 'RT-KTB', 'count': 2, 'entries': [{'entry_id': 'LEX-KTB-001', 'root_id': 'RT-KTB', 'word_arabic': 'كِتَاب', 'transliteration': 'kitāb', 'morphology': 'Noun: singular, masculine', 'meaning': 'Book'}, {'entry_id': 'LEX-KTB-002', 'root_id': 'RT-KTB', 'word_arabic': 'كَاتِب', 'transliteration': 'kātib', 'morphology': 'Active Participle: Form I', 'meaning': 'Writer/Scribe'}]}"
+              },
+              {
+                "tool_name": "get_morphological_analysis",
+                "arguments": {
+                  "entry_id": "LEX-KTB-001"
+                },
+                "response": "{'entry_id': 'LEX-KTB-001', 'detailed_analysis': 'Noun: singular, masculine', 'phonetic': 'kitāb'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 0
+          }
+        },
+        {
+          "step": 2,
+          "observation": "{'root_id': 'RT-KTB', 'count': 2, 'entries': [{'entry_id': 'LEX-KTB-001', 'root_id': 'RT-KTB', 'word_arabic': 'كِتَاب', 'transliteration': 'kitāb', 'morphology': 'Noun: singular, masculine', 'meaning': 'Book'}, {'entry_id': 'LEX-KTB-002', 'root_id': 'RT-KTB', 'word_arabic': 'كَاتِب', 'transliteration': 'kātib', 'morphology': 'Active Participle: Form I', 'meaning': 'Writer/Scribe'}]}",
+          "action": "[get_morphological_analysis(entry_id=\"LEX-KTB-001\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_morphological_analysis(entry_id=\"LEX-KTB-001\")]",
+            "tool_output": {
+              "tool_name": "get_morphological_analysis",
+              "result": "{'entry_id': 'LEX-KTB-001', 'detailed_analysis': 'Noun: singular, masculine', 'phonetic': 'kitāb'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_query": "writing"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivations_by_root",
+                "args": {
+                  "root_id": "RT-KTB"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_morphological_analysis",
+                "args": {
+                  "entry_id": "LEX-KTB-001"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_query": "writing"
+                },
+                "response": "{'total_count': 1, 'matching_roots': [{'root_id': 'RT-KTB', 'radical_letters': 'k-t-b', 'primary_meaning': 'writing/marking', 'total_derivations': 142, 'semantic_domain': 'Communication'}]}"
+              },
+              {
+                "tool_name": "get_derivations_by_root",
+                "arguments": {
+                  "root_id": "RT-KTB"
+                },
+                "response": "{'root_id': 'RT-KTB', 'count': 2, 'entries': [{'entry_id': 'LEX-KTB-001', 'root_id': 'RT-KTB', 'word_arabic': 'كِتَاب', 'transliteration': 'kitāb', 'morphology': 'Noun: singular, masculine', 'meaning': 'Book'}, {'entry_id': 'LEX-KTB-002', 'root_id': 'RT-KTB', 'word_arabic': 'كَاتِب', 'transliteration': 'kātib', 'morphology': 'Active Participle: Form I', 'meaning': 'Writer/Scribe'}]}"
+              },
+              {
+                "tool_name": "get_morphological_analysis",
+                "arguments": {
+                  "entry_id": "LEX-KTB-001"
+                },
+                "response": "{'entry_id': 'LEX-KTB-001', 'detailed_analysis': 'Noun: singular, masculine', 'phonetic': 'kitāb'}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 0
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 1,
+      "num_steps": 2,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0048",
+        "query_id": 1,
+        "instruction": "Can you find Arabic roots related to 'Education' and list all the words derived from them?"
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Search the Arabic linguistic database for roots based on semantic domain or primary meaning.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"semantic_query\": {\n          \"type\": \"string\",\n          \"description\": \"Keyword to search within root meanings or domains (e.g., 'writing', 'education').\"\n        }\n      },\n      \"required\": [\n        \"semantic_query\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_derivations_by_root\",\n    \"description\": \"Retrieve all lexical words derived from a specific triliteral root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier of the root (e.g., 'RT-KTB').\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_morphological_analysis\",\n    \"description\": \"Get high-granularity morphological details and phonetic transcription for a specific lexical entry.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"entry_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier for a word entry (e.g., 'LEX-KTB-001').\"\n        }\n      },\n      \"required\": [\n        \"entry_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nCan you find Arabic roots related to 'Education' and list all the words derived from them?"
+        },
+        {
+          "role": "assistant",
+          "content": "[search_roots(semantic_query=\"Education\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'total_count': 1, 'matching_roots': [{'root_id': 'RT-DRS', 'radical_letters': 'd-r-s', 'primary_meaning': 'studying/learning/erasing', 'total_derivations': 56, 'semantic_domain': 'Education'}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_derivations_by_root(root_id=\"RT-DRS\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Search the Arabic linguistic database for roots based on semantic domain or primary meaning.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"semantic_query\": {\n          \"type\": \"string\",\n          \"description\": \"Keyword to search within root meanings or domains (e.g., 'writing', 'education').\"\n        }\n      },\n      \"required\": [\n        \"semantic_query\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_derivations_by_root\",\n    \"description\": \"Retrieve all lexical words derived from a specific triliteral root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier of the root (e.g., 'RT-KTB').\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_morphological_analysis\",\n    \"description\": \"Get high-granularity morphological details and phonetic transcription for a specific lexical entry.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"entry_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier for a word entry (e.g., 'LEX-KTB-001').\"\n        }\n      },\n      \"required\": [\n        \"entry_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nCan you find Arabic roots related to 'Education' and list all the words derived from them?",
+          "action": "[search_roots(semantic_query=\"Education\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'total_count': 1, 'matching_roots': [{'root_id': 'RT-DRS', 'radical_letters': 'd-r-s', 'primary_meaning': 'studying/learning/erasing', 'total_derivations': 56, 'semantic_domain': 'Education'}]}",
+          "info": {
+            "agent_action": "[search_roots(semantic_query=\"Education\")]",
+            "tool_output": {
+              "tool_name": "search_roots",
+              "result": "{'total_count': 1, 'matching_roots': [{'root_id': 'RT-DRS', 'radical_letters': 'd-r-s', 'primary_meaning': 'studying/learning/erasing', 'total_derivations': 56, 'semantic_domain': 'Education'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_query": "Education"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivations_by_root",
+                "args": {
+                  "root_id": "RT-DRS"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_query": "Education"
+                },
+                "response": "{'total_count': 1, 'matching_roots': [{'root_id': 'RT-DRS', 'radical_letters': 'd-r-s', 'primary_meaning': 'studying/learning/erasing', 'total_derivations': 56, 'semantic_domain': 'Education'}]}"
+              },
+              {
+                "tool_name": "get_derivations_by_root",
+                "arguments": {
+                  "root_id": "RT-DRS"
+                },
+                "response": "{'root_id': 'RT-DRS', 'count': 1, 'entries': [{'entry_id': 'LEX-DRS-001', 'root_id': 'RT-DRS', 'word_arabic': 'مَدْرَسَة', 'transliteration': 'madrasah', 'morphology': 'Noun of Place', 'meaning': 'School'}]}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 1
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'total_count': 1, 'matching_roots': [{'root_id': 'RT-DRS', 'radical_letters': 'd-r-s', 'primary_meaning': 'studying/learning/erasing', 'total_derivations': 56, 'semantic_domain': 'Education'}]}",
+          "action": "[get_derivations_by_root(root_id=\"RT-DRS\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_derivations_by_root(root_id=\"RT-DRS\")]",
+            "tool_output": {
+              "tool_name": "get_derivations_by_root",
+              "result": "{'root_id': 'RT-DRS', 'count': 1, 'entries': [{'entry_id': 'LEX-DRS-001', 'root_id': 'RT-DRS', 'word_arabic': 'مَدْرَسَة', 'transliteration': 'madrasah', 'morphology': 'Noun of Place', 'meaning': 'School'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_query": "Education"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivations_by_root",
+                "args": {
+                  "root_id": "RT-DRS"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_query": "Education"
+                },
+                "response": "{'total_count': 1, 'matching_roots': [{'root_id': 'RT-DRS', 'radical_letters': 'd-r-s', 'primary_meaning': 'studying/learning/erasing', 'total_derivations': 56, 'semantic_domain': 'Education'}]}"
+              },
+              {
+                "tool_name": "get_derivations_by_root",
+                "arguments": {
+                  "root_id": "RT-DRS"
+                },
+                "response": "{'root_id': 'RT-DRS', 'count': 1, 'entries': [{'entry_id': 'LEX-DRS-001', 'root_id': 'RT-DRS', 'word_arabic': 'مَدْرَسَة', 'transliteration': 'madrasah', 'morphology': 'Noun of Place', 'meaning': 'School'}]}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 1
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 2,
+      "num_steps": 5,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0048",
+        "query_id": 2,
+        "instruction": "Search for the root that means 'peace' or 'safety'. Once you have it, show me its derived words and provide the morphological analysis for the entry meaning 'surrendering'."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Search the Arabic linguistic database for roots based on semantic domain or primary meaning.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"semantic_query\": {\n          \"type\": \"string\",\n          \"description\": \"Keyword to search within root meanings or domains (e.g., 'writing', 'education').\"\n        }\n      },\n      \"required\": [\n        \"semantic_query\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_derivations_by_root\",\n    \"description\": \"Retrieve all lexical words derived from a specific triliteral root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier of the root (e.g., 'RT-KTB').\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_morphological_analysis\",\n    \"description\": \"Get high-granularity morphological details and phonetic transcription for a specific lexical entry.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"entry_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier for a word entry (e.g., 'LEX-KTB-001').\"\n        }\n      },\n      \"required\": [\n        \"entry_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nSearch for the root that means 'peace' or 'safety'. Once you have it, show me its derived words and provide the morphological analysis for the entry meaning 'surrendering'."
+        },
+        {
+          "role": "assistant",
+          "content": "[search_roots(semantic_query=\"peace\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'total_count': 1, 'matching_roots': [{'root_id': 'RT-SLM', 'radical_letters': 's-l-m', 'primary_meaning': 'peace/safety/submission', 'total_derivations': 218, 'semantic_domain': 'Spirituality/Social'}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_derivations_by_root(root_id=\"RT-INVALID-99\")]"
+        },
+        {
+          "role": "user",
+          "content": "Error: Root ID not found."
+        },
+        {
+          "role": "assistant",
+          "content": "[get_derivations_by_root(root_id=\"RT-INVALID-99\")]"
+        },
+        {
+          "role": "user",
+          "content": "Error: Root ID not found."
+        },
+        {
+          "role": "assistant",
+          "content": "[get_derivations_by_root(root_id=\"RT-SLM\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'root_id': 'RT-SLM', 'count': 2, 'entries': [{'entry_id': 'LEX-SLM-001', 'root_id': 'RT-SLM', 'word_arabic': 'إِسْلَام', 'transliteration': 'islām', 'morphology': 'Verbal Noun: Form IV', 'meaning': 'Islam/Submission'}, {'entry_id': 'LEX-SLM-002', 'word_arabic': 'مُسْتَسْلِم', 'root_id': 'RT-SLM', 'transliteration': 'mustaslim', 'morphology': 'Active Participle: Form X', 'meaning': 'Surrendering/Submitting'}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_morphological_analysis(entry_id=\"LEX-SLM-002\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Search the Arabic linguistic database for roots based on semantic domain or primary meaning.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"semantic_query\": {\n          \"type\": \"string\",\n          \"description\": \"Keyword to search within root meanings or domains (e.g., 'writing', 'education').\"\n        }\n      },\n      \"required\": [\n        \"semantic_query\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_derivations_by_root\",\n    \"description\": \"Retrieve all lexical words derived from a specific triliteral root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier of the root (e.g., 'RT-KTB').\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_morphological_analysis\",\n    \"description\": \"Get high-granularity morphological details and phonetic transcription for a specific lexical entry.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"entry_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier for a word entry (e.g., 'LEX-KTB-001').\"\n        }\n      },\n      \"required\": [\n        \"entry_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nSearch for the root that means 'peace' or 'safety'. Once you have it, show me its derived words and provide the morphological analysis for the entry meaning 'surrendering'.",
+          "action": "[search_roots(semantic_query=\"peace\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'total_count': 1, 'matching_roots': [{'root_id': 'RT-SLM', 'radical_letters': 's-l-m', 'primary_meaning': 'peace/safety/submission', 'total_derivations': 218, 'semantic_domain': 'Spirituality/Social'}]}",
+          "info": {
+            "agent_action": "[search_roots(semantic_query=\"peace\")]",
+            "tool_output": {
+              "tool_name": "search_roots",
+              "result": "{'total_count': 1, 'matching_roots': [{'root_id': 'RT-SLM', 'radical_letters': 's-l-m', 'primary_meaning': 'peace/safety/submission', 'total_derivations': 218, 'semantic_domain': 'Spirituality/Social'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_query": "peace"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivations_by_root",
+                "args": {
+                  "root_id": "RT-INVALID-99"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivations_by_root",
+                "args": {
+                  "root_id": "RT-INVALID-99"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivations_by_root",
+                "args": {
+                  "root_id": "RT-SLM"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_morphological_analysis",
+                "args": {
+                  "entry_id": "LEX-SLM-002"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_query": "peace"
+                },
+                "response": "{'total_count': 1, 'matching_roots': [{'root_id': 'RT-SLM', 'radical_letters': 's-l-m', 'primary_meaning': 'peace/safety/submission', 'total_derivations': 218, 'semantic_domain': 'Spirituality/Social'}]}"
+              },
+              {
+                "tool_name": "get_derivations_by_root",
+                "arguments": {
+                  "root_id": "RT-INVALID-99"
+                },
+                "response": "Error: Root ID not found."
+              },
+              {
+                "tool_name": "get_derivations_by_root",
+                "arguments": {
+                  "root_id": "RT-SLM"
+                },
+                "response": "{'root_id': 'RT-SLM', 'count': 2, 'entries': [{'entry_id': 'LEX-SLM-001', 'root_id': 'RT-SLM', 'word_arabic': 'إِسْلَام', 'transliteration': 'islām', 'morphology': 'Verbal Noun: Form IV', 'meaning': 'Islam/Submission'}, {'entry_id': 'LEX-SLM-002', 'word_arabic': 'مُسْتَسْلِم', 'root_id': 'RT-SLM', 'transliteration': 'mustaslim', 'morphology': 'Active Participle: Form X', 'meaning': 'Surrendering/Submitting'}]}"
+              },
+              {
+                "tool_name": "get_morphological_analysis",
+                "arguments": {
+                  "entry_id": "LEX-SLM-002"
+                },
+                "response": "{'entry_id': 'LEX-SLM-002', 'detailed_analysis': 'Active Participle: Form X', 'phonetic': 'mustaslim'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 2
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'total_count': 1, 'matching_roots': [{'root_id': 'RT-SLM', 'radical_letters': 's-l-m', 'primary_meaning': 'peace/safety/submission', 'total_derivations': 218, 'semantic_domain': 'Spirituality/Social'}]}",
+          "action": "[get_derivations_by_root(root_id=\"RT-INVALID-99\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "Error: Root ID not found.",
+          "info": {
+            "agent_action": "[get_derivations_by_root(root_id=\"RT-INVALID-99\")]",
+            "tool_output": {
+              "tool_name": "get_derivations_by_root",
+              "result": "Error: Root ID not found.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_query": "peace"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivations_by_root",
+                "args": {
+                  "root_id": "RT-INVALID-99"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivations_by_root",
+                "args": {
+                  "root_id": "RT-INVALID-99"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivations_by_root",
+                "args": {
+                  "root_id": "RT-SLM"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_morphological_analysis",
+                "args": {
+                  "entry_id": "LEX-SLM-002"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_query": "peace"
+                },
+                "response": "{'total_count': 1, 'matching_roots': [{'root_id': 'RT-SLM', 'radical_letters': 's-l-m', 'primary_meaning': 'peace/safety/submission', 'total_derivations': 218, 'semantic_domain': 'Spirituality/Social'}]}"
+              },
+              {
+                "tool_name": "get_derivations_by_root",
+                "arguments": {
+                  "root_id": "RT-INVALID-99"
+                },
+                "response": "Error: Root ID not found."
+              },
+              {
+                "tool_name": "get_derivations_by_root",
+                "arguments": {
+                  "root_id": "RT-SLM"
+                },
+                "response": "{'root_id': 'RT-SLM', 'count': 2, 'entries': [{'entry_id': 'LEX-SLM-001', 'root_id': 'RT-SLM', 'word_arabic': 'إِسْلَام', 'transliteration': 'islām', 'morphology': 'Verbal Noun: Form IV', 'meaning': 'Islam/Submission'}, {'entry_id': 'LEX-SLM-002', 'word_arabic': 'مُسْتَسْلِم', 'root_id': 'RT-SLM', 'transliteration': 'mustaslim', 'morphology': 'Active Participle: Form X', 'meaning': 'Surrendering/Submitting'}]}"
+              },
+              {
+                "tool_name": "get_morphological_analysis",
+                "arguments": {
+                  "entry_id": "LEX-SLM-002"
+                },
+                "response": "{'entry_id': 'LEX-SLM-002', 'detailed_analysis': 'Active Participle: Form X', 'phonetic': 'mustaslim'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 2
+          }
+        },
+        {
+          "step": 2,
+          "observation": "Error: Root ID not found.",
+          "action": "[get_derivations_by_root(root_id=\"RT-INVALID-99\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "Error: Root ID not found.",
+          "info": {
+            "agent_action": "[get_derivations_by_root(root_id=\"RT-INVALID-99\")]",
+            "tool_output": {
+              "tool_name": "get_derivations_by_root",
+              "result": "Error: Root ID not found.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_query": "peace"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivations_by_root",
+                "args": {
+                  "root_id": "RT-INVALID-99"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivations_by_root",
+                "args": {
+                  "root_id": "RT-INVALID-99"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivations_by_root",
+                "args": {
+                  "root_id": "RT-SLM"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_morphological_analysis",
+                "args": {
+                  "entry_id": "LEX-SLM-002"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_query": "peace"
+                },
+                "response": "{'total_count': 1, 'matching_roots': [{'root_id': 'RT-SLM', 'radical_letters': 's-l-m', 'primary_meaning': 'peace/safety/submission', 'total_derivations': 218, 'semantic_domain': 'Spirituality/Social'}]}"
+              },
+              {
+                "tool_name": "get_derivations_by_root",
+                "arguments": {
+                  "root_id": "RT-INVALID-99"
+                },
+                "response": "Error: Root ID not found."
+              },
+              {
+                "tool_name": "get_derivations_by_root",
+                "arguments": {
+                  "root_id": "RT-SLM"
+                },
+                "response": "{'root_id': 'RT-SLM', 'count': 2, 'entries': [{'entry_id': 'LEX-SLM-001', 'root_id': 'RT-SLM', 'word_arabic': 'إِسْلَام', 'transliteration': 'islām', 'morphology': 'Verbal Noun: Form IV', 'meaning': 'Islam/Submission'}, {'entry_id': 'LEX-SLM-002', 'word_arabic': 'مُسْتَسْلِم', 'root_id': 'RT-SLM', 'transliteration': 'mustaslim', 'morphology': 'Active Participle: Form X', 'meaning': 'Surrendering/Submitting'}]}"
+              },
+              {
+                "tool_name": "get_morphological_analysis",
+                "arguments": {
+                  "entry_id": "LEX-SLM-002"
+                },
+                "response": "{'entry_id': 'LEX-SLM-002', 'detailed_analysis': 'Active Participle: Form X', 'phonetic': 'mustaslim'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 2
+          }
+        },
+        {
+          "step": 3,
+          "observation": "Error: Root ID not found.",
+          "action": "[get_derivations_by_root(root_id=\"RT-SLM\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'root_id': 'RT-SLM', 'count': 2, 'entries': [{'entry_id': 'LEX-SLM-001', 'root_id': 'RT-SLM', 'word_arabic': 'إِسْلَام', 'transliteration': 'islām', 'morphology': 'Verbal Noun: Form IV', 'meaning': 'Islam/Submission'}, {'entry_id': 'LEX-SLM-002', 'word_arabic': 'مُسْتَسْلِم', 'root_id': 'RT-SLM', 'transliteration': 'mustaslim', 'morphology': 'Active Participle: Form X', 'meaning': 'Surrendering/Submitting'}]}",
+          "info": {
+            "agent_action": "[get_derivations_by_root(root_id=\"RT-SLM\")]",
+            "tool_output": {
+              "tool_name": "get_derivations_by_root",
+              "result": "{'root_id': 'RT-SLM', 'count': 2, 'entries': [{'entry_id': 'LEX-SLM-001', 'root_id': 'RT-SLM', 'word_arabic': 'إِسْلَام', 'transliteration': 'islām', 'morphology': 'Verbal Noun: Form IV', 'meaning': 'Islam/Submission'}, {'entry_id': 'LEX-SLM-002', 'word_arabic': 'مُسْتَسْلِم', 'root_id': 'RT-SLM', 'transliteration': 'mustaslim', 'morphology': 'Active Participle: Form X', 'meaning': 'Surrendering/Submitting'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_query": "peace"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivations_by_root",
+                "args": {
+                  "root_id": "RT-INVALID-99"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivations_by_root",
+                "args": {
+                  "root_id": "RT-INVALID-99"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivations_by_root",
+                "args": {
+                  "root_id": "RT-SLM"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_morphological_analysis",
+                "args": {
+                  "entry_id": "LEX-SLM-002"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_query": "peace"
+                },
+                "response": "{'total_count': 1, 'matching_roots': [{'root_id': 'RT-SLM', 'radical_letters': 's-l-m', 'primary_meaning': 'peace/safety/submission', 'total_derivations': 218, 'semantic_domain': 'Spirituality/Social'}]}"
+              },
+              {
+                "tool_name": "get_derivations_by_root",
+                "arguments": {
+                  "root_id": "RT-INVALID-99"
+                },
+                "response": "Error: Root ID not found."
+              },
+              {
+                "tool_name": "get_derivations_by_root",
+                "arguments": {
+                  "root_id": "RT-SLM"
+                },
+                "response": "{'root_id': 'RT-SLM', 'count': 2, 'entries': [{'entry_id': 'LEX-SLM-001', 'root_id': 'RT-SLM', 'word_arabic': 'إِسْلَام', 'transliteration': 'islām', 'morphology': 'Verbal Noun: Form IV', 'meaning': 'Islam/Submission'}, {'entry_id': 'LEX-SLM-002', 'word_arabic': 'مُسْتَسْلِم', 'root_id': 'RT-SLM', 'transliteration': 'mustaslim', 'morphology': 'Active Participle: Form X', 'meaning': 'Surrendering/Submitting'}]}"
+              },
+              {
+                "tool_name": "get_morphological_analysis",
+                "arguments": {
+                  "entry_id": "LEX-SLM-002"
+                },
+                "response": "{'entry_id': 'LEX-SLM-002', 'detailed_analysis': 'Active Participle: Form X', 'phonetic': 'mustaslim'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 2
+          }
+        },
+        {
+          "step": 4,
+          "observation": "{'root_id': 'RT-SLM', 'count': 2, 'entries': [{'entry_id': 'LEX-SLM-001', 'root_id': 'RT-SLM', 'word_arabic': 'إِسْلَام', 'transliteration': 'islām', 'morphology': 'Verbal Noun: Form IV', 'meaning': 'Islam/Submission'}, {'entry_id': 'LEX-SLM-002', 'word_arabic': 'مُسْتَسْلِم', 'root_id': 'RT-SLM', 'transliteration': 'mustaslim', 'morphology': 'Active Participle: Form X', 'meaning': 'Surrendering/Submitting'}]}",
+          "action": "[get_morphological_analysis(entry_id=\"LEX-SLM-002\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_morphological_analysis(entry_id=\"LEX-SLM-002\")]",
+            "tool_output": {
+              "tool_name": "get_morphological_analysis",
+              "result": "{'entry_id': 'LEX-SLM-002', 'detailed_analysis': 'Active Participle: Form X', 'phonetic': 'mustaslim'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_query": "peace"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivations_by_root",
+                "args": {
+                  "root_id": "RT-INVALID-99"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivations_by_root",
+                "args": {
+                  "root_id": "RT-INVALID-99"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivations_by_root",
+                "args": {
+                  "root_id": "RT-SLM"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_morphological_analysis",
+                "args": {
+                  "entry_id": "LEX-SLM-002"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_query": "peace"
+                },
+                "response": "{'total_count': 1, 'matching_roots': [{'root_id': 'RT-SLM', 'radical_letters': 's-l-m', 'primary_meaning': 'peace/safety/submission', 'total_derivations': 218, 'semantic_domain': 'Spirituality/Social'}]}"
+              },
+              {
+                "tool_name": "get_derivations_by_root",
+                "arguments": {
+                  "root_id": "RT-INVALID-99"
+                },
+                "response": "Error: Root ID not found."
+              },
+              {
+                "tool_name": "get_derivations_by_root",
+                "arguments": {
+                  "root_id": "RT-SLM"
+                },
+                "response": "{'root_id': 'RT-SLM', 'count': 2, 'entries': [{'entry_id': 'LEX-SLM-001', 'root_id': 'RT-SLM', 'word_arabic': 'إِسْلَام', 'transliteration': 'islām', 'morphology': 'Verbal Noun: Form IV', 'meaning': 'Islam/Submission'}, {'entry_id': 'LEX-SLM-002', 'word_arabic': 'مُسْتَسْلِم', 'root_id': 'RT-SLM', 'transliteration': 'mustaslim', 'morphology': 'Active Participle: Form X', 'meaning': 'Surrendering/Submitting'}]}"
+              },
+              {
+                "tool_name": "get_morphological_analysis",
+                "arguments": {
+                  "entry_id": "LEX-SLM-002"
+                },
+                "response": "{'entry_id': 'LEX-SLM-002', 'detailed_analysis': 'Active Participle: Form X', 'phonetic': 'mustaslim'}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 2
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 3,
+      "num_steps": 2,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0048",
+        "query_id": 3,
+        "instruction": "Please look up roots in the 'Communication' domain and show me the derivations for the root associated with 'reading' or 'recitation'."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Search the Arabic linguistic database for roots based on semantic domain or primary meaning.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"semantic_query\": {\n          \"type\": \"string\",\n          \"description\": \"Keyword to search within root meanings or domains (e.g., 'writing', 'education').\"\n        }\n      },\n      \"required\": [\n        \"semantic_query\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_derivations_by_root\",\n    \"description\": \"Retrieve all lexical words derived from a specific triliteral root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier of the root (e.g., 'RT-KTB').\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_morphological_analysis\",\n    \"description\": \"Get high-granularity morphological details and phonetic transcription for a specific lexical entry.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"entry_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier for a word entry (e.g., 'LEX-KTB-001').\"\n        }\n      },\n      \"required\": [\n        \"entry_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nPlease look up roots in the 'Communication' domain and show me the derivations for the root associated with 'reading' or 'recitation'."
+        },
+        {
+          "role": "assistant",
+          "content": "[search_roots(semantic_query=\"Communication\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'total_count': 2, 'matching_roots': [{'root_id': 'RT-KTB', 'radical_letters': 'k-t-b', 'primary_meaning': 'writing/marking', 'total_derivations': 142, 'semantic_domain': 'Communication'}, {'root_id': 'RT-QRA', 'radical_letters': 'q-r-a', 'primary_meaning': 'reading/recitation', 'total_derivations': 34, 'semantic_domain': 'Communication'}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_derivations_by_root(root_id=\"RT-QRA\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Search the Arabic linguistic database for roots based on semantic domain or primary meaning.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"semantic_query\": {\n          \"type\": \"string\",\n          \"description\": \"Keyword to search within root meanings or domains (e.g., 'writing', 'education').\"\n        }\n      },\n      \"required\": [\n        \"semantic_query\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_derivations_by_root\",\n    \"description\": \"Retrieve all lexical words derived from a specific triliteral root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier of the root (e.g., 'RT-KTB').\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_morphological_analysis\",\n    \"description\": \"Get high-granularity morphological details and phonetic transcription for a specific lexical entry.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"entry_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier for a word entry (e.g., 'LEX-KTB-001').\"\n        }\n      },\n      \"required\": [\n        \"entry_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nPlease look up roots in the 'Communication' domain and show me the derivations for the root associated with 'reading' or 'recitation'.",
+          "action": "[search_roots(semantic_query=\"Communication\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'total_count': 2, 'matching_roots': [{'root_id': 'RT-KTB', 'radical_letters': 'k-t-b', 'primary_meaning': 'writing/marking', 'total_derivations': 142, 'semantic_domain': 'Communication'}, {'root_id': 'RT-QRA', 'radical_letters': 'q-r-a', 'primary_meaning': 'reading/recitation', 'total_derivations': 34, 'semantic_domain': 'Communication'}]}",
+          "info": {
+            "agent_action": "[search_roots(semantic_query=\"Communication\")]",
+            "tool_output": {
+              "tool_name": "search_roots",
+              "result": "{'total_count': 2, 'matching_roots': [{'root_id': 'RT-KTB', 'radical_letters': 'k-t-b', 'primary_meaning': 'writing/marking', 'total_derivations': 142, 'semantic_domain': 'Communication'}, {'root_id': 'RT-QRA', 'radical_letters': 'q-r-a', 'primary_meaning': 'reading/recitation', 'total_derivations': 34, 'semantic_domain': 'Communication'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_query": "Communication"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivations_by_root",
+                "args": {
+                  "root_id": "RT-QRA"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_query": "Communication"
+                },
+                "response": "{'total_count': 2, 'matching_roots': [{'root_id': 'RT-KTB', 'radical_letters': 'k-t-b', 'primary_meaning': 'writing/marking', 'total_derivations': 142, 'semantic_domain': 'Communication'}, {'root_id': 'RT-QRA', 'radical_letters': 'q-r-a', 'primary_meaning': 'reading/recitation', 'total_derivations': 34, 'semantic_domain': 'Communication'}]}"
+              },
+              {
+                "tool_name": "get_derivations_by_root",
+                "arguments": {
+                  "root_id": "RT-QRA"
+                },
+                "response": "{'root_id': 'RT-QRA', 'count': 0, 'entries': []}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 3
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'total_count': 2, 'matching_roots': [{'root_id': 'RT-KTB', 'radical_letters': 'k-t-b', 'primary_meaning': 'writing/marking', 'total_derivations': 142, 'semantic_domain': 'Communication'}, {'root_id': 'RT-QRA', 'radical_letters': 'q-r-a', 'primary_meaning': 'reading/recitation', 'total_derivations': 34, 'semantic_domain': 'Communication'}]}",
+          "action": "[get_derivations_by_root(root_id=\"RT-QRA\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_derivations_by_root(root_id=\"RT-QRA\")]",
+            "tool_output": {
+              "tool_name": "get_derivations_by_root",
+              "result": "{'root_id': 'RT-QRA', 'count': 0, 'entries': []}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_query": "Communication"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivations_by_root",
+                "args": {
+                  "root_id": "RT-QRA"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_query": "Communication"
+                },
+                "response": "{'total_count': 2, 'matching_roots': [{'root_id': 'RT-KTB', 'radical_letters': 'k-t-b', 'primary_meaning': 'writing/marking', 'total_derivations': 142, 'semantic_domain': 'Communication'}, {'root_id': 'RT-QRA', 'radical_letters': 'q-r-a', 'primary_meaning': 'reading/recitation', 'total_derivations': 34, 'semantic_domain': 'Communication'}]}"
+              },
+              {
+                "tool_name": "get_derivations_by_root",
+                "arguments": {
+                  "root_id": "RT-QRA"
+                },
+                "response": "{'root_id': 'RT-QRA', 'count': 0, 'entries': []}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 3
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 4,
+      "num_steps": 2,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0048",
+        "query_id": 4,
+        "instruction": "I'd like to explore roots in the 'Social' semantic domain. Specifically, find the root for 'night-talk' and list its derivations."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Search the Arabic linguistic database for roots based on semantic domain or primary meaning.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"semantic_query\": {\n          \"type\": \"string\",\n          \"description\": \"Keyword to search within root meanings or domains (e.g., 'writing', 'education').\"\n        }\n      },\n      \"required\": [\n        \"semantic_query\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_derivations_by_root\",\n    \"description\": \"Retrieve all lexical words derived from a specific triliteral root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier of the root (e.g., 'RT-KTB').\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_morphological_analysis\",\n    \"description\": \"Get high-granularity morphological details and phonetic transcription for a specific lexical entry.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"entry_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier for a word entry (e.g., 'LEX-KTB-001').\"\n        }\n      },\n      \"required\": [\n        \"entry_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nI'd like to explore roots in the 'Social' semantic domain. Specifically, find the root for 'night-talk' and list its derivations."
+        },
+        {
+          "role": "assistant",
+          "content": "[search_roots(semantic_query=\"Social\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'total_count': 2, 'matching_roots': [{'root_id': 'RT-SLM', 'radical_letters': 's-l-m', 'primary_meaning': 'peace/safety/submission', 'total_derivations': 218, 'semantic_domain': 'Spirituality/Social'}, {'root_id': 'RT-SMR', 'radical_letters': 's-m-r', 'primary_meaning': 'night-talk/brown color', 'total_derivations': 12, 'semantic_domain': 'Social/Description'}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_derivations_by_root(root_id=\"RT-SMR\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Search the Arabic linguistic database for roots based on semantic domain or primary meaning.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"semantic_query\": {\n          \"type\": \"string\",\n          \"description\": \"Keyword to search within root meanings or domains (e.g., 'writing', 'education').\"\n        }\n      },\n      \"required\": [\n        \"semantic_query\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_derivations_by_root\",\n    \"description\": \"Retrieve all lexical words derived from a specific triliteral root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier of the root (e.g., 'RT-KTB').\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_morphological_analysis\",\n    \"description\": \"Get high-granularity morphological details and phonetic transcription for a specific lexical entry.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"entry_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier for a word entry (e.g., 'LEX-KTB-001').\"\n        }\n      },\n      \"required\": [\n        \"entry_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nI'd like to explore roots in the 'Social' semantic domain. Specifically, find the root for 'night-talk' and list its derivations.",
+          "action": "[search_roots(semantic_query=\"Social\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'total_count': 2, 'matching_roots': [{'root_id': 'RT-SLM', 'radical_letters': 's-l-m', 'primary_meaning': 'peace/safety/submission', 'total_derivations': 218, 'semantic_domain': 'Spirituality/Social'}, {'root_id': 'RT-SMR', 'radical_letters': 's-m-r', 'primary_meaning': 'night-talk/brown color', 'total_derivations': 12, 'semantic_domain': 'Social/Description'}]}",
+          "info": {
+            "agent_action": "[search_roots(semantic_query=\"Social\")]",
+            "tool_output": {
+              "tool_name": "search_roots",
+              "result": "{'total_count': 2, 'matching_roots': [{'root_id': 'RT-SLM', 'radical_letters': 's-l-m', 'primary_meaning': 'peace/safety/submission', 'total_derivations': 218, 'semantic_domain': 'Spirituality/Social'}, {'root_id': 'RT-SMR', 'radical_letters': 's-m-r', 'primary_meaning': 'night-talk/brown color', 'total_derivations': 12, 'semantic_domain': 'Social/Description'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_query": "Social"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivations_by_root",
+                "args": {
+                  "root_id": "RT-SMR"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_query": "Social"
+                },
+                "response": "{'total_count': 2, 'matching_roots': [{'root_id': 'RT-SLM', 'radical_letters': 's-l-m', 'primary_meaning': 'peace/safety/submission', 'total_derivations': 218, 'semantic_domain': 'Spirituality/Social'}, {'root_id': 'RT-SMR', 'radical_letters': 's-m-r', 'primary_meaning': 'night-talk/brown color', 'total_derivations': 12, 'semantic_domain': 'Social/Description'}]}"
+              },
+              {
+                "tool_name": "get_derivations_by_root",
+                "arguments": {
+                  "root_id": "RT-SMR"
+                },
+                "response": "{'root_id': 'RT-SMR', 'count': 0, 'entries': []}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 4
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'total_count': 2, 'matching_roots': [{'root_id': 'RT-SLM', 'radical_letters': 's-l-m', 'primary_meaning': 'peace/safety/submission', 'total_derivations': 218, 'semantic_domain': 'Spirituality/Social'}, {'root_id': 'RT-SMR', 'radical_letters': 's-m-r', 'primary_meaning': 'night-talk/brown color', 'total_derivations': 12, 'semantic_domain': 'Social/Description'}]}",
+          "action": "[get_derivations_by_root(root_id=\"RT-SMR\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_derivations_by_root(root_id=\"RT-SMR\")]",
+            "tool_output": {
+              "tool_name": "get_derivations_by_root",
+              "result": "{'root_id': 'RT-SMR', 'count': 0, 'entries': []}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "semantic_query": "Social"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivations_by_root",
+                "args": {
+                  "root_id": "RT-SMR"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "semantic_query": "Social"
+                },
+                "response": "{'total_count': 2, 'matching_roots': [{'root_id': 'RT-SLM', 'radical_letters': 's-l-m', 'primary_meaning': 'peace/safety/submission', 'total_derivations': 218, 'semantic_domain': 'Spirituality/Social'}, {'root_id': 'RT-SMR', 'radical_letters': 's-m-r', 'primary_meaning': 'night-talk/brown color', 'total_derivations': 12, 'semantic_domain': 'Social/Description'}]}"
+              },
+              {
+                "tool_name": "get_derivations_by_root",
+                "arguments": {
+                  "root_id": "RT-SMR"
+                },
+                "response": "{'root_id': 'RT-SMR', 'count': 0, 'entries': []}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 4
+          }
+        }
+      ],
+      "error": null
+    }
+  ]
+}

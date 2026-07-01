@@ -1,0 +1,1317 @@
+{
+  "meta": {
+    "env": "synthetic:toolbench-g1:env_0027",
+    "model": "oracle",
+    "num_examples": 5,
+    "avg_reward": 1.0,
+    "created_at": "2026-05-24T11:56:34.540422+00:00"
+  },
+  "episodes": [
+    {
+      "episode_id": 0,
+      "num_steps": 3,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0027",
+        "query_id": 0,
+        "instruction": "I'm looking for information on the Environmental Justice movement from 1920. If that's not available, please search for movements in the United States and provide a list of their songs."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_movements\",\n    \"description\": \"Search for social movements by name or region to retrieve their IDs and metadata.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"query\": {\n          \"type\": \"string\",\n          \"description\": \"Keyword for movement name or geographical region.\"\n        }\n      },\n      \"required\": [\n        \"query\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_songs_by_movement\",\n    \"description\": \"Retrieve a list of protest songs associated with a specific social movement ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"movement_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the social movement (e.g., MOV-CRM-1950).\"\n        }\n      },\n      \"required\": [\n        \"movement_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_archival_details\",\n    \"description\": \"Get detailed archival preservation information for a specific record. Requires a valid archive_ref_id obtained from a song record.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"archive_ref_id\": {\n          \"type\": \"string\",\n          \"description\": \"The archival reference ID (e.g., ARC-772-COL).\"\n        }\n      },\n      \"required\": [\n        \"archive_ref_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nI'm looking for information on the Environmental Justice movement from 1920. If that's not available, please search for movements in the United States and provide a list of their songs."
+        },
+        {
+          "role": "assistant",
+          "content": "[search_movements(query=\"Environmental Justice 1920\")]"
+        },
+        {
+          "role": "user",
+          "content": "No movements found matching the specified query."
+        },
+        {
+          "role": "assistant",
+          "content": "[search_movements(query=\"United States\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'results': [{'id': 'MOV-CRM-1950', 'name': 'US Civil Rights Movement', 'era': '1954–1968', 'region': 'United States', 'key_objectives': ['Racial equality', 'Voting rights', 'Desegregation'], 'primary_catalyst': 'Montgomery Bus Boycott'}], 'metadata': {'total_results': 1}}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_songs_by_movement(movement_id=\"MOV-CRM-1950\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_movements\",\n    \"description\": \"Search for social movements by name or region to retrieve their IDs and metadata.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"query\": {\n          \"type\": \"string\",\n          \"description\": \"Keyword for movement name or geographical region.\"\n        }\n      },\n      \"required\": [\n        \"query\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_songs_by_movement\",\n    \"description\": \"Retrieve a list of protest songs associated with a specific social movement ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"movement_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the social movement (e.g., MOV-CRM-1950).\"\n        }\n      },\n      \"required\": [\n        \"movement_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_archival_details\",\n    \"description\": \"Get detailed archival preservation information for a specific record. Requires a valid archive_ref_id obtained from a song record.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"archive_ref_id\": {\n          \"type\": \"string\",\n          \"description\": \"The archival reference ID (e.g., ARC-772-COL).\"\n        }\n      },\n      \"required\": [\n        \"archive_ref_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nI'm looking for information on the Environmental Justice movement from 1920. If that's not available, please search for movements in the United States and provide a list of their songs.",
+          "action": "[search_movements(query=\"Environmental Justice 1920\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "No movements found matching the specified query.",
+          "info": {
+            "agent_action": "[search_movements(query=\"Environmental Justice 1920\")]",
+            "tool_output": {
+              "tool_name": "search_movements",
+              "result": "No movements found matching the specified query.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_movements",
+                "args": {
+                  "query": "Environmental Justice 1920"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_movements",
+                "args": {
+                  "query": "United States"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_songs_by_movement",
+                "args": {
+                  "movement_id": "MOV-CRM-1950"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_movements",
+                "arguments": {
+                  "query": "Environmental Justice 1920"
+                },
+                "response": "No movements found matching the specified query."
+              },
+              {
+                "tool_name": "search_movements",
+                "arguments": {
+                  "query": "United States"
+                },
+                "response": "{'results': [{'id': 'MOV-CRM-1950', 'name': 'US Civil Rights Movement', 'era': '1954–1968', 'region': 'United States', 'key_objectives': ['Racial equality', 'Voting rights', 'Desegregation'], 'primary_catalyst': 'Montgomery Bus Boycott'}], 'metadata': {'total_results': 1}}"
+              },
+              {
+                "tool_name": "get_songs_by_movement",
+                "arguments": {
+                  "movement_id": "MOV-CRM-1950"
+                },
+                "response": "{'songs': [{'song_id': 'SONG-SF-01', 'title': 'Strange Fruit', 'artist': 'Billie Holiday', 'movement_id': 'MOV-CRM-1950', 'year_released': 1939, 'archive_ref_id': 'ARC-772-COL'}, {'song_id': 'SONG-WSO-02', 'title': 'We Shall Overcome', 'artist': 'Pete Seeger / Various', 'movement_id': 'MOV-CRM-1950', 'year_released': 1947, 'archive_ref_id': 'ARC-881-HIG'}], 'metadata': {'count': 2}}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 0
+          }
+        },
+        {
+          "step": 1,
+          "observation": "No movements found matching the specified query.",
+          "action": "[search_movements(query=\"United States\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'results': [{'id': 'MOV-CRM-1950', 'name': 'US Civil Rights Movement', 'era': '1954–1968', 'region': 'United States', 'key_objectives': ['Racial equality', 'Voting rights', 'Desegregation'], 'primary_catalyst': 'Montgomery Bus Boycott'}], 'metadata': {'total_results': 1}}",
+          "info": {
+            "agent_action": "[search_movements(query=\"United States\")]",
+            "tool_output": {
+              "tool_name": "search_movements",
+              "result": "{'results': [{'id': 'MOV-CRM-1950', 'name': 'US Civil Rights Movement', 'era': '1954–1968', 'region': 'United States', 'key_objectives': ['Racial equality', 'Voting rights', 'Desegregation'], 'primary_catalyst': 'Montgomery Bus Boycott'}], 'metadata': {'total_results': 1}}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_movements",
+                "args": {
+                  "query": "Environmental Justice 1920"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_movements",
+                "args": {
+                  "query": "United States"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_songs_by_movement",
+                "args": {
+                  "movement_id": "MOV-CRM-1950"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_movements",
+                "arguments": {
+                  "query": "Environmental Justice 1920"
+                },
+                "response": "No movements found matching the specified query."
+              },
+              {
+                "tool_name": "search_movements",
+                "arguments": {
+                  "query": "United States"
+                },
+                "response": "{'results': [{'id': 'MOV-CRM-1950', 'name': 'US Civil Rights Movement', 'era': '1954–1968', 'region': 'United States', 'key_objectives': ['Racial equality', 'Voting rights', 'Desegregation'], 'primary_catalyst': 'Montgomery Bus Boycott'}], 'metadata': {'total_results': 1}}"
+              },
+              {
+                "tool_name": "get_songs_by_movement",
+                "arguments": {
+                  "movement_id": "MOV-CRM-1950"
+                },
+                "response": "{'songs': [{'song_id': 'SONG-SF-01', 'title': 'Strange Fruit', 'artist': 'Billie Holiday', 'movement_id': 'MOV-CRM-1950', 'year_released': 1939, 'archive_ref_id': 'ARC-772-COL'}, {'song_id': 'SONG-WSO-02', 'title': 'We Shall Overcome', 'artist': 'Pete Seeger / Various', 'movement_id': 'MOV-CRM-1950', 'year_released': 1947, 'archive_ref_id': 'ARC-881-HIG'}], 'metadata': {'count': 2}}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 0
+          }
+        },
+        {
+          "step": 2,
+          "observation": "{'results': [{'id': 'MOV-CRM-1950', 'name': 'US Civil Rights Movement', 'era': '1954–1968', 'region': 'United States', 'key_objectives': ['Racial equality', 'Voting rights', 'Desegregation'], 'primary_catalyst': 'Montgomery Bus Boycott'}], 'metadata': {'total_results': 1}}",
+          "action": "[get_songs_by_movement(movement_id=\"MOV-CRM-1950\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_songs_by_movement(movement_id=\"MOV-CRM-1950\")]",
+            "tool_output": {
+              "tool_name": "get_songs_by_movement",
+              "result": "{'songs': [{'song_id': 'SONG-SF-01', 'title': 'Strange Fruit', 'artist': 'Billie Holiday', 'movement_id': 'MOV-CRM-1950', 'year_released': 1939, 'archive_ref_id': 'ARC-772-COL'}, {'song_id': 'SONG-WSO-02', 'title': 'We Shall Overcome', 'artist': 'Pete Seeger / Various', 'movement_id': 'MOV-CRM-1950', 'year_released': 1947, 'archive_ref_id': 'ARC-881-HIG'}], 'metadata': {'count': 2}}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_movements",
+                "args": {
+                  "query": "Environmental Justice 1920"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_movements",
+                "args": {
+                  "query": "United States"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_songs_by_movement",
+                "args": {
+                  "movement_id": "MOV-CRM-1950"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_movements",
+                "arguments": {
+                  "query": "Environmental Justice 1920"
+                },
+                "response": "No movements found matching the specified query."
+              },
+              {
+                "tool_name": "search_movements",
+                "arguments": {
+                  "query": "United States"
+                },
+                "response": "{'results': [{'id': 'MOV-CRM-1950', 'name': 'US Civil Rights Movement', 'era': '1954–1968', 'region': 'United States', 'key_objectives': ['Racial equality', 'Voting rights', 'Desegregation'], 'primary_catalyst': 'Montgomery Bus Boycott'}], 'metadata': {'total_results': 1}}"
+              },
+              {
+                "tool_name": "get_songs_by_movement",
+                "arguments": {
+                  "movement_id": "MOV-CRM-1950"
+                },
+                "response": "{'songs': [{'song_id': 'SONG-SF-01', 'title': 'Strange Fruit', 'artist': 'Billie Holiday', 'movement_id': 'MOV-CRM-1950', 'year_released': 1939, 'archive_ref_id': 'ARC-772-COL'}, {'song_id': 'SONG-WSO-02', 'title': 'We Shall Overcome', 'artist': 'Pete Seeger / Various', 'movement_id': 'MOV-CRM-1950', 'year_released': 1947, 'archive_ref_id': 'ARC-881-HIG'}], 'metadata': {'count': 2}}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 0
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 1,
+      "num_steps": 4,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0027",
+        "query_id": 1,
+        "instruction": "Could you look up the archival details for record ARC-999-NONEXISTENT? If it's not found, please search for movements in South Africa and list the songs associated with them."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_movements\",\n    \"description\": \"Search for social movements by name or region to retrieve their IDs and metadata.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"query\": {\n          \"type\": \"string\",\n          \"description\": \"Keyword for movement name or geographical region.\"\n        }\n      },\n      \"required\": [\n        \"query\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_songs_by_movement\",\n    \"description\": \"Retrieve a list of protest songs associated with a specific social movement ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"movement_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the social movement (e.g., MOV-CRM-1950).\"\n        }\n      },\n      \"required\": [\n        \"movement_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_archival_details\",\n    \"description\": \"Get detailed archival preservation information for a specific record. Requires a valid archive_ref_id obtained from a song record.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"archive_ref_id\": {\n          \"type\": \"string\",\n          \"description\": \"The archival reference ID (e.g., ARC-772-COL).\"\n        }\n      },\n      \"required\": [\n        \"archive_ref_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nCould you look up the archival details for record ARC-999-NONEXISTENT? If it's not found, please search for movements in South Africa and list the songs associated with them."
+        },
+        {
+          "role": "assistant",
+          "content": "[get_archival_details(archive_ref_id=\"ARC-999-NONEXISTENT\")]"
+        },
+        {
+          "role": "user",
+          "content": "Error: Archival record not found."
+        },
+        {
+          "role": "assistant",
+          "content": "[get_archival_details(archive_ref_id=\"ARC-999-NONEXISTENT\")]"
+        },
+        {
+          "role": "user",
+          "content": "Error: Archival record not found."
+        },
+        {
+          "role": "assistant",
+          "content": "[search_movements(query=\"South Africa\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'results': [{'id': 'MOV-APA-1948', 'name': 'Anti-Apartheid Movement', 'era': '1948–1994', 'region': 'South Africa', 'key_objectives': ['Ending institutionalized segregation', 'Universal suffrage'], 'primary_catalyst': 'Election of National Party'}], 'metadata': {'total_results': 1}}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_songs_by_movement(movement_id=\"MOV-APA-1948\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_movements\",\n    \"description\": \"Search for social movements by name or region to retrieve their IDs and metadata.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"query\": {\n          \"type\": \"string\",\n          \"description\": \"Keyword for movement name or geographical region.\"\n        }\n      },\n      \"required\": [\n        \"query\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_songs_by_movement\",\n    \"description\": \"Retrieve a list of protest songs associated with a specific social movement ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"movement_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the social movement (e.g., MOV-CRM-1950).\"\n        }\n      },\n      \"required\": [\n        \"movement_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_archival_details\",\n    \"description\": \"Get detailed archival preservation information for a specific record. Requires a valid archive_ref_id obtained from a song record.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"archive_ref_id\": {\n          \"type\": \"string\",\n          \"description\": \"The archival reference ID (e.g., ARC-772-COL).\"\n        }\n      },\n      \"required\": [\n        \"archive_ref_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nCould you look up the archival details for record ARC-999-NONEXISTENT? If it's not found, please search for movements in South Africa and list the songs associated with them.",
+          "action": "[get_archival_details(archive_ref_id=\"ARC-999-NONEXISTENT\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "Error: Archival record not found.",
+          "info": {
+            "agent_action": "[get_archival_details(archive_ref_id=\"ARC-999-NONEXISTENT\")]",
+            "tool_output": {
+              "tool_name": "get_archival_details",
+              "result": "Error: Archival record not found.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_archival_details",
+                "args": {
+                  "archive_ref_id": "ARC-999-NONEXISTENT"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_archival_details",
+                "args": {
+                  "archive_ref_id": "ARC-999-NONEXISTENT"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_movements",
+                "args": {
+                  "query": "South Africa"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_songs_by_movement",
+                "args": {
+                  "movement_id": "MOV-APA-1948"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_archival_details",
+                "arguments": {
+                  "archive_ref_id": "ARC-999-NONEXISTENT"
+                },
+                "response": "Error: Archival record not found."
+              },
+              {
+                "tool_name": "search_movements",
+                "arguments": {
+                  "query": "South Africa"
+                },
+                "response": "{'results': [{'id': 'MOV-APA-1948', 'name': 'Anti-Apartheid Movement', 'era': '1948–1994', 'region': 'South Africa', 'key_objectives': ['Ending institutionalized segregation', 'Universal suffrage'], 'primary_catalyst': 'Election of National Party'}], 'metadata': {'total_results': 1}}"
+              },
+              {
+                "tool_name": "get_songs_by_movement",
+                "arguments": {
+                  "movement_id": "MOV-APA-1948"
+                },
+                "response": "{'songs': [{'song_id': 'SONG-NDO-03', 'title': 'Ndodemnyama (Beware, Verwoerd!)', 'artist': 'Vuyisile Mini', 'movement_id': 'MOV-APA-1948', 'year_released': 1950, 'archive_ref_id': 'ARC-902-SABC'}], 'metadata': {'count': 1}}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 1
+          }
+        },
+        {
+          "step": 1,
+          "observation": "Error: Archival record not found.",
+          "action": "[get_archival_details(archive_ref_id=\"ARC-999-NONEXISTENT\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "Error: Archival record not found.",
+          "info": {
+            "agent_action": "[get_archival_details(archive_ref_id=\"ARC-999-NONEXISTENT\")]",
+            "tool_output": {
+              "tool_name": "get_archival_details",
+              "result": "Error: Archival record not found.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_archival_details",
+                "args": {
+                  "archive_ref_id": "ARC-999-NONEXISTENT"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_archival_details",
+                "args": {
+                  "archive_ref_id": "ARC-999-NONEXISTENT"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_movements",
+                "args": {
+                  "query": "South Africa"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_songs_by_movement",
+                "args": {
+                  "movement_id": "MOV-APA-1948"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_archival_details",
+                "arguments": {
+                  "archive_ref_id": "ARC-999-NONEXISTENT"
+                },
+                "response": "Error: Archival record not found."
+              },
+              {
+                "tool_name": "search_movements",
+                "arguments": {
+                  "query": "South Africa"
+                },
+                "response": "{'results': [{'id': 'MOV-APA-1948', 'name': 'Anti-Apartheid Movement', 'era': '1948–1994', 'region': 'South Africa', 'key_objectives': ['Ending institutionalized segregation', 'Universal suffrage'], 'primary_catalyst': 'Election of National Party'}], 'metadata': {'total_results': 1}}"
+              },
+              {
+                "tool_name": "get_songs_by_movement",
+                "arguments": {
+                  "movement_id": "MOV-APA-1948"
+                },
+                "response": "{'songs': [{'song_id': 'SONG-NDO-03', 'title': 'Ndodemnyama (Beware, Verwoerd!)', 'artist': 'Vuyisile Mini', 'movement_id': 'MOV-APA-1948', 'year_released': 1950, 'archive_ref_id': 'ARC-902-SABC'}], 'metadata': {'count': 1}}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 1
+          }
+        },
+        {
+          "step": 2,
+          "observation": "Error: Archival record not found.",
+          "action": "[search_movements(query=\"South Africa\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'results': [{'id': 'MOV-APA-1948', 'name': 'Anti-Apartheid Movement', 'era': '1948–1994', 'region': 'South Africa', 'key_objectives': ['Ending institutionalized segregation', 'Universal suffrage'], 'primary_catalyst': 'Election of National Party'}], 'metadata': {'total_results': 1}}",
+          "info": {
+            "agent_action": "[search_movements(query=\"South Africa\")]",
+            "tool_output": {
+              "tool_name": "search_movements",
+              "result": "{'results': [{'id': 'MOV-APA-1948', 'name': 'Anti-Apartheid Movement', 'era': '1948–1994', 'region': 'South Africa', 'key_objectives': ['Ending institutionalized segregation', 'Universal suffrage'], 'primary_catalyst': 'Election of National Party'}], 'metadata': {'total_results': 1}}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_archival_details",
+                "args": {
+                  "archive_ref_id": "ARC-999-NONEXISTENT"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_archival_details",
+                "args": {
+                  "archive_ref_id": "ARC-999-NONEXISTENT"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_movements",
+                "args": {
+                  "query": "South Africa"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_songs_by_movement",
+                "args": {
+                  "movement_id": "MOV-APA-1948"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_archival_details",
+                "arguments": {
+                  "archive_ref_id": "ARC-999-NONEXISTENT"
+                },
+                "response": "Error: Archival record not found."
+              },
+              {
+                "tool_name": "search_movements",
+                "arguments": {
+                  "query": "South Africa"
+                },
+                "response": "{'results': [{'id': 'MOV-APA-1948', 'name': 'Anti-Apartheid Movement', 'era': '1948–1994', 'region': 'South Africa', 'key_objectives': ['Ending institutionalized segregation', 'Universal suffrage'], 'primary_catalyst': 'Election of National Party'}], 'metadata': {'total_results': 1}}"
+              },
+              {
+                "tool_name": "get_songs_by_movement",
+                "arguments": {
+                  "movement_id": "MOV-APA-1948"
+                },
+                "response": "{'songs': [{'song_id': 'SONG-NDO-03', 'title': 'Ndodemnyama (Beware, Verwoerd!)', 'artist': 'Vuyisile Mini', 'movement_id': 'MOV-APA-1948', 'year_released': 1950, 'archive_ref_id': 'ARC-902-SABC'}], 'metadata': {'count': 1}}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 1
+          }
+        },
+        {
+          "step": 3,
+          "observation": "{'results': [{'id': 'MOV-APA-1948', 'name': 'Anti-Apartheid Movement', 'era': '1948–1994', 'region': 'South Africa', 'key_objectives': ['Ending institutionalized segregation', 'Universal suffrage'], 'primary_catalyst': 'Election of National Party'}], 'metadata': {'total_results': 1}}",
+          "action": "[get_songs_by_movement(movement_id=\"MOV-APA-1948\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_songs_by_movement(movement_id=\"MOV-APA-1948\")]",
+            "tool_output": {
+              "tool_name": "get_songs_by_movement",
+              "result": "{'songs': [{'song_id': 'SONG-NDO-03', 'title': 'Ndodemnyama (Beware, Verwoerd!)', 'artist': 'Vuyisile Mini', 'movement_id': 'MOV-APA-1948', 'year_released': 1950, 'archive_ref_id': 'ARC-902-SABC'}], 'metadata': {'count': 1}}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_archival_details",
+                "args": {
+                  "archive_ref_id": "ARC-999-NONEXISTENT"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_archival_details",
+                "args": {
+                  "archive_ref_id": "ARC-999-NONEXISTENT"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_movements",
+                "args": {
+                  "query": "South Africa"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_songs_by_movement",
+                "args": {
+                  "movement_id": "MOV-APA-1948"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_archival_details",
+                "arguments": {
+                  "archive_ref_id": "ARC-999-NONEXISTENT"
+                },
+                "response": "Error: Archival record not found."
+              },
+              {
+                "tool_name": "search_movements",
+                "arguments": {
+                  "query": "South Africa"
+                },
+                "response": "{'results': [{'id': 'MOV-APA-1948', 'name': 'Anti-Apartheid Movement', 'era': '1948–1994', 'region': 'South Africa', 'key_objectives': ['Ending institutionalized segregation', 'Universal suffrage'], 'primary_catalyst': 'Election of National Party'}], 'metadata': {'total_results': 1}}"
+              },
+              {
+                "tool_name": "get_songs_by_movement",
+                "arguments": {
+                  "movement_id": "MOV-APA-1948"
+                },
+                "response": "{'songs': [{'song_id': 'SONG-NDO-03', 'title': 'Ndodemnyama (Beware, Verwoerd!)', 'artist': 'Vuyisile Mini', 'movement_id': 'MOV-APA-1948', 'year_released': 1950, 'archive_ref_id': 'ARC-902-SABC'}], 'metadata': {'count': 1}}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 1
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 2,
+      "num_steps": 3,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0027",
+        "query_id": 2,
+        "instruction": "Please search for labor movements and list the songs associated with any you find. I'm also interested in the archival details for the song 'Bread and Roses'."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_movements\",\n    \"description\": \"Search for social movements by name or region to retrieve their IDs and metadata.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"query\": {\n          \"type\": \"string\",\n          \"description\": \"Keyword for movement name or geographical region.\"\n        }\n      },\n      \"required\": [\n        \"query\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_songs_by_movement\",\n    \"description\": \"Retrieve a list of protest songs associated with a specific social movement ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"movement_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the social movement (e.g., MOV-CRM-1950).\"\n        }\n      },\n      \"required\": [\n        \"movement_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_archival_details\",\n    \"description\": \"Get detailed archival preservation information for a specific record. Requires a valid archive_ref_id obtained from a song record.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"archive_ref_id\": {\n          \"type\": \"string\",\n          \"description\": \"The archival reference ID (e.g., ARC-772-COL).\"\n        }\n      },\n      \"required\": [\n        \"archive_ref_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nPlease search for labor movements and list the songs associated with any you find. I'm also interested in the archival details for the song 'Bread and Roses'."
+        },
+        {
+          "role": "assistant",
+          "content": "[search_movements(query=\"Labor\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'results': [{'id': 'MOV-LAB-1910', 'name': \"Women's Labor Rights Movement\", 'era': '1900–1920', 'region': 'Global/North America', 'key_objectives': ['Fair wages', 'Safe conditions', 'Child labor laws'], 'primary_catalyst': 'Triangle Shirtwaist Factory Fire'}], 'metadata': {'total_results': 1}}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_songs_by_movement(movement_id=\"MOV-LAB-1910\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'songs': [{'song_id': 'SONG-BAR-04', 'title': 'Bread and Roses', 'artist': 'Mimi Fariña (Lyric by James Oppenheim)', 'movement_id': 'MOV-LAB-1910', 'year_released': 1912, 'archive_ref_id': 'ARC-115-LAB'}], 'metadata': {'count': 1}}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_archival_details(archive_ref_id=\"ARC-115-LAB\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_movements\",\n    \"description\": \"Search for social movements by name or region to retrieve their IDs and metadata.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"query\": {\n          \"type\": \"string\",\n          \"description\": \"Keyword for movement name or geographical region.\"\n        }\n      },\n      \"required\": [\n        \"query\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_songs_by_movement\",\n    \"description\": \"Retrieve a list of protest songs associated with a specific social movement ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"movement_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the social movement (e.g., MOV-CRM-1950).\"\n        }\n      },\n      \"required\": [\n        \"movement_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_archival_details\",\n    \"description\": \"Get detailed archival preservation information for a specific record. Requires a valid archive_ref_id obtained from a song record.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"archive_ref_id\": {\n          \"type\": \"string\",\n          \"description\": \"The archival reference ID (e.g., ARC-772-COL).\"\n        }\n      },\n      \"required\": [\n        \"archive_ref_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nPlease search for labor movements and list the songs associated with any you find. I'm also interested in the archival details for the song 'Bread and Roses'.",
+          "action": "[search_movements(query=\"Labor\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'results': [{'id': 'MOV-LAB-1910', 'name': \"Women's Labor Rights Movement\", 'era': '1900–1920', 'region': 'Global/North America', 'key_objectives': ['Fair wages', 'Safe conditions', 'Child labor laws'], 'primary_catalyst': 'Triangle Shirtwaist Factory Fire'}], 'metadata': {'total_results': 1}}",
+          "info": {
+            "agent_action": "[search_movements(query=\"Labor\")]",
+            "tool_output": {
+              "tool_name": "search_movements",
+              "result": "{'results': [{'id': 'MOV-LAB-1910', 'name': \"Women's Labor Rights Movement\", 'era': '1900–1920', 'region': 'Global/North America', 'key_objectives': ['Fair wages', 'Safe conditions', 'Child labor laws'], 'primary_catalyst': 'Triangle Shirtwaist Factory Fire'}], 'metadata': {'total_results': 1}}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_movements",
+                "args": {
+                  "query": "Labor"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_songs_by_movement",
+                "args": {
+                  "movement_id": "MOV-LAB-1910"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_archival_details",
+                "args": {
+                  "archive_ref_id": "ARC-115-LAB"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_movements",
+                "arguments": {
+                  "query": "Labor"
+                },
+                "response": "{'results': [{'id': 'MOV-LAB-1910', 'name': \"Women's Labor Rights Movement\", 'era': '1900–1920', 'region': 'Global/North America', 'key_objectives': ['Fair wages', 'Safe conditions', 'Child labor laws'], 'primary_catalyst': 'Triangle Shirtwaist Factory Fire'}], 'metadata': {'total_results': 1}}"
+              },
+              {
+                "tool_name": "get_songs_by_movement",
+                "arguments": {
+                  "movement_id": "MOV-LAB-1910"
+                },
+                "response": "{'songs': [{'song_id': 'SONG-BAR-04', 'title': 'Bread and Roses', 'artist': 'Mimi Fariña (Lyric by James Oppenheim)', 'movement_id': 'MOV-LAB-1910', 'year_released': 1912, 'archive_ref_id': 'ARC-115-LAB'}], 'metadata': {'count': 1}}"
+              },
+              {
+                "tool_name": "get_archival_details",
+                "arguments": {
+                  "archive_ref_id": "ARC-115-LAB"
+                },
+                "response": "{'id': 'ARC-115-LAB', 'collection': 'Industrial Workers of the World (IWW) Collection', 'medium': 'Sheet Music', 'condition': 'Fragmented', 'preservation_status': 'Digitized', 'historical_context': 'Originating from the 1912 Lawrence textile strike.'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 2
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'results': [{'id': 'MOV-LAB-1910', 'name': \"Women's Labor Rights Movement\", 'era': '1900–1920', 'region': 'Global/North America', 'key_objectives': ['Fair wages', 'Safe conditions', 'Child labor laws'], 'primary_catalyst': 'Triangle Shirtwaist Factory Fire'}], 'metadata': {'total_results': 1}}",
+          "action": "[get_songs_by_movement(movement_id=\"MOV-LAB-1910\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'songs': [{'song_id': 'SONG-BAR-04', 'title': 'Bread and Roses', 'artist': 'Mimi Fariña (Lyric by James Oppenheim)', 'movement_id': 'MOV-LAB-1910', 'year_released': 1912, 'archive_ref_id': 'ARC-115-LAB'}], 'metadata': {'count': 1}}",
+          "info": {
+            "agent_action": "[get_songs_by_movement(movement_id=\"MOV-LAB-1910\")]",
+            "tool_output": {
+              "tool_name": "get_songs_by_movement",
+              "result": "{'songs': [{'song_id': 'SONG-BAR-04', 'title': 'Bread and Roses', 'artist': 'Mimi Fariña (Lyric by James Oppenheim)', 'movement_id': 'MOV-LAB-1910', 'year_released': 1912, 'archive_ref_id': 'ARC-115-LAB'}], 'metadata': {'count': 1}}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_movements",
+                "args": {
+                  "query": "Labor"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_songs_by_movement",
+                "args": {
+                  "movement_id": "MOV-LAB-1910"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_archival_details",
+                "args": {
+                  "archive_ref_id": "ARC-115-LAB"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_movements",
+                "arguments": {
+                  "query": "Labor"
+                },
+                "response": "{'results': [{'id': 'MOV-LAB-1910', 'name': \"Women's Labor Rights Movement\", 'era': '1900–1920', 'region': 'Global/North America', 'key_objectives': ['Fair wages', 'Safe conditions', 'Child labor laws'], 'primary_catalyst': 'Triangle Shirtwaist Factory Fire'}], 'metadata': {'total_results': 1}}"
+              },
+              {
+                "tool_name": "get_songs_by_movement",
+                "arguments": {
+                  "movement_id": "MOV-LAB-1910"
+                },
+                "response": "{'songs': [{'song_id': 'SONG-BAR-04', 'title': 'Bread and Roses', 'artist': 'Mimi Fariña (Lyric by James Oppenheim)', 'movement_id': 'MOV-LAB-1910', 'year_released': 1912, 'archive_ref_id': 'ARC-115-LAB'}], 'metadata': {'count': 1}}"
+              },
+              {
+                "tool_name": "get_archival_details",
+                "arguments": {
+                  "archive_ref_id": "ARC-115-LAB"
+                },
+                "response": "{'id': 'ARC-115-LAB', 'collection': 'Industrial Workers of the World (IWW) Collection', 'medium': 'Sheet Music', 'condition': 'Fragmented', 'preservation_status': 'Digitized', 'historical_context': 'Originating from the 1912 Lawrence textile strike.'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 2
+          }
+        },
+        {
+          "step": 2,
+          "observation": "{'songs': [{'song_id': 'SONG-BAR-04', 'title': 'Bread and Roses', 'artist': 'Mimi Fariña (Lyric by James Oppenheim)', 'movement_id': 'MOV-LAB-1910', 'year_released': 1912, 'archive_ref_id': 'ARC-115-LAB'}], 'metadata': {'count': 1}}",
+          "action": "[get_archival_details(archive_ref_id=\"ARC-115-LAB\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_archival_details(archive_ref_id=\"ARC-115-LAB\")]",
+            "tool_output": {
+              "tool_name": "get_archival_details",
+              "result": "{'id': 'ARC-115-LAB', 'collection': 'Industrial Workers of the World (IWW) Collection', 'medium': 'Sheet Music', 'condition': 'Fragmented', 'preservation_status': 'Digitized', 'historical_context': 'Originating from the 1912 Lawrence textile strike.'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_movements",
+                "args": {
+                  "query": "Labor"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_songs_by_movement",
+                "args": {
+                  "movement_id": "MOV-LAB-1910"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_archival_details",
+                "args": {
+                  "archive_ref_id": "ARC-115-LAB"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_movements",
+                "arguments": {
+                  "query": "Labor"
+                },
+                "response": "{'results': [{'id': 'MOV-LAB-1910', 'name': \"Women's Labor Rights Movement\", 'era': '1900–1920', 'region': 'Global/North America', 'key_objectives': ['Fair wages', 'Safe conditions', 'Child labor laws'], 'primary_catalyst': 'Triangle Shirtwaist Factory Fire'}], 'metadata': {'total_results': 1}}"
+              },
+              {
+                "tool_name": "get_songs_by_movement",
+                "arguments": {
+                  "movement_id": "MOV-LAB-1910"
+                },
+                "response": "{'songs': [{'song_id': 'SONG-BAR-04', 'title': 'Bread and Roses', 'artist': 'Mimi Fariña (Lyric by James Oppenheim)', 'movement_id': 'MOV-LAB-1910', 'year_released': 1912, 'archive_ref_id': 'ARC-115-LAB'}], 'metadata': {'count': 1}}"
+              },
+              {
+                "tool_name": "get_archival_details",
+                "arguments": {
+                  "archive_ref_id": "ARC-115-LAB"
+                },
+                "response": "{'id': 'ARC-115-LAB', 'collection': 'Industrial Workers of the World (IWW) Collection', 'medium': 'Sheet Music', 'condition': 'Fragmented', 'preservation_status': 'Digitized', 'historical_context': 'Originating from the 1912 Lawrence textile strike.'}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 2
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 3,
+      "num_steps": 3,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0027",
+        "query_id": 3,
+        "instruction": "I'd like to find movements related to 'Stonewall'. Could you show me the songs from that movement and provide the archival details for 'Glad to be Gay'?"
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_movements\",\n    \"description\": \"Search for social movements by name or region to retrieve their IDs and metadata.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"query\": {\n          \"type\": \"string\",\n          \"description\": \"Keyword for movement name or geographical region.\"\n        }\n      },\n      \"required\": [\n        \"query\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_songs_by_movement\",\n    \"description\": \"Retrieve a list of protest songs associated with a specific social movement ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"movement_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the social movement (e.g., MOV-CRM-1950).\"\n        }\n      },\n      \"required\": [\n        \"movement_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_archival_details\",\n    \"description\": \"Get detailed archival preservation information for a specific record. Requires a valid archive_ref_id obtained from a song record.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"archive_ref_id\": {\n          \"type\": \"string\",\n          \"description\": \"The archival reference ID (e.g., ARC-772-COL).\"\n        }\n      },\n      \"required\": [\n        \"archive_ref_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nI'd like to find movements related to 'Stonewall'. Could you show me the songs from that movement and provide the archival details for 'Glad to be Gay'?"
+        },
+        {
+          "role": "assistant",
+          "content": "[search_movements(query=\"Stonewall\")]"
+        },
+        {
+          "role": "user",
+          "content": "No movements found matching the specified query."
+        },
+        {
+          "role": "assistant",
+          "content": "[get_songs_by_movement(movement_id=\"MOV-STN-1969\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'songs': [{'song_id': 'SONG-GLA-05', 'title': 'Glad to be Gay', 'artist': 'Tom Robinson Band', 'movement_id': 'MOV-STN-1969', 'year_released': 1978, 'archive_ref_id': 'ARC-223-EMI'}], 'metadata': {'count': 1}}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_archival_details(archive_ref_id=\"ARC-223-EMI\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_movements\",\n    \"description\": \"Search for social movements by name or region to retrieve their IDs and metadata.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"query\": {\n          \"type\": \"string\",\n          \"description\": \"Keyword for movement name or geographical region.\"\n        }\n      },\n      \"required\": [\n        \"query\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_songs_by_movement\",\n    \"description\": \"Retrieve a list of protest songs associated with a specific social movement ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"movement_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the social movement (e.g., MOV-CRM-1950).\"\n        }\n      },\n      \"required\": [\n        \"movement_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_archival_details\",\n    \"description\": \"Get detailed archival preservation information for a specific record. Requires a valid archive_ref_id obtained from a song record.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"archive_ref_id\": {\n          \"type\": \"string\",\n          \"description\": \"The archival reference ID (e.g., ARC-772-COL).\"\n        }\n      },\n      \"required\": [\n        \"archive_ref_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nI'd like to find movements related to 'Stonewall'. Could you show me the songs from that movement and provide the archival details for 'Glad to be Gay'?",
+          "action": "[search_movements(query=\"Stonewall\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "No movements found matching the specified query.",
+          "info": {
+            "agent_action": "[search_movements(query=\"Stonewall\")]",
+            "tool_output": {
+              "tool_name": "search_movements",
+              "result": "No movements found matching the specified query.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_movements",
+                "args": {
+                  "query": "Stonewall"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_songs_by_movement",
+                "args": {
+                  "movement_id": "MOV-STN-1969"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_archival_details",
+                "args": {
+                  "archive_ref_id": "ARC-223-EMI"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_movements",
+                "arguments": {
+                  "query": "Stonewall"
+                },
+                "response": "No movements found matching the specified query."
+              },
+              {
+                "tool_name": "get_songs_by_movement",
+                "arguments": {
+                  "movement_id": "MOV-STN-1969"
+                },
+                "response": "{'songs': [{'song_id': 'SONG-GLA-05', 'title': 'Glad to be Gay', 'artist': 'Tom Robinson Band', 'movement_id': 'MOV-STN-1969', 'year_released': 1978, 'archive_ref_id': 'ARC-223-EMI'}], 'metadata': {'count': 1}}"
+              },
+              {
+                "tool_name": "get_archival_details",
+                "arguments": {
+                  "archive_ref_id": "ARC-223-EMI"
+                },
+                "response": "Error: Archival record not found."
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 3
+          }
+        },
+        {
+          "step": 1,
+          "observation": "No movements found matching the specified query.",
+          "action": "[get_songs_by_movement(movement_id=\"MOV-STN-1969\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'songs': [{'song_id': 'SONG-GLA-05', 'title': 'Glad to be Gay', 'artist': 'Tom Robinson Band', 'movement_id': 'MOV-STN-1969', 'year_released': 1978, 'archive_ref_id': 'ARC-223-EMI'}], 'metadata': {'count': 1}}",
+          "info": {
+            "agent_action": "[get_songs_by_movement(movement_id=\"MOV-STN-1969\")]",
+            "tool_output": {
+              "tool_name": "get_songs_by_movement",
+              "result": "{'songs': [{'song_id': 'SONG-GLA-05', 'title': 'Glad to be Gay', 'artist': 'Tom Robinson Band', 'movement_id': 'MOV-STN-1969', 'year_released': 1978, 'archive_ref_id': 'ARC-223-EMI'}], 'metadata': {'count': 1}}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_movements",
+                "args": {
+                  "query": "Stonewall"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_songs_by_movement",
+                "args": {
+                  "movement_id": "MOV-STN-1969"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_archival_details",
+                "args": {
+                  "archive_ref_id": "ARC-223-EMI"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_movements",
+                "arguments": {
+                  "query": "Stonewall"
+                },
+                "response": "No movements found matching the specified query."
+              },
+              {
+                "tool_name": "get_songs_by_movement",
+                "arguments": {
+                  "movement_id": "MOV-STN-1969"
+                },
+                "response": "{'songs': [{'song_id': 'SONG-GLA-05', 'title': 'Glad to be Gay', 'artist': 'Tom Robinson Band', 'movement_id': 'MOV-STN-1969', 'year_released': 1978, 'archive_ref_id': 'ARC-223-EMI'}], 'metadata': {'count': 1}}"
+              },
+              {
+                "tool_name": "get_archival_details",
+                "arguments": {
+                  "archive_ref_id": "ARC-223-EMI"
+                },
+                "response": "Error: Archival record not found."
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 3
+          }
+        },
+        {
+          "step": 2,
+          "observation": "{'songs': [{'song_id': 'SONG-GLA-05', 'title': 'Glad to be Gay', 'artist': 'Tom Robinson Band', 'movement_id': 'MOV-STN-1969', 'year_released': 1978, 'archive_ref_id': 'ARC-223-EMI'}], 'metadata': {'count': 1}}",
+          "action": "[get_archival_details(archive_ref_id=\"ARC-223-EMI\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_archival_details(archive_ref_id=\"ARC-223-EMI\")]",
+            "tool_output": {
+              "tool_name": "get_archival_details",
+              "result": "Error: Archival record not found.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_movements",
+                "args": {
+                  "query": "Stonewall"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_songs_by_movement",
+                "args": {
+                  "movement_id": "MOV-STN-1969"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_archival_details",
+                "args": {
+                  "archive_ref_id": "ARC-223-EMI"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_movements",
+                "arguments": {
+                  "query": "Stonewall"
+                },
+                "response": "No movements found matching the specified query."
+              },
+              {
+                "tool_name": "get_songs_by_movement",
+                "arguments": {
+                  "movement_id": "MOV-STN-1969"
+                },
+                "response": "{'songs': [{'song_id': 'SONG-GLA-05', 'title': 'Glad to be Gay', 'artist': 'Tom Robinson Band', 'movement_id': 'MOV-STN-1969', 'year_released': 1978, 'archive_ref_id': 'ARC-223-EMI'}], 'metadata': {'count': 1}}"
+              },
+              {
+                "tool_name": "get_archival_details",
+                "arguments": {
+                  "archive_ref_id": "ARC-223-EMI"
+                },
+                "response": "Error: Archival record not found."
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 3
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 4,
+      "num_steps": 3,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0027",
+        "query_id": 4,
+        "instruction": "Search for movements categorized under 'Unknown Era'. If nothing comes up, look for movements in the 'Global' region and find the songs for the Gay Liberation Movement."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_movements\",\n    \"description\": \"Search for social movements by name or region to retrieve their IDs and metadata.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"query\": {\n          \"type\": \"string\",\n          \"description\": \"Keyword for movement name or geographical region.\"\n        }\n      },\n      \"required\": [\n        \"query\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_songs_by_movement\",\n    \"description\": \"Retrieve a list of protest songs associated with a specific social movement ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"movement_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the social movement (e.g., MOV-CRM-1950).\"\n        }\n      },\n      \"required\": [\n        \"movement_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_archival_details\",\n    \"description\": \"Get detailed archival preservation information for a specific record. Requires a valid archive_ref_id obtained from a song record.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"archive_ref_id\": {\n          \"type\": \"string\",\n          \"description\": \"The archival reference ID (e.g., ARC-772-COL).\"\n        }\n      },\n      \"required\": [\n        \"archive_ref_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nSearch for movements categorized under 'Unknown Era'. If nothing comes up, look for movements in the 'Global' region and find the songs for the Gay Liberation Movement."
+        },
+        {
+          "role": "assistant",
+          "content": "[search_movements(query=\"Unknown Era\")]"
+        },
+        {
+          "role": "user",
+          "content": "No movements found matching the specified query."
+        },
+        {
+          "role": "assistant",
+          "content": "[search_movements(query=\"Global\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'results': [{'id': 'MOV-LAB-1910', 'name': \"Women's Labor Rights Movement\", 'era': '1900–1920', 'region': 'Global/North America', 'key_objectives': ['Fair wages', 'Safe conditions', 'Child labor laws'], 'primary_catalyst': 'Triangle Shirtwaist Factory Fire'}, {'id': 'MOV-STN-1969', 'name': 'Gay Liberation Movement', 'era': '1969–1980s', 'region': 'Global', 'key_objectives': ['LGBTQ+ rights', 'Decriminalization', 'Social visibility'], 'primary_catalyst': 'Stonewall Riots'}], 'metadata': {'total_results': 2}}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_songs_by_movement(movement_id=\"MOV-STN-1969\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_movements\",\n    \"description\": \"Search for social movements by name or region to retrieve their IDs and metadata.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"query\": {\n          \"type\": \"string\",\n          \"description\": \"Keyword for movement name or geographical region.\"\n        }\n      },\n      \"required\": [\n        \"query\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_songs_by_movement\",\n    \"description\": \"Retrieve a list of protest songs associated with a specific social movement ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"movement_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the social movement (e.g., MOV-CRM-1950).\"\n        }\n      },\n      \"required\": [\n        \"movement_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_archival_details\",\n    \"description\": \"Get detailed archival preservation information for a specific record. Requires a valid archive_ref_id obtained from a song record.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"archive_ref_id\": {\n          \"type\": \"string\",\n          \"description\": \"The archival reference ID (e.g., ARC-772-COL).\"\n        }\n      },\n      \"required\": [\n        \"archive_ref_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nSearch for movements categorized under 'Unknown Era'. If nothing comes up, look for movements in the 'Global' region and find the songs for the Gay Liberation Movement.",
+          "action": "[search_movements(query=\"Unknown Era\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "No movements found matching the specified query.",
+          "info": {
+            "agent_action": "[search_movements(query=\"Unknown Era\")]",
+            "tool_output": {
+              "tool_name": "search_movements",
+              "result": "No movements found matching the specified query.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_movements",
+                "args": {
+                  "query": "Unknown Era"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_movements",
+                "args": {
+                  "query": "Global"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_songs_by_movement",
+                "args": {
+                  "movement_id": "MOV-STN-1969"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_movements",
+                "arguments": {
+                  "query": "Unknown Era"
+                },
+                "response": "No movements found matching the specified query."
+              },
+              {
+                "tool_name": "search_movements",
+                "arguments": {
+                  "query": "Global"
+                },
+                "response": "{'results': [{'id': 'MOV-LAB-1910', 'name': \"Women's Labor Rights Movement\", 'era': '1900–1920', 'region': 'Global/North America', 'key_objectives': ['Fair wages', 'Safe conditions', 'Child labor laws'], 'primary_catalyst': 'Triangle Shirtwaist Factory Fire'}, {'id': 'MOV-STN-1969', 'name': 'Gay Liberation Movement', 'era': '1969–1980s', 'region': 'Global', 'key_objectives': ['LGBTQ+ rights', 'Decriminalization', 'Social visibility'], 'primary_catalyst': 'Stonewall Riots'}], 'metadata': {'total_results': 2}}"
+              },
+              {
+                "tool_name": "get_songs_by_movement",
+                "arguments": {
+                  "movement_id": "MOV-STN-1969"
+                },
+                "response": "{'songs': [{'song_id': 'SONG-GLA-05', 'title': 'Glad to be Gay', 'artist': 'Tom Robinson Band', 'movement_id': 'MOV-STN-1969', 'year_released': 1978, 'archive_ref_id': 'ARC-223-EMI'}], 'metadata': {'count': 1}}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 4
+          }
+        },
+        {
+          "step": 1,
+          "observation": "No movements found matching the specified query.",
+          "action": "[search_movements(query=\"Global\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'results': [{'id': 'MOV-LAB-1910', 'name': \"Women's Labor Rights Movement\", 'era': '1900–1920', 'region': 'Global/North America', 'key_objectives': ['Fair wages', 'Safe conditions', 'Child labor laws'], 'primary_catalyst': 'Triangle Shirtwaist Factory Fire'}, {'id': 'MOV-STN-1969', 'name': 'Gay Liberation Movement', 'era': '1969–1980s', 'region': 'Global', 'key_objectives': ['LGBTQ+ rights', 'Decriminalization', 'Social visibility'], 'primary_catalyst': 'Stonewall Riots'}], 'metadata': {'total_results': 2}}",
+          "info": {
+            "agent_action": "[search_movements(query=\"Global\")]",
+            "tool_output": {
+              "tool_name": "search_movements",
+              "result": "{'results': [{'id': 'MOV-LAB-1910', 'name': \"Women's Labor Rights Movement\", 'era': '1900–1920', 'region': 'Global/North America', 'key_objectives': ['Fair wages', 'Safe conditions', 'Child labor laws'], 'primary_catalyst': 'Triangle Shirtwaist Factory Fire'}, {'id': 'MOV-STN-1969', 'name': 'Gay Liberation Movement', 'era': '1969–1980s', 'region': 'Global', 'key_objectives': ['LGBTQ+ rights', 'Decriminalization', 'Social visibility'], 'primary_catalyst': 'Stonewall Riots'}], 'metadata': {'total_results': 2}}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_movements",
+                "args": {
+                  "query": "Unknown Era"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_movements",
+                "args": {
+                  "query": "Global"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_songs_by_movement",
+                "args": {
+                  "movement_id": "MOV-STN-1969"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_movements",
+                "arguments": {
+                  "query": "Unknown Era"
+                },
+                "response": "No movements found matching the specified query."
+              },
+              {
+                "tool_name": "search_movements",
+                "arguments": {
+                  "query": "Global"
+                },
+                "response": "{'results': [{'id': 'MOV-LAB-1910', 'name': \"Women's Labor Rights Movement\", 'era': '1900–1920', 'region': 'Global/North America', 'key_objectives': ['Fair wages', 'Safe conditions', 'Child labor laws'], 'primary_catalyst': 'Triangle Shirtwaist Factory Fire'}, {'id': 'MOV-STN-1969', 'name': 'Gay Liberation Movement', 'era': '1969–1980s', 'region': 'Global', 'key_objectives': ['LGBTQ+ rights', 'Decriminalization', 'Social visibility'], 'primary_catalyst': 'Stonewall Riots'}], 'metadata': {'total_results': 2}}"
+              },
+              {
+                "tool_name": "get_songs_by_movement",
+                "arguments": {
+                  "movement_id": "MOV-STN-1969"
+                },
+                "response": "{'songs': [{'song_id': 'SONG-GLA-05', 'title': 'Glad to be Gay', 'artist': 'Tom Robinson Band', 'movement_id': 'MOV-STN-1969', 'year_released': 1978, 'archive_ref_id': 'ARC-223-EMI'}], 'metadata': {'count': 1}}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 4
+          }
+        },
+        {
+          "step": 2,
+          "observation": "{'results': [{'id': 'MOV-LAB-1910', 'name': \"Women's Labor Rights Movement\", 'era': '1900–1920', 'region': 'Global/North America', 'key_objectives': ['Fair wages', 'Safe conditions', 'Child labor laws'], 'primary_catalyst': 'Triangle Shirtwaist Factory Fire'}, {'id': 'MOV-STN-1969', 'name': 'Gay Liberation Movement', 'era': '1969–1980s', 'region': 'Global', 'key_objectives': ['LGBTQ+ rights', 'Decriminalization', 'Social visibility'], 'primary_catalyst': 'Stonewall Riots'}], 'metadata': {'total_results': 2}}",
+          "action": "[get_songs_by_movement(movement_id=\"MOV-STN-1969\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_songs_by_movement(movement_id=\"MOV-STN-1969\")]",
+            "tool_output": {
+              "tool_name": "get_songs_by_movement",
+              "result": "{'songs': [{'song_id': 'SONG-GLA-05', 'title': 'Glad to be Gay', 'artist': 'Tom Robinson Band', 'movement_id': 'MOV-STN-1969', 'year_released': 1978, 'archive_ref_id': 'ARC-223-EMI'}], 'metadata': {'count': 1}}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_movements",
+                "args": {
+                  "query": "Unknown Era"
+                },
+                "valid": true
+              },
+              {
+                "tool": "search_movements",
+                "args": {
+                  "query": "Global"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_songs_by_movement",
+                "args": {
+                  "movement_id": "MOV-STN-1969"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_movements",
+                "arguments": {
+                  "query": "Unknown Era"
+                },
+                "response": "No movements found matching the specified query."
+              },
+              {
+                "tool_name": "search_movements",
+                "arguments": {
+                  "query": "Global"
+                },
+                "response": "{'results': [{'id': 'MOV-LAB-1910', 'name': \"Women's Labor Rights Movement\", 'era': '1900–1920', 'region': 'Global/North America', 'key_objectives': ['Fair wages', 'Safe conditions', 'Child labor laws'], 'primary_catalyst': 'Triangle Shirtwaist Factory Fire'}, {'id': 'MOV-STN-1969', 'name': 'Gay Liberation Movement', 'era': '1969–1980s', 'region': 'Global', 'key_objectives': ['LGBTQ+ rights', 'Decriminalization', 'Social visibility'], 'primary_catalyst': 'Stonewall Riots'}], 'metadata': {'total_results': 2}}"
+              },
+              {
+                "tool_name": "get_songs_by_movement",
+                "arguments": {
+                  "movement_id": "MOV-STN-1969"
+                },
+                "response": "{'songs': [{'song_id': 'SONG-GLA-05', 'title': 'Glad to be Gay', 'artist': 'Tom Robinson Band', 'movement_id': 'MOV-STN-1969', 'year_released': 1978, 'archive_ref_id': 'ARC-223-EMI'}], 'metadata': {'count': 1}}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 4
+          }
+        }
+      ],
+      "error": null
+    }
+  ]
+}

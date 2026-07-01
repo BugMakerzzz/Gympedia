@@ -1,0 +1,37 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "I need to see the current market price for Marcus Thorne's AAPL holdings.",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "Could you pull up a list of all assets currently in Elena Rodriguez's portfolio?",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "What is the current trading price for the NVDA stock held by David Chen?",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "Please look up the current valuation for the AMZN shares Sarah Jenkins owns.",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 4,
+    "instruction": "I'd like to know the current price of Bitcoin for Marcus Thorne's portfolio.",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  }
+]

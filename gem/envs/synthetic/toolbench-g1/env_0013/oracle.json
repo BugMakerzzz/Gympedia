@@ -1,0 +1,1277 @@
+{
+  "meta": {
+    "env": "synthetic:toolbench-g1:env_0013",
+    "model": "oracle",
+    "num_examples": 5,
+    "avg_reward": 1.0,
+    "created_at": "2026-05-24T11:56:34.413153+00:00"
+  },
+  "episodes": [
+    {
+      "episode_id": 0,
+      "num_steps": 4,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0013",
+        "query_id": 0,
+        "instruction": "I'm looking for the technical specifications of the QR-C17 locomotive class, including its tractive effort and wheel arrangement."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"list_locomotive_fleet\",\n    \"description\": \"Returns a comprehensive list of all historical Queensland locomotive classes with high-level data.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {},\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_engineering_details\",\n    \"description\": \"Retrieves deep technical engineering specifications using a spec_id obtained from the fleet list.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"spec_id\": {\n          \"type\": \"string\",\n          \"description\": \"Technical specification identifier (e.g., 'TECH-C17-ST').\"\n        }\n      },\n      \"required\": [\n        \"spec_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_locomotive_by_id\",\n    \"description\": \"Fetches historical details for a specific locomotive class using its unique Queensland Rail class ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"class_id\": {\n          \"type\": \"string\",\n          \"description\": \"The QR class identifier (e.g., 'QR-C17').\"\n        }\n      },\n      \"required\": [\n        \"class_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"query_railway_lines\",\n    \"description\": \"Returns a list of major historical Queensland railway lines and their geographical features.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {},\n      \"required\": []\n    }\n  }\n]\n\nUser query:\nI'm looking for the technical specifications of the QR-C17 locomotive class, including its tractive effort and wheel arrangement."
+        },
+        {
+          "role": "assistant",
+          "content": "[get_locomotive_by_id(class_id=\"QR-C17\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'class_id': 'QR-C17', 'name': 'C17 Class', 'propulsion': 'Steam', 'manufacturer': 'Evans, Anderson and Phelan', 'first_year': 1920, 'spec_id': 'TECH-C17-ST', 'status': 'Preserved'}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_engineering_details(spec_id=\"TECH-C17-WRONG\")]"
+        },
+        {
+          "role": "user",
+          "content": "Error 404: Specification ID not found in historical archives."
+        },
+        {
+          "role": "assistant",
+          "content": "[get_engineering_details(spec_id=\"TECH-C17-WRONG\")]"
+        },
+        {
+          "role": "user",
+          "content": "Error 404: Specification ID not found in historical archives."
+        },
+        {
+          "role": "assistant",
+          "content": "[get_engineering_details(spec_id=\"TECH-C17-ST\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"list_locomotive_fleet\",\n    \"description\": \"Returns a comprehensive list of all historical Queensland locomotive classes with high-level data.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {},\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_engineering_details\",\n    \"description\": \"Retrieves deep technical engineering specifications using a spec_id obtained from the fleet list.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"spec_id\": {\n          \"type\": \"string\",\n          \"description\": \"Technical specification identifier (e.g., 'TECH-C17-ST').\"\n        }\n      },\n      \"required\": [\n        \"spec_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_locomotive_by_id\",\n    \"description\": \"Fetches historical details for a specific locomotive class using its unique Queensland Rail class ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"class_id\": {\n          \"type\": \"string\",\n          \"description\": \"The QR class identifier (e.g., 'QR-C17').\"\n        }\n      },\n      \"required\": [\n        \"class_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"query_railway_lines\",\n    \"description\": \"Returns a list of major historical Queensland railway lines and their geographical features.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {},\n      \"required\": []\n    }\n  }\n]\n\nUser query:\nI'm looking for the technical specifications of the QR-C17 locomotive class, including its tractive effort and wheel arrangement.",
+          "action": "[get_locomotive_by_id(class_id=\"QR-C17\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'class_id': 'QR-C17', 'name': 'C17 Class', 'propulsion': 'Steam', 'manufacturer': 'Evans, Anderson and Phelan', 'first_year': 1920, 'spec_id': 'TECH-C17-ST', 'status': 'Preserved'}",
+          "info": {
+            "agent_action": "[get_locomotive_by_id(class_id=\"QR-C17\")]",
+            "tool_output": {
+              "tool_name": "get_locomotive_by_id",
+              "result": "{'class_id': 'QR-C17', 'name': 'C17 Class', 'propulsion': 'Steam', 'manufacturer': 'Evans, Anderson and Phelan', 'first_year': 1920, 'spec_id': 'TECH-C17-ST', 'status': 'Preserved'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_locomotive_by_id",
+                "args": {
+                  "class_id": "QR-C17"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-C17-WRONG"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-C17-WRONG"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-C17-ST"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_locomotive_by_id",
+                "arguments": {
+                  "class_id": "QR-C17"
+                },
+                "response": "{'class_id': 'QR-C17', 'name': 'C17 Class', 'propulsion': 'Steam', 'manufacturer': 'Evans, Anderson and Phelan', 'first_year': 1920, 'spec_id': 'TECH-C17-ST', 'status': 'Preserved'}"
+              },
+              {
+                "tool_name": "get_engineering_details",
+                "arguments": {
+                  "spec_id": "TECH-C17-WRONG"
+                },
+                "response": "Error 404: Specification ID not found in historical archives."
+              },
+              {
+                "tool_name": "get_engineering_details",
+                "arguments": {
+                  "spec_id": "TECH-C17-ST"
+                },
+                "response": "{'spec_id': 'TECH-C17-ST', 'gauge': '1067mm', 'tractive_effort_lbf': 17312, 'boiler_pressure_psi': 160, 'wheel_arrangement': '4-8-0'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 0
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'class_id': 'QR-C17', 'name': 'C17 Class', 'propulsion': 'Steam', 'manufacturer': 'Evans, Anderson and Phelan', 'first_year': 1920, 'spec_id': 'TECH-C17-ST', 'status': 'Preserved'}",
+          "action": "[get_engineering_details(spec_id=\"TECH-C17-WRONG\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "Error 404: Specification ID not found in historical archives.",
+          "info": {
+            "agent_action": "[get_engineering_details(spec_id=\"TECH-C17-WRONG\")]",
+            "tool_output": {
+              "tool_name": "get_engineering_details",
+              "result": "Error 404: Specification ID not found in historical archives.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_locomotive_by_id",
+                "args": {
+                  "class_id": "QR-C17"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-C17-WRONG"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-C17-WRONG"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-C17-ST"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_locomotive_by_id",
+                "arguments": {
+                  "class_id": "QR-C17"
+                },
+                "response": "{'class_id': 'QR-C17', 'name': 'C17 Class', 'propulsion': 'Steam', 'manufacturer': 'Evans, Anderson and Phelan', 'first_year': 1920, 'spec_id': 'TECH-C17-ST', 'status': 'Preserved'}"
+              },
+              {
+                "tool_name": "get_engineering_details",
+                "arguments": {
+                  "spec_id": "TECH-C17-WRONG"
+                },
+                "response": "Error 404: Specification ID not found in historical archives."
+              },
+              {
+                "tool_name": "get_engineering_details",
+                "arguments": {
+                  "spec_id": "TECH-C17-ST"
+                },
+                "response": "{'spec_id': 'TECH-C17-ST', 'gauge': '1067mm', 'tractive_effort_lbf': 17312, 'boiler_pressure_psi': 160, 'wheel_arrangement': '4-8-0'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 0
+          }
+        },
+        {
+          "step": 2,
+          "observation": "Error 404: Specification ID not found in historical archives.",
+          "action": "[get_engineering_details(spec_id=\"TECH-C17-WRONG\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "Error 404: Specification ID not found in historical archives.",
+          "info": {
+            "agent_action": "[get_engineering_details(spec_id=\"TECH-C17-WRONG\")]",
+            "tool_output": {
+              "tool_name": "get_engineering_details",
+              "result": "Error 404: Specification ID not found in historical archives.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_locomotive_by_id",
+                "args": {
+                  "class_id": "QR-C17"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-C17-WRONG"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-C17-WRONG"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-C17-ST"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_locomotive_by_id",
+                "arguments": {
+                  "class_id": "QR-C17"
+                },
+                "response": "{'class_id': 'QR-C17', 'name': 'C17 Class', 'propulsion': 'Steam', 'manufacturer': 'Evans, Anderson and Phelan', 'first_year': 1920, 'spec_id': 'TECH-C17-ST', 'status': 'Preserved'}"
+              },
+              {
+                "tool_name": "get_engineering_details",
+                "arguments": {
+                  "spec_id": "TECH-C17-WRONG"
+                },
+                "response": "Error 404: Specification ID not found in historical archives."
+              },
+              {
+                "tool_name": "get_engineering_details",
+                "arguments": {
+                  "spec_id": "TECH-C17-ST"
+                },
+                "response": "{'spec_id': 'TECH-C17-ST', 'gauge': '1067mm', 'tractive_effort_lbf': 17312, 'boiler_pressure_psi': 160, 'wheel_arrangement': '4-8-0'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 0
+          }
+        },
+        {
+          "step": 3,
+          "observation": "Error 404: Specification ID not found in historical archives.",
+          "action": "[get_engineering_details(spec_id=\"TECH-C17-ST\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_engineering_details(spec_id=\"TECH-C17-ST\")]",
+            "tool_output": {
+              "tool_name": "get_engineering_details",
+              "result": "{'spec_id': 'TECH-C17-ST', 'gauge': '1067mm', 'tractive_effort_lbf': 17312, 'boiler_pressure_psi': 160, 'wheel_arrangement': '4-8-0'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_locomotive_by_id",
+                "args": {
+                  "class_id": "QR-C17"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-C17-WRONG"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-C17-WRONG"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-C17-ST"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_locomotive_by_id",
+                "arguments": {
+                  "class_id": "QR-C17"
+                },
+                "response": "{'class_id': 'QR-C17', 'name': 'C17 Class', 'propulsion': 'Steam', 'manufacturer': 'Evans, Anderson and Phelan', 'first_year': 1920, 'spec_id': 'TECH-C17-ST', 'status': 'Preserved'}"
+              },
+              {
+                "tool_name": "get_engineering_details",
+                "arguments": {
+                  "spec_id": "TECH-C17-WRONG"
+                },
+                "response": "Error 404: Specification ID not found in historical archives."
+              },
+              {
+                "tool_name": "get_engineering_details",
+                "arguments": {
+                  "spec_id": "TECH-C17-ST"
+                },
+                "response": "{'spec_id': 'TECH-C17-ST', 'gauge': '1067mm', 'tractive_effort_lbf': 17312, 'boiler_pressure_psi': 160, 'wheel_arrangement': '4-8-0'}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 0
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 1,
+      "num_steps": 3,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0013",
+        "query_id": 1,
+        "instruction": "Can you list all the locomotive classes in the fleet? I also need information for class QR-9999 and the engineering specifications for the 2100 Class."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"list_locomotive_fleet\",\n    \"description\": \"Returns a comprehensive list of all historical Queensland locomotive classes with high-level data.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {},\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_engineering_details\",\n    \"description\": \"Retrieves deep technical engineering specifications using a spec_id obtained from the fleet list.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"spec_id\": {\n          \"type\": \"string\",\n          \"description\": \"Technical specification identifier (e.g., 'TECH-C17-ST').\"\n        }\n      },\n      \"required\": [\n        \"spec_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_locomotive_by_id\",\n    \"description\": \"Fetches historical details for a specific locomotive class using its unique Queensland Rail class ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"class_id\": {\n          \"type\": \"string\",\n          \"description\": \"The QR class identifier (e.g., 'QR-C17').\"\n        }\n      },\n      \"required\": [\n        \"class_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"query_railway_lines\",\n    \"description\": \"Returns a list of major historical Queensland railway lines and their geographical features.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {},\n      \"required\": []\n    }\n  }\n]\n\nUser query:\nCan you list all the locomotive classes in the fleet? I also need information for class QR-9999 and the engineering specifications for the 2100 Class."
+        },
+        {
+          "role": "assistant",
+          "content": "[list_locomotive_fleet()]"
+        },
+        {
+          "role": "user",
+          "content": "{'total_classes': 5, 'classes': [{'class_id': 'QR-C17', 'name': 'C17 Class', 'propulsion': 'Steam', 'manufacturer': 'Evans, Anderson and Phelan', 'first_year': 1920, 'spec_id': 'TECH-C17-ST', 'status': 'Preserved'}, {'class_id': 'QR-PB15', 'name': 'PB15 Class', 'propulsion': 'Steam', 'manufacturer': 'Walkers Limited', 'first_year': 1899, 'spec_id': 'TECH-PB15-ST', 'status': 'Static Display'}, {'class_id': 'QR-DEL2100', 'name': '2100 Class', 'propulsion': 'Diesel-Electric', 'manufacturer': 'Clyde Engineering', 'first_year': 1970, 'spec_id': 'TECH-2100-DE', 'status': 'Operational'}, {'class_id': 'QR-B13', 'name': 'B13 Class', 'propulsion': 'Steam', 'manufacturer': 'Dübs and Co', 'first_year': 1883, 'spec_id': 'TECH-B13-ST', 'status': 'Scrapped'}, {'class_id': 'QR-DEL1200', 'name': '1200 Class', 'propulsion': 'Diesel-Electric', 'manufacturer': 'English Electric', 'first_year': 1953, 'spec_id': 'TECH-1200-DE', 'status': 'Preserved'}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_locomotive_by_id(class_id=\"QR-9999\")]"
+        },
+        {
+          "role": "user",
+          "content": "Information: No record found for ID QR-9999."
+        },
+        {
+          "role": "assistant",
+          "content": "[get_engineering_details(spec_id=\"TECH-2100-DE\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"list_locomotive_fleet\",\n    \"description\": \"Returns a comprehensive list of all historical Queensland locomotive classes with high-level data.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {},\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_engineering_details\",\n    \"description\": \"Retrieves deep technical engineering specifications using a spec_id obtained from the fleet list.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"spec_id\": {\n          \"type\": \"string\",\n          \"description\": \"Technical specification identifier (e.g., 'TECH-C17-ST').\"\n        }\n      },\n      \"required\": [\n        \"spec_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_locomotive_by_id\",\n    \"description\": \"Fetches historical details for a specific locomotive class using its unique Queensland Rail class ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"class_id\": {\n          \"type\": \"string\",\n          \"description\": \"The QR class identifier (e.g., 'QR-C17').\"\n        }\n      },\n      \"required\": [\n        \"class_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"query_railway_lines\",\n    \"description\": \"Returns a list of major historical Queensland railway lines and their geographical features.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {},\n      \"required\": []\n    }\n  }\n]\n\nUser query:\nCan you list all the locomotive classes in the fleet? I also need information for class QR-9999 and the engineering specifications for the 2100 Class.",
+          "action": "[list_locomotive_fleet()]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'total_classes': 5, 'classes': [{'class_id': 'QR-C17', 'name': 'C17 Class', 'propulsion': 'Steam', 'manufacturer': 'Evans, Anderson and Phelan', 'first_year': 1920, 'spec_id': 'TECH-C17-ST', 'status': 'Preserved'}, {'class_id': 'QR-PB15', 'name': 'PB15 Class', 'propulsion': 'Steam', 'manufacturer': 'Walkers Limited', 'first_year': 1899, 'spec_id': 'TECH-PB15-ST', 'status': 'Static Display'}, {'class_id': 'QR-DEL2100', 'name': '2100 Class', 'propulsion': 'Diesel-Electric', 'manufacturer': 'Clyde Engineering', 'first_year': 1970, 'spec_id': 'TECH-2100-DE', 'status': 'Operational'}, {'class_id': 'QR-B13', 'name': 'B13 Class', 'propulsion': 'Steam', 'manufacturer': 'Dübs and Co', 'first_year': 1883, 'spec_id': 'TECH-B13-ST', 'status': 'Scrapped'}, {'class_id': 'QR-DEL1200', 'name': '1200 Class', 'propulsion': 'Diesel-Electric', 'manufacturer': 'English Electric', 'first_year': 1953, 'spec_id': 'TECH-1200-DE', 'status': 'Preserved'}]}",
+          "info": {
+            "agent_action": "[list_locomotive_fleet()]",
+            "tool_output": {
+              "tool_name": "list_locomotive_fleet",
+              "result": "{'total_classes': 5, 'classes': [{'class_id': 'QR-C17', 'name': 'C17 Class', 'propulsion': 'Steam', 'manufacturer': 'Evans, Anderson and Phelan', 'first_year': 1920, 'spec_id': 'TECH-C17-ST', 'status': 'Preserved'}, {'class_id': 'QR-PB15', 'name': 'PB15 Class', 'propulsion': 'Steam', 'manufacturer': 'Walkers Limited', 'first_year': 1899, 'spec_id': 'TECH-PB15-ST', 'status': 'Static Display'}, {'class_id': 'QR-DEL2100', 'name': '2100 Class', 'propulsion': 'Diesel-Electric', 'manufacturer': 'Clyde Engineering', 'first_year': 1970, 'spec_id': 'TECH-2100-DE', 'status': 'Operational'}, {'class_id': 'QR-B13', 'name': 'B13 Class', 'propulsion': 'Steam', 'manufacturer': 'Dübs and Co', 'first_year': 1883, 'spec_id': 'TECH-B13-ST', 'status': 'Scrapped'}, {'class_id': 'QR-DEL1200', 'name': '1200 Class', 'propulsion': 'Diesel-Electric', 'manufacturer': 'English Electric', 'first_year': 1953, 'spec_id': 'TECH-1200-DE', 'status': 'Preserved'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "list_locomotive_fleet",
+                "args": {},
+                "valid": true
+              },
+              {
+                "tool": "get_locomotive_by_id",
+                "args": {
+                  "class_id": "QR-9999"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-2100-DE"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "list_locomotive_fleet",
+                "arguments": {},
+                "response": "{'total_classes': 5, 'classes': [{'class_id': 'QR-C17', 'name': 'C17 Class', 'propulsion': 'Steam', 'manufacturer': 'Evans, Anderson and Phelan', 'first_year': 1920, 'spec_id': 'TECH-C17-ST', 'status': 'Preserved'}, {'class_id': 'QR-PB15', 'name': 'PB15 Class', 'propulsion': 'Steam', 'manufacturer': 'Walkers Limited', 'first_year': 1899, 'spec_id': 'TECH-PB15-ST', 'status': 'Static Display'}, {'class_id': 'QR-DEL2100', 'name': '2100 Class', 'propulsion': 'Diesel-Electric', 'manufacturer': 'Clyde Engineering', 'first_year': 1970, 'spec_id': 'TECH-2100-DE', 'status': 'Operational'}, {'class_id': 'QR-B13', 'name': 'B13 Class', 'propulsion': 'Steam', 'manufacturer': 'Dübs and Co', 'first_year': 1883, 'spec_id': 'TECH-B13-ST', 'status': 'Scrapped'}, {'class_id': 'QR-DEL1200', 'name': '1200 Class', 'propulsion': 'Diesel-Electric', 'manufacturer': 'English Electric', 'first_year': 1953, 'spec_id': 'TECH-1200-DE', 'status': 'Preserved'}]}"
+              },
+              {
+                "tool_name": "get_locomotive_by_id",
+                "arguments": {
+                  "class_id": "QR-9999"
+                },
+                "response": "Information: No record found for ID QR-9999."
+              },
+              {
+                "tool_name": "get_engineering_details",
+                "arguments": {
+                  "spec_id": "TECH-2100-DE"
+                },
+                "response": "Error 504: Gateway Timeout - Specification database busy."
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 1
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'total_classes': 5, 'classes': [{'class_id': 'QR-C17', 'name': 'C17 Class', 'propulsion': 'Steam', 'manufacturer': 'Evans, Anderson and Phelan', 'first_year': 1920, 'spec_id': 'TECH-C17-ST', 'status': 'Preserved'}, {'class_id': 'QR-PB15', 'name': 'PB15 Class', 'propulsion': 'Steam', 'manufacturer': 'Walkers Limited', 'first_year': 1899, 'spec_id': 'TECH-PB15-ST', 'status': 'Static Display'}, {'class_id': 'QR-DEL2100', 'name': '2100 Class', 'propulsion': 'Diesel-Electric', 'manufacturer': 'Clyde Engineering', 'first_year': 1970, 'spec_id': 'TECH-2100-DE', 'status': 'Operational'}, {'class_id': 'QR-B13', 'name': 'B13 Class', 'propulsion': 'Steam', 'manufacturer': 'Dübs and Co', 'first_year': 1883, 'spec_id': 'TECH-B13-ST', 'status': 'Scrapped'}, {'class_id': 'QR-DEL1200', 'name': '1200 Class', 'propulsion': 'Diesel-Electric', 'manufacturer': 'English Electric', 'first_year': 1953, 'spec_id': 'TECH-1200-DE', 'status': 'Preserved'}]}",
+          "action": "[get_locomotive_by_id(class_id=\"QR-9999\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "Information: No record found for ID QR-9999.",
+          "info": {
+            "agent_action": "[get_locomotive_by_id(class_id=\"QR-9999\")]",
+            "tool_output": {
+              "tool_name": "get_locomotive_by_id",
+              "result": "Information: No record found for ID QR-9999.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "list_locomotive_fleet",
+                "args": {},
+                "valid": true
+              },
+              {
+                "tool": "get_locomotive_by_id",
+                "args": {
+                  "class_id": "QR-9999"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-2100-DE"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "list_locomotive_fleet",
+                "arguments": {},
+                "response": "{'total_classes': 5, 'classes': [{'class_id': 'QR-C17', 'name': 'C17 Class', 'propulsion': 'Steam', 'manufacturer': 'Evans, Anderson and Phelan', 'first_year': 1920, 'spec_id': 'TECH-C17-ST', 'status': 'Preserved'}, {'class_id': 'QR-PB15', 'name': 'PB15 Class', 'propulsion': 'Steam', 'manufacturer': 'Walkers Limited', 'first_year': 1899, 'spec_id': 'TECH-PB15-ST', 'status': 'Static Display'}, {'class_id': 'QR-DEL2100', 'name': '2100 Class', 'propulsion': 'Diesel-Electric', 'manufacturer': 'Clyde Engineering', 'first_year': 1970, 'spec_id': 'TECH-2100-DE', 'status': 'Operational'}, {'class_id': 'QR-B13', 'name': 'B13 Class', 'propulsion': 'Steam', 'manufacturer': 'Dübs and Co', 'first_year': 1883, 'spec_id': 'TECH-B13-ST', 'status': 'Scrapped'}, {'class_id': 'QR-DEL1200', 'name': '1200 Class', 'propulsion': 'Diesel-Electric', 'manufacturer': 'English Electric', 'first_year': 1953, 'spec_id': 'TECH-1200-DE', 'status': 'Preserved'}]}"
+              },
+              {
+                "tool_name": "get_locomotive_by_id",
+                "arguments": {
+                  "class_id": "QR-9999"
+                },
+                "response": "Information: No record found for ID QR-9999."
+              },
+              {
+                "tool_name": "get_engineering_details",
+                "arguments": {
+                  "spec_id": "TECH-2100-DE"
+                },
+                "response": "Error 504: Gateway Timeout - Specification database busy."
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 1
+          }
+        },
+        {
+          "step": 2,
+          "observation": "Information: No record found for ID QR-9999.",
+          "action": "[get_engineering_details(spec_id=\"TECH-2100-DE\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_engineering_details(spec_id=\"TECH-2100-DE\")]",
+            "tool_output": {
+              "tool_name": "get_engineering_details",
+              "result": "Error 504: Gateway Timeout - Specification database busy.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "list_locomotive_fleet",
+                "args": {},
+                "valid": true
+              },
+              {
+                "tool": "get_locomotive_by_id",
+                "args": {
+                  "class_id": "QR-9999"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-2100-DE"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "list_locomotive_fleet",
+                "arguments": {},
+                "response": "{'total_classes': 5, 'classes': [{'class_id': 'QR-C17', 'name': 'C17 Class', 'propulsion': 'Steam', 'manufacturer': 'Evans, Anderson and Phelan', 'first_year': 1920, 'spec_id': 'TECH-C17-ST', 'status': 'Preserved'}, {'class_id': 'QR-PB15', 'name': 'PB15 Class', 'propulsion': 'Steam', 'manufacturer': 'Walkers Limited', 'first_year': 1899, 'spec_id': 'TECH-PB15-ST', 'status': 'Static Display'}, {'class_id': 'QR-DEL2100', 'name': '2100 Class', 'propulsion': 'Diesel-Electric', 'manufacturer': 'Clyde Engineering', 'first_year': 1970, 'spec_id': 'TECH-2100-DE', 'status': 'Operational'}, {'class_id': 'QR-B13', 'name': 'B13 Class', 'propulsion': 'Steam', 'manufacturer': 'Dübs and Co', 'first_year': 1883, 'spec_id': 'TECH-B13-ST', 'status': 'Scrapped'}, {'class_id': 'QR-DEL1200', 'name': '1200 Class', 'propulsion': 'Diesel-Electric', 'manufacturer': 'English Electric', 'first_year': 1953, 'spec_id': 'TECH-1200-DE', 'status': 'Preserved'}]}"
+              },
+              {
+                "tool_name": "get_locomotive_by_id",
+                "arguments": {
+                  "class_id": "QR-9999"
+                },
+                "response": "Information: No record found for ID QR-9999."
+              },
+              {
+                "tool_name": "get_engineering_details",
+                "arguments": {
+                  "spec_id": "TECH-2100-DE"
+                },
+                "response": "Error 504: Gateway Timeout - Specification database busy."
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 1
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 2,
+      "num_steps": 4,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0013",
+        "query_id": 2,
+        "instruction": "Please provide the engineering details for the QR-B13 class. Also, can you show me information about the various railway lines, including their origins and destinations?"
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"list_locomotive_fleet\",\n    \"description\": \"Returns a comprehensive list of all historical Queensland locomotive classes with high-level data.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {},\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_engineering_details\",\n    \"description\": \"Retrieves deep technical engineering specifications using a spec_id obtained from the fleet list.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"spec_id\": {\n          \"type\": \"string\",\n          \"description\": \"Technical specification identifier (e.g., 'TECH-C17-ST').\"\n        }\n      },\n      \"required\": [\n        \"spec_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_locomotive_by_id\",\n    \"description\": \"Fetches historical details for a specific locomotive class using its unique Queensland Rail class ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"class_id\": {\n          \"type\": \"string\",\n          \"description\": \"The QR class identifier (e.g., 'QR-C17').\"\n        }\n      },\n      \"required\": [\n        \"class_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"query_railway_lines\",\n    \"description\": \"Returns a list of major historical Queensland railway lines and their geographical features.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {},\n      \"required\": []\n    }\n  }\n]\n\nUser query:\nPlease provide the engineering details for the QR-B13 class. Also, can you show me information about the various railway lines, including their origins and destinations?"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_locomotive_by_id(class_id=\"QR-B13\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'class_id': 'QR-B13', 'name': 'B13 Class', 'propulsion': 'Steam', 'manufacturer': 'Dübs and Co', 'first_year': 1883, 'spec_id': 'TECH-B13-ST', 'status': 'Scrapped'}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_engineering_details(spec_id=\"TECH-B13-ST\")]"
+        },
+        {
+          "role": "user",
+          "content": "Error 404: Specification ID not found in historical archives."
+        },
+        {
+          "role": "assistant",
+          "content": "[get_engineering_details(spec_id=\"TECH-B13-ST\")]"
+        },
+        {
+          "role": "user",
+          "content": "Error 404: Specification ID not found in historical archives."
+        },
+        {
+          "role": "assistant",
+          "content": "[query_railway_lines()]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"list_locomotive_fleet\",\n    \"description\": \"Returns a comprehensive list of all historical Queensland locomotive classes with high-level data.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {},\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_engineering_details\",\n    \"description\": \"Retrieves deep technical engineering specifications using a spec_id obtained from the fleet list.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"spec_id\": {\n          \"type\": \"string\",\n          \"description\": \"Technical specification identifier (e.g., 'TECH-C17-ST').\"\n        }\n      },\n      \"required\": [\n        \"spec_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_locomotive_by_id\",\n    \"description\": \"Fetches historical details for a specific locomotive class using its unique Queensland Rail class ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"class_id\": {\n          \"type\": \"string\",\n          \"description\": \"The QR class identifier (e.g., 'QR-C17').\"\n        }\n      },\n      \"required\": [\n        \"class_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"query_railway_lines\",\n    \"description\": \"Returns a list of major historical Queensland railway lines and their geographical features.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {},\n      \"required\": []\n    }\n  }\n]\n\nUser query:\nPlease provide the engineering details for the QR-B13 class. Also, can you show me information about the various railway lines, including their origins and destinations?",
+          "action": "[get_locomotive_by_id(class_id=\"QR-B13\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'class_id': 'QR-B13', 'name': 'B13 Class', 'propulsion': 'Steam', 'manufacturer': 'Dübs and Co', 'first_year': 1883, 'spec_id': 'TECH-B13-ST', 'status': 'Scrapped'}",
+          "info": {
+            "agent_action": "[get_locomotive_by_id(class_id=\"QR-B13\")]",
+            "tool_output": {
+              "tool_name": "get_locomotive_by_id",
+              "result": "{'class_id': 'QR-B13', 'name': 'B13 Class', 'propulsion': 'Steam', 'manufacturer': 'Dübs and Co', 'first_year': 1883, 'spec_id': 'TECH-B13-ST', 'status': 'Scrapped'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_locomotive_by_id",
+                "args": {
+                  "class_id": "QR-B13"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-B13-ST"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-B13-ST"
+                },
+                "valid": true
+              },
+              {
+                "tool": "query_railway_lines",
+                "args": {},
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_locomotive_by_id",
+                "arguments": {
+                  "class_id": "QR-B13"
+                },
+                "response": "{'class_id': 'QR-B13', 'name': 'B13 Class', 'propulsion': 'Steam', 'manufacturer': 'Dübs and Co', 'first_year': 1883, 'spec_id': 'TECH-B13-ST', 'status': 'Scrapped'}"
+              },
+              {
+                "tool_name": "get_engineering_details",
+                "arguments": {
+                  "spec_id": "TECH-B13-ST"
+                },
+                "response": "Error 404: Specification ID not found in historical archives."
+              },
+              {
+                "tool_name": "query_railway_lines",
+                "arguments": {},
+                "response": "{'count': 3, 'lines': [{'line_id': 'LINE-MAIN', 'name': 'Main Line', 'origin': 'Ipswich', 'destination': 'Toowoomba', 'opened_year': 1867, 'notable_feature': 'Little Liverpool Range Tunnels'}, {'line_id': 'LINE-NCL', 'name': 'North Coast Line', 'origin': 'Brisbane', 'destination': 'Cairns', 'opened_year': 1924, 'notable_feature': 'Longest coastal route in QLD'}, {'line_id': 'LINE-WESTERN', 'name': 'Western Line', 'origin': 'Toowoomba', 'destination': 'Cunnamulla', 'opened_year': 1868, 'notable_feature': 'Gateway to the outback'}]}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 2
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'class_id': 'QR-B13', 'name': 'B13 Class', 'propulsion': 'Steam', 'manufacturer': 'Dübs and Co', 'first_year': 1883, 'spec_id': 'TECH-B13-ST', 'status': 'Scrapped'}",
+          "action": "[get_engineering_details(spec_id=\"TECH-B13-ST\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "Error 404: Specification ID not found in historical archives.",
+          "info": {
+            "agent_action": "[get_engineering_details(spec_id=\"TECH-B13-ST\")]",
+            "tool_output": {
+              "tool_name": "get_engineering_details",
+              "result": "Error 404: Specification ID not found in historical archives.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_locomotive_by_id",
+                "args": {
+                  "class_id": "QR-B13"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-B13-ST"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-B13-ST"
+                },
+                "valid": true
+              },
+              {
+                "tool": "query_railway_lines",
+                "args": {},
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_locomotive_by_id",
+                "arguments": {
+                  "class_id": "QR-B13"
+                },
+                "response": "{'class_id': 'QR-B13', 'name': 'B13 Class', 'propulsion': 'Steam', 'manufacturer': 'Dübs and Co', 'first_year': 1883, 'spec_id': 'TECH-B13-ST', 'status': 'Scrapped'}"
+              },
+              {
+                "tool_name": "get_engineering_details",
+                "arguments": {
+                  "spec_id": "TECH-B13-ST"
+                },
+                "response": "Error 404: Specification ID not found in historical archives."
+              },
+              {
+                "tool_name": "query_railway_lines",
+                "arguments": {},
+                "response": "{'count': 3, 'lines': [{'line_id': 'LINE-MAIN', 'name': 'Main Line', 'origin': 'Ipswich', 'destination': 'Toowoomba', 'opened_year': 1867, 'notable_feature': 'Little Liverpool Range Tunnels'}, {'line_id': 'LINE-NCL', 'name': 'North Coast Line', 'origin': 'Brisbane', 'destination': 'Cairns', 'opened_year': 1924, 'notable_feature': 'Longest coastal route in QLD'}, {'line_id': 'LINE-WESTERN', 'name': 'Western Line', 'origin': 'Toowoomba', 'destination': 'Cunnamulla', 'opened_year': 1868, 'notable_feature': 'Gateway to the outback'}]}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 2
+          }
+        },
+        {
+          "step": 2,
+          "observation": "Error 404: Specification ID not found in historical archives.",
+          "action": "[get_engineering_details(spec_id=\"TECH-B13-ST\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "Error 404: Specification ID not found in historical archives.",
+          "info": {
+            "agent_action": "[get_engineering_details(spec_id=\"TECH-B13-ST\")]",
+            "tool_output": {
+              "tool_name": "get_engineering_details",
+              "result": "Error 404: Specification ID not found in historical archives.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_locomotive_by_id",
+                "args": {
+                  "class_id": "QR-B13"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-B13-ST"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-B13-ST"
+                },
+                "valid": true
+              },
+              {
+                "tool": "query_railway_lines",
+                "args": {},
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_locomotive_by_id",
+                "arguments": {
+                  "class_id": "QR-B13"
+                },
+                "response": "{'class_id': 'QR-B13', 'name': 'B13 Class', 'propulsion': 'Steam', 'manufacturer': 'Dübs and Co', 'first_year': 1883, 'spec_id': 'TECH-B13-ST', 'status': 'Scrapped'}"
+              },
+              {
+                "tool_name": "get_engineering_details",
+                "arguments": {
+                  "spec_id": "TECH-B13-ST"
+                },
+                "response": "Error 404: Specification ID not found in historical archives."
+              },
+              {
+                "tool_name": "query_railway_lines",
+                "arguments": {},
+                "response": "{'count': 3, 'lines': [{'line_id': 'LINE-MAIN', 'name': 'Main Line', 'origin': 'Ipswich', 'destination': 'Toowoomba', 'opened_year': 1867, 'notable_feature': 'Little Liverpool Range Tunnels'}, {'line_id': 'LINE-NCL', 'name': 'North Coast Line', 'origin': 'Brisbane', 'destination': 'Cairns', 'opened_year': 1924, 'notable_feature': 'Longest coastal route in QLD'}, {'line_id': 'LINE-WESTERN', 'name': 'Western Line', 'origin': 'Toowoomba', 'destination': 'Cunnamulla', 'opened_year': 1868, 'notable_feature': 'Gateway to the outback'}]}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 2
+          }
+        },
+        {
+          "step": 3,
+          "observation": "Error 404: Specification ID not found in historical archives.",
+          "action": "[query_railway_lines()]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[query_railway_lines()]",
+            "tool_output": {
+              "tool_name": "query_railway_lines",
+              "result": "{'count': 3, 'lines': [{'line_id': 'LINE-MAIN', 'name': 'Main Line', 'origin': 'Ipswich', 'destination': 'Toowoomba', 'opened_year': 1867, 'notable_feature': 'Little Liverpool Range Tunnels'}, {'line_id': 'LINE-NCL', 'name': 'North Coast Line', 'origin': 'Brisbane', 'destination': 'Cairns', 'opened_year': 1924, 'notable_feature': 'Longest coastal route in QLD'}, {'line_id': 'LINE-WESTERN', 'name': 'Western Line', 'origin': 'Toowoomba', 'destination': 'Cunnamulla', 'opened_year': 1868, 'notable_feature': 'Gateway to the outback'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_locomotive_by_id",
+                "args": {
+                  "class_id": "QR-B13"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-B13-ST"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-B13-ST"
+                },
+                "valid": true
+              },
+              {
+                "tool": "query_railway_lines",
+                "args": {},
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_locomotive_by_id",
+                "arguments": {
+                  "class_id": "QR-B13"
+                },
+                "response": "{'class_id': 'QR-B13', 'name': 'B13 Class', 'propulsion': 'Steam', 'manufacturer': 'Dübs and Co', 'first_year': 1883, 'spec_id': 'TECH-B13-ST', 'status': 'Scrapped'}"
+              },
+              {
+                "tool_name": "get_engineering_details",
+                "arguments": {
+                  "spec_id": "TECH-B13-ST"
+                },
+                "response": "Error 404: Specification ID not found in historical archives."
+              },
+              {
+                "tool_name": "query_railway_lines",
+                "arguments": {},
+                "response": "{'count': 3, 'lines': [{'line_id': 'LINE-MAIN', 'name': 'Main Line', 'origin': 'Ipswich', 'destination': 'Toowoomba', 'opened_year': 1867, 'notable_feature': 'Little Liverpool Range Tunnels'}, {'line_id': 'LINE-NCL', 'name': 'North Coast Line', 'origin': 'Brisbane', 'destination': 'Cairns', 'opened_year': 1924, 'notable_feature': 'Longest coastal route in QLD'}, {'line_id': 'LINE-WESTERN', 'name': 'Western Line', 'origin': 'Toowoomba', 'destination': 'Cunnamulla', 'opened_year': 1868, 'notable_feature': 'Gateway to the outback'}]}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 2
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 3,
+      "num_steps": 3,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0013",
+        "query_id": 3,
+        "instruction": "Show me a list of the railway lines and their notable features. I also need the full engineering specs for the QR-PB15 locomotive class."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"list_locomotive_fleet\",\n    \"description\": \"Returns a comprehensive list of all historical Queensland locomotive classes with high-level data.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {},\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_engineering_details\",\n    \"description\": \"Retrieves deep technical engineering specifications using a spec_id obtained from the fleet list.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"spec_id\": {\n          \"type\": \"string\",\n          \"description\": \"Technical specification identifier (e.g., 'TECH-C17-ST').\"\n        }\n      },\n      \"required\": [\n        \"spec_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_locomotive_by_id\",\n    \"description\": \"Fetches historical details for a specific locomotive class using its unique Queensland Rail class ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"class_id\": {\n          \"type\": \"string\",\n          \"description\": \"The QR class identifier (e.g., 'QR-C17').\"\n        }\n      },\n      \"required\": [\n        \"class_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"query_railway_lines\",\n    \"description\": \"Returns a list of major historical Queensland railway lines and their geographical features.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {},\n      \"required\": []\n    }\n  }\n]\n\nUser query:\nShow me a list of the railway lines and their notable features. I also need the full engineering specs for the QR-PB15 locomotive class."
+        },
+        {
+          "role": "assistant",
+          "content": "[query_railway_lines()]"
+        },
+        {
+          "role": "user",
+          "content": "{'count': 3, 'lines': [{'line_id': 'LINE-MAIN', 'name': 'Main Line', 'origin': 'Ipswich', 'destination': 'Toowoomba', 'opened_year': 1867, 'notable_feature': 'Little Liverpool Range Tunnels'}, {'line_id': 'LINE-NCL', 'name': 'North Coast Line', 'origin': 'Brisbane', 'destination': 'Cairns', 'opened_year': 1924, 'notable_feature': 'Longest coastal route in QLD'}, {'line_id': 'LINE-WESTERN', 'name': 'Western Line', 'origin': 'Toowoomba', 'destination': 'Cunnamulla', 'opened_year': 1868, 'notable_feature': 'Gateway to the outback'}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_locomotive_by_id(class_id=\"QR-PB15\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'class_id': 'QR-PB15', 'name': 'PB15 Class', 'propulsion': 'Steam', 'manufacturer': 'Walkers Limited', 'first_year': 1899, 'spec_id': 'TECH-PB15-ST', 'status': 'Static Display'}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_engineering_details(spec_id=\"TECH-PB15-ST\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"list_locomotive_fleet\",\n    \"description\": \"Returns a comprehensive list of all historical Queensland locomotive classes with high-level data.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {},\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_engineering_details\",\n    \"description\": \"Retrieves deep technical engineering specifications using a spec_id obtained from the fleet list.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"spec_id\": {\n          \"type\": \"string\",\n          \"description\": \"Technical specification identifier (e.g., 'TECH-C17-ST').\"\n        }\n      },\n      \"required\": [\n        \"spec_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_locomotive_by_id\",\n    \"description\": \"Fetches historical details for a specific locomotive class using its unique Queensland Rail class ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"class_id\": {\n          \"type\": \"string\",\n          \"description\": \"The QR class identifier (e.g., 'QR-C17').\"\n        }\n      },\n      \"required\": [\n        \"class_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"query_railway_lines\",\n    \"description\": \"Returns a list of major historical Queensland railway lines and their geographical features.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {},\n      \"required\": []\n    }\n  }\n]\n\nUser query:\nShow me a list of the railway lines and their notable features. I also need the full engineering specs for the QR-PB15 locomotive class.",
+          "action": "[query_railway_lines()]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'count': 3, 'lines': [{'line_id': 'LINE-MAIN', 'name': 'Main Line', 'origin': 'Ipswich', 'destination': 'Toowoomba', 'opened_year': 1867, 'notable_feature': 'Little Liverpool Range Tunnels'}, {'line_id': 'LINE-NCL', 'name': 'North Coast Line', 'origin': 'Brisbane', 'destination': 'Cairns', 'opened_year': 1924, 'notable_feature': 'Longest coastal route in QLD'}, {'line_id': 'LINE-WESTERN', 'name': 'Western Line', 'origin': 'Toowoomba', 'destination': 'Cunnamulla', 'opened_year': 1868, 'notable_feature': 'Gateway to the outback'}]}",
+          "info": {
+            "agent_action": "[query_railway_lines()]",
+            "tool_output": {
+              "tool_name": "query_railway_lines",
+              "result": "{'count': 3, 'lines': [{'line_id': 'LINE-MAIN', 'name': 'Main Line', 'origin': 'Ipswich', 'destination': 'Toowoomba', 'opened_year': 1867, 'notable_feature': 'Little Liverpool Range Tunnels'}, {'line_id': 'LINE-NCL', 'name': 'North Coast Line', 'origin': 'Brisbane', 'destination': 'Cairns', 'opened_year': 1924, 'notable_feature': 'Longest coastal route in QLD'}, {'line_id': 'LINE-WESTERN', 'name': 'Western Line', 'origin': 'Toowoomba', 'destination': 'Cunnamulla', 'opened_year': 1868, 'notable_feature': 'Gateway to the outback'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "query_railway_lines",
+                "args": {},
+                "valid": true
+              },
+              {
+                "tool": "get_locomotive_by_id",
+                "args": {
+                  "class_id": "QR-PB15"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-PB15-ST"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "query_railway_lines",
+                "arguments": {},
+                "response": "{'count': 3, 'lines': [{'line_id': 'LINE-MAIN', 'name': 'Main Line', 'origin': 'Ipswich', 'destination': 'Toowoomba', 'opened_year': 1867, 'notable_feature': 'Little Liverpool Range Tunnels'}, {'line_id': 'LINE-NCL', 'name': 'North Coast Line', 'origin': 'Brisbane', 'destination': 'Cairns', 'opened_year': 1924, 'notable_feature': 'Longest coastal route in QLD'}, {'line_id': 'LINE-WESTERN', 'name': 'Western Line', 'origin': 'Toowoomba', 'destination': 'Cunnamulla', 'opened_year': 1868, 'notable_feature': 'Gateway to the outback'}]}"
+              },
+              {
+                "tool_name": "get_locomotive_by_id",
+                "arguments": {
+                  "class_id": "QR-PB15"
+                },
+                "response": "{'class_id': 'QR-PB15', 'name': 'PB15 Class', 'propulsion': 'Steam', 'manufacturer': 'Walkers Limited', 'first_year': 1899, 'spec_id': 'TECH-PB15-ST', 'status': 'Static Display'}"
+              },
+              {
+                "tool_name": "get_engineering_details",
+                "arguments": {
+                  "spec_id": "TECH-PB15-ST"
+                },
+                "response": "{'spec_id': 'TECH-PB15-ST', 'gauge': '1067mm', 'tractive_effort_lbf': 12297, 'boiler_pressure_psi': 160, 'wheel_arrangement': '4-6-0'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 3
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'count': 3, 'lines': [{'line_id': 'LINE-MAIN', 'name': 'Main Line', 'origin': 'Ipswich', 'destination': 'Toowoomba', 'opened_year': 1867, 'notable_feature': 'Little Liverpool Range Tunnels'}, {'line_id': 'LINE-NCL', 'name': 'North Coast Line', 'origin': 'Brisbane', 'destination': 'Cairns', 'opened_year': 1924, 'notable_feature': 'Longest coastal route in QLD'}, {'line_id': 'LINE-WESTERN', 'name': 'Western Line', 'origin': 'Toowoomba', 'destination': 'Cunnamulla', 'opened_year': 1868, 'notable_feature': 'Gateway to the outback'}]}",
+          "action": "[get_locomotive_by_id(class_id=\"QR-PB15\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'class_id': 'QR-PB15', 'name': 'PB15 Class', 'propulsion': 'Steam', 'manufacturer': 'Walkers Limited', 'first_year': 1899, 'spec_id': 'TECH-PB15-ST', 'status': 'Static Display'}",
+          "info": {
+            "agent_action": "[get_locomotive_by_id(class_id=\"QR-PB15\")]",
+            "tool_output": {
+              "tool_name": "get_locomotive_by_id",
+              "result": "{'class_id': 'QR-PB15', 'name': 'PB15 Class', 'propulsion': 'Steam', 'manufacturer': 'Walkers Limited', 'first_year': 1899, 'spec_id': 'TECH-PB15-ST', 'status': 'Static Display'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "query_railway_lines",
+                "args": {},
+                "valid": true
+              },
+              {
+                "tool": "get_locomotive_by_id",
+                "args": {
+                  "class_id": "QR-PB15"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-PB15-ST"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "query_railway_lines",
+                "arguments": {},
+                "response": "{'count': 3, 'lines': [{'line_id': 'LINE-MAIN', 'name': 'Main Line', 'origin': 'Ipswich', 'destination': 'Toowoomba', 'opened_year': 1867, 'notable_feature': 'Little Liverpool Range Tunnels'}, {'line_id': 'LINE-NCL', 'name': 'North Coast Line', 'origin': 'Brisbane', 'destination': 'Cairns', 'opened_year': 1924, 'notable_feature': 'Longest coastal route in QLD'}, {'line_id': 'LINE-WESTERN', 'name': 'Western Line', 'origin': 'Toowoomba', 'destination': 'Cunnamulla', 'opened_year': 1868, 'notable_feature': 'Gateway to the outback'}]}"
+              },
+              {
+                "tool_name": "get_locomotive_by_id",
+                "arguments": {
+                  "class_id": "QR-PB15"
+                },
+                "response": "{'class_id': 'QR-PB15', 'name': 'PB15 Class', 'propulsion': 'Steam', 'manufacturer': 'Walkers Limited', 'first_year': 1899, 'spec_id': 'TECH-PB15-ST', 'status': 'Static Display'}"
+              },
+              {
+                "tool_name": "get_engineering_details",
+                "arguments": {
+                  "spec_id": "TECH-PB15-ST"
+                },
+                "response": "{'spec_id': 'TECH-PB15-ST', 'gauge': '1067mm', 'tractive_effort_lbf': 12297, 'boiler_pressure_psi': 160, 'wheel_arrangement': '4-6-0'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 3
+          }
+        },
+        {
+          "step": 2,
+          "observation": "{'class_id': 'QR-PB15', 'name': 'PB15 Class', 'propulsion': 'Steam', 'manufacturer': 'Walkers Limited', 'first_year': 1899, 'spec_id': 'TECH-PB15-ST', 'status': 'Static Display'}",
+          "action": "[get_engineering_details(spec_id=\"TECH-PB15-ST\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_engineering_details(spec_id=\"TECH-PB15-ST\")]",
+            "tool_output": {
+              "tool_name": "get_engineering_details",
+              "result": "{'spec_id': 'TECH-PB15-ST', 'gauge': '1067mm', 'tractive_effort_lbf': 12297, 'boiler_pressure_psi': 160, 'wheel_arrangement': '4-6-0'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "query_railway_lines",
+                "args": {},
+                "valid": true
+              },
+              {
+                "tool": "get_locomotive_by_id",
+                "args": {
+                  "class_id": "QR-PB15"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-PB15-ST"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "query_railway_lines",
+                "arguments": {},
+                "response": "{'count': 3, 'lines': [{'line_id': 'LINE-MAIN', 'name': 'Main Line', 'origin': 'Ipswich', 'destination': 'Toowoomba', 'opened_year': 1867, 'notable_feature': 'Little Liverpool Range Tunnels'}, {'line_id': 'LINE-NCL', 'name': 'North Coast Line', 'origin': 'Brisbane', 'destination': 'Cairns', 'opened_year': 1924, 'notable_feature': 'Longest coastal route in QLD'}, {'line_id': 'LINE-WESTERN', 'name': 'Western Line', 'origin': 'Toowoomba', 'destination': 'Cunnamulla', 'opened_year': 1868, 'notable_feature': 'Gateway to the outback'}]}"
+              },
+              {
+                "tool_name": "get_locomotive_by_id",
+                "arguments": {
+                  "class_id": "QR-PB15"
+                },
+                "response": "{'class_id': 'QR-PB15', 'name': 'PB15 Class', 'propulsion': 'Steam', 'manufacturer': 'Walkers Limited', 'first_year': 1899, 'spec_id': 'TECH-PB15-ST', 'status': 'Static Display'}"
+              },
+              {
+                "tool_name": "get_engineering_details",
+                "arguments": {
+                  "spec_id": "TECH-PB15-ST"
+                },
+                "response": "{'spec_id': 'TECH-PB15-ST', 'gauge': '1067mm', 'tractive_effort_lbf': 12297, 'boiler_pressure_psi': 160, 'wheel_arrangement': '4-6-0'}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 3
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 4,
+      "num_steps": 2,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0013",
+        "query_id": 4,
+        "instruction": "I need to know the engine type and power output for the QR-DEL1200 locomotive class."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"list_locomotive_fleet\",\n    \"description\": \"Returns a comprehensive list of all historical Queensland locomotive classes with high-level data.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {},\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_engineering_details\",\n    \"description\": \"Retrieves deep technical engineering specifications using a spec_id obtained from the fleet list.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"spec_id\": {\n          \"type\": \"string\",\n          \"description\": \"Technical specification identifier (e.g., 'TECH-C17-ST').\"\n        }\n      },\n      \"required\": [\n        \"spec_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_locomotive_by_id\",\n    \"description\": \"Fetches historical details for a specific locomotive class using its unique Queensland Rail class ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"class_id\": {\n          \"type\": \"string\",\n          \"description\": \"The QR class identifier (e.g., 'QR-C17').\"\n        }\n      },\n      \"required\": [\n        \"class_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"query_railway_lines\",\n    \"description\": \"Returns a list of major historical Queensland railway lines and their geographical features.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {},\n      \"required\": []\n    }\n  }\n]\n\nUser query:\nI need to know the engine type and power output for the QR-DEL1200 locomotive class."
+        },
+        {
+          "role": "assistant",
+          "content": "[get_locomotive_by_id(class_id=\"QR-DEL1200\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'class_id': 'QR-DEL1200', 'name': '1200 Class', 'propulsion': 'Diesel-Electric', 'manufacturer': 'English Electric', 'first_year': 1953, 'spec_id': 'TECH-1200-DE', 'status': 'Preserved'}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_engineering_details(spec_id=\"TECH-1200-DE\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"list_locomotive_fleet\",\n    \"description\": \"Returns a comprehensive list of all historical Queensland locomotive classes with high-level data.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {},\n      \"required\": []\n    }\n  },\n  {\n    \"name\": \"get_engineering_details\",\n    \"description\": \"Retrieves deep technical engineering specifications using a spec_id obtained from the fleet list.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"spec_id\": {\n          \"type\": \"string\",\n          \"description\": \"Technical specification identifier (e.g., 'TECH-C17-ST').\"\n        }\n      },\n      \"required\": [\n        \"spec_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_locomotive_by_id\",\n    \"description\": \"Fetches historical details for a specific locomotive class using its unique Queensland Rail class ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"class_id\": {\n          \"type\": \"string\",\n          \"description\": \"The QR class identifier (e.g., 'QR-C17').\"\n        }\n      },\n      \"required\": [\n        \"class_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"query_railway_lines\",\n    \"description\": \"Returns a list of major historical Queensland railway lines and their geographical features.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {},\n      \"required\": []\n    }\n  }\n]\n\nUser query:\nI need to know the engine type and power output for the QR-DEL1200 locomotive class.",
+          "action": "[get_locomotive_by_id(class_id=\"QR-DEL1200\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'class_id': 'QR-DEL1200', 'name': '1200 Class', 'propulsion': 'Diesel-Electric', 'manufacturer': 'English Electric', 'first_year': 1953, 'spec_id': 'TECH-1200-DE', 'status': 'Preserved'}",
+          "info": {
+            "agent_action": "[get_locomotive_by_id(class_id=\"QR-DEL1200\")]",
+            "tool_output": {
+              "tool_name": "get_locomotive_by_id",
+              "result": "{'class_id': 'QR-DEL1200', 'name': '1200 Class', 'propulsion': 'Diesel-Electric', 'manufacturer': 'English Electric', 'first_year': 1953, 'spec_id': 'TECH-1200-DE', 'status': 'Preserved'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_locomotive_by_id",
+                "args": {
+                  "class_id": "QR-DEL1200"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-1200-DE"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_locomotive_by_id",
+                "arguments": {
+                  "class_id": "QR-DEL1200"
+                },
+                "response": "{'class_id': 'QR-DEL1200', 'name': '1200 Class', 'propulsion': 'Diesel-Electric', 'manufacturer': 'English Electric', 'first_year': 1953, 'spec_id': 'TECH-1200-DE', 'status': 'Preserved'}"
+              },
+              {
+                "tool_name": "get_engineering_details",
+                "arguments": {
+                  "spec_id": "TECH-1200-DE"
+                },
+                "response": "{'spec_id': 'TECH-1200-DE', 'gauge': '1067mm', 'power_output_hp': 1290, 'engine_type': 'EE 12SVT', 'wheel_arrangement': 'Co-Co'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 4
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'class_id': 'QR-DEL1200', 'name': '1200 Class', 'propulsion': 'Diesel-Electric', 'manufacturer': 'English Electric', 'first_year': 1953, 'spec_id': 'TECH-1200-DE', 'status': 'Preserved'}",
+          "action": "[get_engineering_details(spec_id=\"TECH-1200-DE\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_engineering_details(spec_id=\"TECH-1200-DE\")]",
+            "tool_output": {
+              "tool_name": "get_engineering_details",
+              "result": "{'spec_id': 'TECH-1200-DE', 'gauge': '1067mm', 'power_output_hp': 1290, 'engine_type': 'EE 12SVT', 'wheel_arrangement': 'Co-Co'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_locomotive_by_id",
+                "args": {
+                  "class_id": "QR-DEL1200"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_engineering_details",
+                "args": {
+                  "spec_id": "TECH-1200-DE"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_locomotive_by_id",
+                "arguments": {
+                  "class_id": "QR-DEL1200"
+                },
+                "response": "{'class_id': 'QR-DEL1200', 'name': '1200 Class', 'propulsion': 'Diesel-Electric', 'manufacturer': 'English Electric', 'first_year': 1953, 'spec_id': 'TECH-1200-DE', 'status': 'Preserved'}"
+              },
+              {
+                "tool_name": "get_engineering_details",
+                "arguments": {
+                  "spec_id": "TECH-1200-DE"
+                },
+                "response": "{'spec_id': 'TECH-1200-DE', 'gauge': '1067mm', 'power_output_hp': 1290, 'engine_type': 'EE 12SVT', 'wheel_arrangement': 'Co-Co'}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 4
+          }
+        }
+      ],
+      "error": null
+    }
+  ]
+}

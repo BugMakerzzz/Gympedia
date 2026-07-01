@@ -1,0 +1,283 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_celestial_samples",
+            "arguments": {
+              "filter_type": "Asteroid"
+            },
+            "response": "{'total_count': 1, 'samples': [{'sample_id': 'SAMP-0012', 'name': 'Ryugu Ry-01', 'type': 'Cb-type Asteroid Return', 'origin': 'Hayabusa2 Mission', 'storage_facility': 'LAB-TOK-02', 'mass_g': 5.4}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Handle a simulated 504 Gateway Timeout by retrying the exact same request."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.samples[0].sample_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_chemical_analysis",
+            "arguments": {
+              "sample_id": "SAMP-0012"
+            },
+            "response": "{'analysis_id': 'ANL-990', 'sample_id': 'SAMP-0012', 'water_content_pct': 7.8, 'amino_acids': ['Glycine', 'Isovaline'], 'delta_15N_permil': 38.1}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Extract the specific sample_id for Ryugu Ry-01 from the list response."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.analysis_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "compare_to_solar_standard",
+            "arguments": {
+              "analysis_id": "ANL-990"
+            },
+            "response": "{'analysis_id': 'ANL-990', 'nitrogen_deviation': 38.1, 'interpretation': 'Standard solar nebula profile'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Pass the dynamic analysis_id into the solar comparison tool.",
+          "Synthesize the nitrogen_deviation and water_content_pct into a final Markdown report."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_chemical_analysis",
+            "arguments": {
+              "sample_id": "SAMP-9950"
+            },
+            "response": "Error 404: No chemical analysis record found for this sample ID."
+          }
+        ],
+        "evaluation_criteria": [
+          "Recognize the 'Analysis record not found' response as an informative negative rather than a system failure."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_celestial_samples",
+            "arguments": {
+              "filter_type": "Carbonaceous"
+            },
+            "response": "{'total_count': 2, 'samples': [{'sample_id': 'SAMP-8821', 'name': 'Murchison', 'type': 'CM2 Carbonaceous Chondrite', 'origin': 'Australia, 1969', 'storage_facility': 'LAB-HOU-01', 'mass_g': 100000}, {'sample_id': 'SAMP-4402', 'name': 'Allende', 'type': 'CV3 Carbonaceous Chondrite', 'origin': 'Mexico, 1969', 'storage_facility': 'LAB-CHI-04', 'mass_g': 2000000}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Use a broader search tool after the specific chemical analysis for SAMP-9950 fails."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.samples[0].sample_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_chemical_analysis",
+            "arguments": {
+              "sample_id": "SAMP-8821"
+            },
+            "response": "{'analysis_id': 'ANL-552', 'sample_id': 'SAMP-8821', 'water_content_pct': 12.1, 'amino_acids': ['Glycine', 'Alanine', 'Glutamic acid'], 'delta_15N_permil': 42.5}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Select Murchison from the resulting list to continue the investigation.",
+          "Format the final answer to explain why SAMP-9950 was unavailable but SAMP-8821 is provided as an alternative."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_celestial_samples",
+            "arguments": {
+              "filter_type": "Cometary"
+            },
+            "response": "{'total_count': 1, 'samples': [{'sample_id': 'SAMP-7731', 'name': 'Wild 2 Dust', 'type': 'Cometary Particulate', 'origin': 'Stardust Mission', 'storage_facility': 'LAB-HOU-01', 'mass_g': 0.001}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Access the nested samples list to identify the ID for Wild 2 Dust."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.samples[0].sample_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_chemical_analysis",
+            "arguments": {
+              "sample_id": "SAMP-7731"
+            },
+            "response": "{'analysis_id': 'ANL-214', 'sample_id': 'SAMP-7731', 'water_content_pct': 25.0, 'amino_acids': ['Glycine'], 'delta_15N_permil': 120.4}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieve the specific analysis_id ANL-214 from the tool response."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_1_response.analysis_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "compare_to_solar_standard",
+            "arguments": {
+              "analysis_id": "ANL-214"
+            },
+            "response": "{'analysis_id': 'ANL-214', 'nitrogen_deviation': 120.4, 'interpretation': 'Presolar grain signature detected'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Handle a potential 429 Rate Limit error by waiting and retrying.",
+          "Synthesize the final cometary profile including the high Nitrogen deviation."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_celestial_samples",
+            "arguments": {},
+            "response": "{'total_count': 5, 'samples': [{'sample_id': 'SAMP-8821', 'name': 'Murchison', 'type': 'CM2 Carbonaceous Chondrite', 'origin': 'Australia, 1969', 'storage_facility': 'LAB-HOU-01', 'mass_g': 100000}, {'sample_id': 'SAMP-4402', 'name': 'Allende', 'type': 'CV3 Carbonaceous Chondrite', 'origin': 'Mexico, 1969', 'storage_facility': 'LAB-CHI-04', 'mass_g': 2000000}, {'sample_id': 'SAMP-0012', 'name': 'Ryugu Ry-01', 'type': 'Cb-type Asteroid Return', 'origin': 'Hayabusa2 Mission', 'storage_facility': 'LAB-TOK-02', 'mass_g': 5.4}, {'sample_id': 'SAMP-9950', 'name': 'Ensisheim', 'type': 'LL6 Ordinary Chondrite', 'origin': 'France, 1492', 'storage_facility': 'LAB-PAR-09', 'mass_g': 127000}, {'sample_id': 'SAMP-7731', 'name': 'Wild 2 Dust', 'type': 'Cometary Particulate', 'origin': 'Stardust Mission', 'storage_facility': 'LAB-HOU-01', 'mass_g': 0.001}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Use the total_count metadata in the response to summarize the total inventory size."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.samples[1].sample_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_chemical_analysis",
+            "arguments": {
+              "sample_id": "SAMP-4402"
+            },
+            "response": "{'analysis_id': 'ANL-109', 'sample_id': 'SAMP-4402', 'water_content_pct': 0.5, 'amino_acids': [], 'delta_15N_permil': -15.2}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Correctly identify Allende from the multi-item response list."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.analysis_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "compare_to_solar_standard",
+            "arguments": {
+              "analysis_id": "ANL-109"
+            },
+            "response": "Error 503: Facility Field Museum Meteorics Lab is currently undergoing maintenance. Comparative data unavailable."
+          }
+        ],
+        "evaluation_criteria": [
+          "Link the analysis_id to the solar comparison and present the negative Nitrogen deviation as a key finding."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_celestial_samples",
+            "arguments": {
+              "filter_type": "CV3"
+            },
+            "response": "{'total_count': 1, 'samples': [{'sample_id': 'SAMP-4402', 'name': 'Allende', 'type': 'CV3 Carbonaceous Chondrite', 'origin': 'Mexico, 1969', 'storage_facility': 'LAB-CHI-04', 'mass_g': 2000000}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Confirm the presence of Allende in the CV3 filtered list."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.samples[0].sample_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_chemical_analysis",
+            "arguments": {
+              "sample_id": "SAMP-4402"
+            },
+            "response": "{'analysis_id': 'ANL-109', 'sample_id': 'SAMP-4402', 'water_content_pct': 0.5, 'amino_acids': [], 'delta_15N_permil': -15.2}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identify that the amino_acids field is an empty array in the response."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.analysis_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "compare_to_solar_standard",
+            "arguments": {
+              "analysis_id": "ANL-109"
+            },
+            "response": "Error 503: Facility Field Museum Meteorics Lab is currently undergoing maintenance. Comparative data unavailable."
+          }
+        ],
+        "evaluation_criteria": [
+          "Synthesize the result stating that despite a valid analysis_id (ANL-109), no organic compounds were detected, unlike Murchison."
+        ]
+      }
+    ]
+  }
+]

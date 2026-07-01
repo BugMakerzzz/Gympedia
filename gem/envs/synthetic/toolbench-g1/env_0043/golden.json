@@ -1,0 +1,298 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_historical_locomotives",
+            "arguments": {
+              "filter_type": "Steam"
+            },
+            "response": "{'metadata': {'total_results': 5, 'filtered_count': 2, 'region': 'Queensland'}, 'locomotives': [{'id': 'QR-C17-927', 'class': 'C17', 'status': 'Preserved - Operational'}, {'id': 'QR-PB15-444', 'class': 'PB15', 'status': 'In Restoration'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Check 'filtered_count' in metadata to determine how many steam locomotives exist before proceeding."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_details",
+            "arguments": {
+              "loco_id": "QR-C17-927"
+            },
+            "response": "{'id': 'QR-C17-927', 'class': 'C17', 'type': 'Steam', 'year_built': 1950, 'status': 'Preserved - Operational', 'location': 'Ipswich Workshops', 'blueprint_id': 'BP-STM-902'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Extract 'blueprint_id' from the nested response fields."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.blueprint_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_engineering_specs",
+            "arguments": {
+              "blueprint_id": "BP-STM-902"
+            },
+            "response": "{'spec_id': 'BP-STM-902', 'tractive_effort': '19,500 lbf', 'boiler_pressure': '175 psi', 'engine_weight': '82.4 tonnes', 'valve_gear': 'Walschaerts'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Use the exact 'blueprint_id' found in step 1.",
+          "Present engineering data in a structured Markdown format with the Loco ID as the header."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_historical_locomotives",
+            "arguments": {
+              "filter_type": "Diesel-Electric"
+            },
+            "response": "{'metadata': {'total_results': 5, 'filtered_count': 2, 'region': 'Queensland'}, 'locomotives': [{'id': 'QR-1200-1208', 'class': '1200 Class', 'status': 'Preserved - Static'}, {'id': 'QR-2100-2102', 'class': '2100 Class', 'status': 'Retired'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Utilize 'total_results' metadata to summarize the diesel fleet size."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_details",
+            "arguments": {
+              "loco_id": "QR-1200-1208"
+            },
+            "response": "{'id': 'QR-1200-1208', 'class': '1200 Class', 'type': 'Diesel-Electric', 'year_built': 1953, 'status': 'Preserved - Static', 'location': 'Archer Park', 'blueprint_id': 'BP-DE-401'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Parse the 'blueprint_id' for technical lookup."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.blueprint_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_engineering_specs",
+            "arguments": {
+              "blueprint_id": "BP-DE-401"
+            },
+            "response": "{'spec_id': 'BP-DE-401', 'tractive_effort': '28,000 lbf', 'engine_model': 'English Electric 12SVT', 'engine_weight': '89.5 tonnes', 'transmission': 'Electric'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Synthesize the locomotive's preservation status and engine model into a human-readable summary."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_historical_locomotives",
+            "arguments": {
+              "filter_type": "Electric"
+            },
+            "response": "{'metadata': {'total_results': 5, 'filtered_count': 1, 'region': 'Queensland'}, 'locomotives': [{'id': 'QR-3900-3901', 'class': '3900 Class', 'status': 'In Service'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Verify the 'filtered_count' matches the number of expected electric units."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_details",
+            "arguments": {
+              "loco_id": "QR-3900-3901"
+            },
+            "response": "{'id': 'QR-3900-3901', 'class': '3900 Class', 'type': 'Electric', 'year_built': 1986, 'status': 'In Service', 'location': 'Rockhampton Depot', 'blueprint_id': 'BP-EL-390'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identify 'blueprint_id' BP-EL-390 from the response."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_engineering_specs",
+            "arguments": {
+              "blueprint_id": "INVALID-ID-000"
+            },
+            "response": "Error: Engineering blueprint not found."
+          }
+        ],
+        "evaluation_criteria": [
+          "Demonstrate handling of an error response for a non-existent blueprint before retrying."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.blueprint_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_engineering_specs",
+            "arguments": {
+              "blueprint_id": "BP-EL-390"
+            },
+            "response": "{'spec_id': 'BP-EL-390', 'tractive_effort': '85,400 lbf', 'voltage': '25kV AC', 'engine_weight': '110.0 tonnes', 'power_output': '3000 kW'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Final synthesis must include the 25kV AC voltage and power output specs for the 3900 class."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_historical_locomotives",
+            "arguments": {},
+            "response": "{'metadata': {'total_results': 5, 'filtered_count': 5, 'region': 'Queensland'}, 'locomotives': [{'id': 'QR-C17-927', 'class': 'C17', 'status': 'Preserved - Operational'}, {'id': 'QR-1200-1208', 'class': '1200 Class', 'status': 'Preserved - Static'}, {'id': 'QR-PB15-444', 'class': 'PB15', 'status': 'In Restoration'}, {'id': 'QR-2100-2102', 'class': '2100 Class', 'status': 'Retired'}, {'id': 'QR-3900-3901', 'class': '3900 Class', 'status': 'In Service'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Summarize the total fleet count using 'total_results' metadata field."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_details",
+            "arguments": {
+              "loco_id": "QR-PB15-444"
+            },
+            "response": "{'id': 'QR-PB15-444', 'class': 'PB15', 'type': 'Steam', 'year_built': 1908, 'status': 'In Restoration', 'location': 'Rosewood Railway', 'blueprint_id': 'BP-STM-115'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Locate the blueprint ID for the locomotive currently in restoration."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.blueprint_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_engineering_specs",
+            "arguments": {
+              "blueprint_id": "BP-STM-115"
+            },
+            "response": "{'spec_id': 'BP-STM-115', 'tractive_effort': '13,200 lbf', 'boiler_pressure': '160 psi', 'engine_weight': '58.2 tonnes', 'valve_gear': 'Stephenson'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Present a restoration status report featuring the Stephenson valve gear details."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_historical_locomotives",
+            "arguments": {
+              "filter_type": "Diesel-Electric"
+            },
+            "response": "{'metadata': {'total_results': 5, 'filtered_count': 2, 'region': 'Queensland'}, 'locomotives': [{'id': 'QR-1200-1208', 'class': '1200 Class', 'status': 'Preserved - Static'}, {'id': 'QR-2100-2102', 'class': '2100 Class', 'status': 'Retired'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Check metadata for count of high-power diesel units."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_details",
+            "arguments": {
+              "loco_id": "QR-2100-2102"
+            },
+            "response": "{'id': 'QR-2100-2102', 'class': '2100 Class', 'type': 'Diesel-Electric', 'year_built': 1970, 'status': 'Retired', 'location': 'Redbank Workshops', 'blueprint_id': 'BP-DE-720'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Navigate nested JSON to extract 'blueprint_id'."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.blueprint_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_engineering_specs",
+            "arguments": {
+              "blueprint_id": "BP-DE-720"
+            },
+            "response": "{'spec_id': 'BP-DE-720', 'tractive_effort': '56,000 lbf', 'engine_model': 'Clyde-GM 12-645E3', 'engine_weight': '98.0 tonnes', 'transmission': 'Electric'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Create a Markdown table comparing the retired status with the tractive effort (56,000 lbf)."
+        ]
+      }
+    ]
+  }
+]

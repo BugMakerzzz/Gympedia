@@ -1,0 +1,29 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "What are the names of the tables in the order management system?",
+    "step_path": [
+      "Discover database tables",
+      "Inspect table schemas",
+      "Formulate query logic"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "Can you provide the schema details for the customers table?",
+    "step_path": [
+      "Discover database tables",
+      "Inspect table schemas",
+      "Formulate query logic"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "What is the schema for the orders table, and can you list all shipped orders along with their details?",
+    "step_path": [
+      "Discover database tables",
+      "Inspect table schemas",
+      "Formulate query logic"
+    ]
+  }
+]

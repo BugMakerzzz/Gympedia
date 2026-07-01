@@ -1,0 +1,230 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_device_specs",
+            "arguments": {
+              "device_id": "DEV-HVAC-99"
+            },
+            "response": "{'id': 'DEV-HVAC-99', 'name': 'Central Air Conditioner', 'category': 'Climate Control', 'rating_watts': 3500, 'avg_daily_hours': 8, 'efficiency_rating': 'SEER 14', 'last_service_date': '2023-05-12'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieved technical specifications for the HVAC unit to enable entity-centric organization."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_utility_plans",
+            "arguments": {},
+            "response": "{'available_plans': [{'id': 'PLAN-STD-01', 'provider': 'City Grid & Electric', 'plan_name': 'Standard Flat Rate', 'rate_per_kwh': 0.14, 'peak_hours': 'N/A'}, {'id': 'PLAN-TOU-02', 'provider': 'City Grid & Electric', 'plan_name': 'Time-of-Use Peak', 'rate_per_kwh': 0.32, 'peak_hours': '16:00-21:00'}, {'id': 'PLAN-ECO-03', 'provider': 'Green Energy Coop', 'plan_name': 'Eco-Saver Night', 'rate_per_kwh': 0.09, 'peak_hours': '00:00-06:00'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Obtained all available utility plans to facilitate human-readable mapping of pricing options."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "calculate_operating_cost",
+            "arguments": {
+              "device_id": "DEV-HVAC-99",
+              "plan_id": "PLAN-STD-01"
+            },
+            "response": "{'device_name': 'Central Air Conditioner', 'plan_name': 'Standard Flat Rate', 'monthly_kwh': 840.0, 'estimated_monthly_cost': 117.6, 'currency': 'USD'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Calculated operating cost using the exact device ID retrieved in step 0 and a plan ID from step 1."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_utility_plans",
+            "arguments": {},
+            "response": "{'available_plans': [{'id': 'PLAN-STD-01', 'provider': 'City Grid & Electric', 'plan_name': 'Standard Flat Rate', 'rate_per_kwh': 0.14, 'peak_hours': 'N/A'}, {'id': 'PLAN-TOU-02', 'provider': 'City Grid & Electric', 'plan_name': 'Time-of-Use Peak', 'rate_per_kwh': 0.32, 'peak_hours': '16:00-21:00'}, {'id': 'PLAN-ECO-03', 'provider': 'Green Energy Coop', 'plan_name': 'Eco-Saver Night', 'rate_per_kwh': 0.09, 'peak_hours': '00:00-06:00'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieved the list of utility plans as the primary data source for cost analysis."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.available_plans[2].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "calculate_operating_cost",
+            "arguments": {
+              "device_id": "DEV-EVC-55",
+              "plan_id": "PLAN-ECO-03"
+            },
+            "response": "{'device_name': 'Level 2 EV Charger', 'plan_name': 'Eco-Saver Night', 'monthly_kwh': 684.0, 'estimated_monthly_cost': 61.56, 'currency': 'USD'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Demonstrated data-driven verification by using the specific Eco-Saver Night plan ID found in the previous response."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_device_specs",
+            "arguments": {
+              "device_id": "DEV-WTR-44"
+            },
+            "response": "{'id': 'DEV-WTR-44', 'name': 'Electric Tankless Water Heater', 'category': 'Plumbing', 'rating_watts': 18000, 'avg_daily_hours': 0.5, 'efficiency_rating': '0.98 Energy Factor', 'last_service_date': '2022-11-30'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Accessed specific water heater technical data to provide a structured narrative for high-consumption devices."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "calculate_operating_cost",
+            "arguments": {
+              "device_id": "DEV-WTR-44",
+              "plan_id": "PLAN-STD-01"
+            },
+            "response": "{'device_name': 'Electric Tankless Water Heater', 'plan_name': 'Standard Flat Rate', 'monthly_kwh': 270.0, 'estimated_monthly_cost': 37.8, 'currency': 'USD'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Linked cost calculation directly to the confirmed device ID from step 0 to ensure precision in the final report."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_device_specs",
+            "arguments": {
+              "device_id": "DEV-REF-22"
+            },
+            "response": "{'id': 'DEV-REF-22', 'name': 'Smart French Door Refrigerator', 'category': 'Kitchen', 'rating_watts': 180, 'avg_daily_hours': 24, 'efficiency_rating': 'Energy Star Certified', 'last_service_date': '2024-01-10'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Gathered refrigerator specs for detailed appliance grouping in the presentation."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_utility_plans",
+            "arguments": {},
+            "response": "{'available_plans': [{'id': 'PLAN-STD-01', 'provider': 'City Grid & Electric', 'plan_name': 'Standard Flat Rate', 'rate_per_kwh': 0.14, 'peak_hours': 'N/A'}, {'id': 'PLAN-TOU-02', 'provider': 'City Grid & Electric', 'plan_name': 'Time-of-Use Peak', 'rate_per_kwh': 0.32, 'peak_hours': '16:00-21:00'}, {'id': 'PLAN-ECO-03', 'provider': 'Green Energy Coop', 'plan_name': 'Eco-Saver Night', 'rate_per_kwh': 0.09, 'peak_hours': '00:00-06:00'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Verified utility plan availability before proceeding to cost estimation."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.available_plans[1].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "calculate_operating_cost",
+            "arguments": {
+              "device_id": "DEV-REF-22",
+              "plan_id": "PLAN-TOU-02"
+            },
+            "response": "{'device_name': 'Smart French Door Refrigerator', 'plan_name': 'Time-of-Use Peak', 'monthly_kwh': 129.6, 'estimated_monthly_cost': 41.47, 'currency': 'USD'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Synthesized data by applying the Time-of-Use plan ID retrieved in step 1 to the refrigerator ID from step 0."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_device_specs",
+            "arguments": {
+              "device_id": "DEV-SOL-10"
+            },
+            "response": "{'id': 'DEV-SOL-10', 'name': 'Hybrid Solar Inverter', 'category': 'Generation', 'rating_watts': -5000, 'avg_daily_hours': 5, 'efficiency_rating': 'CEC 97%', 'last_service_date': '2023-08-20'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identified generation-category specs to provide a knowledge pivot on energy offset versus consumption."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "calculate_operating_cost",
+            "arguments": {
+              "device_id": "DEV-SOL-10",
+              "plan_id": "PLAN-STD-01"
+            },
+            "response": "{'device_name': 'Hybrid Solar Inverter', 'plan_name': 'Standard Flat Rate', 'monthly_kwh': 750.0, 'estimated_monthly_cost': 105.0, 'currency': 'USD'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Utilized the confirmed inverter ID from step 0 to calculate the monthly financial impact of solar generation."
+        ]
+      }
+    ]
+  }
+]

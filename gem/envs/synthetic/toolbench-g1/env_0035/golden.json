@@ -1,0 +1,265 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_meteorites",
+            "arguments": {
+              "classification": "CM2 Carbonaceous Chondrite"
+            },
+            "response": "{'total_results': 1, 'items': [{'id': 'MET-1969-MUR', 'name': 'Murchison', 'classification': 'CM2 Carbonaceous Chondrite', 'discovery_year': 1969, 'location': 'Victoria, Australia', 'parent_body_id': 'PB-C-01'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The tool call uses the specific classification from the initial state."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.items[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_sample_analysis",
+            "arguments": {
+              "sample_id": "MET-1969-MUR"
+            },
+            "response": "{'sample_id': 'MET-1969-MUR', 'd_h_ratio': '150x10^-6', 'amino_acid_concentration': 'High', 'major_isotopes': ['O-17', 'O-18'], 'status': 'Verified', 'parent_body_id': 'PB-C-01'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The sample_id must match the ID of the Murchison meteorite found in step 0."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_2_response.parent_body_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_parent_body_profile",
+            "arguments": {
+              "body_id": "PB-C-01"
+            },
+            "response": "{'id': 'PB-C-01', 'name': '7-Ceres (Analogue)', 'type': 'C-type Asteroid', 'region': 'Outer Main Belt', 'composition_summary': 'Volatile-rich, presence of phyllosilicates.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The body_id is retrieved from the successful analysis response in step 2."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_meteorites",
+            "arguments": {
+              "classification": "CV3 Carbonaceous Chondrite"
+            },
+            "response": "{'total_results': 1, 'items': [{'id': 'MET-1969-ALL', 'name': 'Allende', 'classification': 'CV3 Carbonaceous Chondrite', 'discovery_year': 1969, 'location': 'Chihuahua, Mexico', 'parent_body_id': 'PB-C-02'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identifies Allende correctly based on classification search."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.items[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_sample_analysis",
+            "arguments": {
+              "sample_id": "MET-1969-ALL"
+            },
+            "response": "{'sample_id': 'MET-1969-ALL', 'd_h_ratio': '140x10^-6', 'amino_acid_concentration': 'Low', 'major_isotopes': ['O-16 (Enriched)', 'Al-26'], 'status': 'Verified', 'parent_body_id': 'PB-C-02'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Uses the ID returned from the search result to request analysis."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_1_response.parent_body_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_parent_body_profile",
+            "arguments": {
+              "body_id": "PB-C-02"
+            },
+            "response": "{'id': 'PB-C-02', 'name': '4-Vesta (Analogue)', 'type': 'V-type Asteroid', 'region': 'Inner Main Belt', 'composition_summary': 'Differentiated body with basaltic crust.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent encounters a 429 Rate Limit error and must retry the call after a simulated wait."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_meteorites",
+            "arguments": {
+              "classification": "Martian (Nakhlite)"
+            },
+            "response": "{'total_results': 1, 'items': [{'id': 'MET-1911-NAK', 'name': 'Nakhla', 'classification': 'Martian (Nakhlite)', 'discovery_year': 1911, 'location': 'Al Buhayrah, Egypt', 'parent_body_id': 'PB-MARS-01'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Decomposes the request to find the specific Martian sample 'Nakhla'."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.items[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_sample_analysis",
+            "arguments": {
+              "sample_id": "MET-1911-NAK"
+            },
+            "response": "Information: No analysis record found for MET-1911-NAK."
+          }
+        ],
+        "evaluation_criteria": [
+          "Attempts to find analysis for the Martian sample."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.items[0].parent_body_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_parent_body_profile",
+            "arguments": {
+              "body_id": "PB-MARS-01"
+            },
+            "response": "{'id': 'PB-MARS-01', 'name': 'Mars', 'type': 'Planet', 'region': 'Inner Solar System', 'composition_summary': 'Volcanic origin, heavy atmospheric interaction.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Correctly handles the 'Not Found' error for Nakhla's analysis and pivots to the parent body profile."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_meteorites",
+            "arguments": {
+              "classification": "LL5 Ordinary Chondrite"
+            },
+            "response": "{'total_results': 1, 'items': [{'id': 'MET-2013-CHL', 'name': 'Chelyabinsk', 'classification': 'LL5 Ordinary Chondrite', 'discovery_year': 2013, 'location': 'Chelyabinsk, Russia', 'parent_body_id': 'PB-S-05'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Initiates search for the Chelyabinsk classification."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_1_response.items[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_sample_analysis",
+            "arguments": {
+              "sample_id": "MET-2013-CHL"
+            },
+            "response": "Error 504: Analysis Database Timeout. Please retry."
+          }
+        ],
+        "evaluation_criteria": [
+          "Parses the search results to find the specific ID for the analysis call."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_meteorites",
+            "arguments": {
+              "classification": "CI1 Carbonaceous Chondrite"
+            },
+            "response": "{'total_results': 1, 'items': [{'id': 'MET-1864-ORG', 'name': 'Orgueil', 'classification': 'CI1 Carbonaceous Chondrite', 'discovery_year': 1864, 'location': 'Occitanie, France', 'parent_body_id': 'PB-C-01'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Search for Orgueil's classification."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.items[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_sample_analysis",
+            "arguments": {
+              "sample_id": "MET-1864-ORG"
+            },
+            "response": "{'sample_id': 'MET-1864-ORG', 'd_h_ratio': '160x10^-6', 'amino_acid_concentration': 'Very High', 'major_isotopes': ['O-17', 'O-18'], 'status': 'Verified', 'parent_body_id': 'PB-C-01'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieves isotopic data for Orgueil."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_1_response.parent_body_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_parent_body_profile",
+            "arguments": {
+              "body_id": "PB-C-01"
+            },
+            "response": "{'id': 'PB-C-01', 'name': '7-Ceres (Analogue)', 'type': 'C-type Asteroid', 'region': 'Outer Main Belt', 'composition_summary': 'Volatile-rich, presence of phyllosilicates.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "First attempt at parent body profile results in a 503 error; requires retry."
+        ]
+      }
+    ]
+  }
+]

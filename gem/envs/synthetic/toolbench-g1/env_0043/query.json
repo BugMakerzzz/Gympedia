@@ -1,0 +1,42 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "I'm researching historical steam locomotives in Queensland. Can you get me the technical specifications for the QR-C17-927?",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "Could you look up the engineering specs for the historical diesel-electric locomotive QR-1200-1208? I know it's one of the preserved units in the region.",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "What are the engineering specifications, specifically the power output and weight, for the Queensland electric locomotive QR-3900-3901?",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "I am looking for technical details on the QR-PB15-444. Can you search the historical locomotive database and provide its engineering specs?",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 4,
+    "instruction": "Can you find the engineering specifications for the retired diesel-electric locomotive QR-2100-2102?",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  }
+]

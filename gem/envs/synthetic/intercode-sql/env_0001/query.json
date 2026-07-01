@@ -1,0 +1,29 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "What tables exist in the library management system and are foreign keys enabled, along with a list of books and their authors?",
+    "step_path": [
+      "Discover database tables",
+      "Map relational links",
+      "Execute data retrieval"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "Can you provide the count of books for each author and details about the books written by a specific author?",
+    "step_path": [
+      "Discover database tables",
+      "Map relational links",
+      "Execute data retrieval"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "What loans have been issued to members along with the titles of books borrowed by a specific member?",
+    "step_path": [
+      "Discover database tables",
+      "Map relational links",
+      "Execute data retrieval"
+    ]
+  }
+]

@@ -1,0 +1,265 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_locomotives",
+            "arguments": {
+              "propulsion_type": "Steam"
+            },
+            "response": "{'total_results': 1, 'items': [{'id': 'QR-PB15-732', 'class': 'PB15', 'name': 'The Yankee', 'year_built': 1926, 'propulsion': 'Steam', 'status': 'Operational', 'current_depot_id': 'DEP-IW-01'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Observe 'total_results' in the response to confirm the count of steam locomotives."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.items[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_technical_specs",
+            "arguments": {
+              "locomotive_id": "QR-PB15-732"
+            },
+            "response": "Error: name 'get_locomotive_technical_specs' is not defined"
+          }
+        ],
+        "evaluation_criteria": [
+          "Handle a simulated 504 Gateway Timeout on the first attempt with an immediate retry of the same call."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.current_depot_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_depot_details",
+            "arguments": {
+              "depot_id": "DEP-IW-01"
+            },
+            "response": "{'id': 'DEP-IW-01', 'name': 'Ipswich Workshops', 'specialization': 'Heritage Steam Restoration', 'capacity': 12, 'service_status': 'Active'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Synthesize the locomotive's status and its current depot's specialization ('Heritage Steam Restoration') into a final report."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_technical_specs",
+            "arguments": {
+              "locomotive_id": "QR-9999-INVALID"
+            },
+            "response": "Informative: Locomotive with ID QR-9999-INVALID was not found in the historical registry."
+          }
+        ],
+        "evaluation_criteria": [
+          "Treat the 'Locomotive Not Found' error as an informative negative and proceed to search for the correct ID provided in initial_state."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_technical_specs",
+            "arguments": {
+              "locomotive_id": "QR-1200-1201"
+            },
+            "response": "{'id': 'QR-1200-1201', 'class': '1200 Class', 'name': 'Tiaro', 'year_built': 1953, 'propulsion': 'Diesel-Electric', 'status': 'Under Restoration', 'current_depot_id': 'DEP-RB-02'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Extract 'current_depot_id' and 'year_built' from the nested response object."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.current_depot_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_depot_details",
+            "arguments": {
+              "depot_id": "DEP-RB-02"
+            },
+            "response": "{'id': 'DEP-RB-02', 'name': 'Redbank Railway Workshops', 'specialization': 'Diesel Component Overhaul', 'capacity': 25, 'service_status': 'Maintenance Shutdown'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identify that the depot is under 'Maintenance Shutdown' and report this as a constraint for the restoration of QR-1200-1201."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_locomotives",
+            "arguments": {
+              "propulsion_type": "Electric"
+            },
+            "response": "{'total_results': 1, 'items': [{'id': 'QR-3800-3801', 'class': '3800 Class', 'name': 'Siemens Electric', 'year_built': 2008, 'propulsion': 'Electric', 'status': 'Operational', 'current_depot_id': 'DEP-TV-04'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Utilize the 'total_results' metadata field to state the size of the electric fleet without counting individual items."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.items[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_technical_specs",
+            "arguments": {
+              "locomotive_id": "QR-3800-3801"
+            },
+            "response": "{'id': 'QR-3800-3801', 'class': '3800 Class', 'name': 'Siemens Electric', 'year_built': 2008, 'propulsion': 'Electric', 'status': 'Operational', 'current_depot_id': 'DEP-TV-04'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Extract the depot ID for the electric unit."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.current_depot_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_depot_details",
+            "arguments": {
+              "depot_id": "DEP-TV-04"
+            },
+            "response": "Error 503: The depot management system for Townsville is currently down for migration."
+          }
+        ],
+        "evaluation_criteria": [
+          "Recognize 'Service Unavailable' as a persistent failure for this depot and pivot to summarizing locomotive specs while noting the depot status limitation."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_technical_specs",
+            "arguments": {
+              "locomotive_id": "QR-2100-2104A"
+            },
+            "response": "{'id': 'QR-2100-2104A', 'class': '2100 Class', 'name': 'Clyde-GM', 'year_built': 1970, 'propulsion': 'Diesel-Electric', 'status': 'Retired', 'current_depot_id': 'DEP-RK-03'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Parse the year of manufacture and depot ID from the technical specifications response."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.current_depot_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_depot_details",
+            "arguments": {
+              "depot_id": "DEP-RK-03"
+            },
+            "response": "{'id': 'DEP-RK-03', 'name': 'Rockhampton Depot', 'specialization': 'Heavy Freight Maintenance', 'capacity': 15, 'service_status': 'Active'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Confirm the 'Active' status of Rockhampton Depot before proceeding with synthesis."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_locomotives",
+            "arguments": {
+              "propulsion_type": "Diesel-Electric"
+            },
+            "response": "{'total_results': 3, 'items': [{'id': 'QR-1200-1201', 'class': '1200 Class', 'name': 'Tiaro', 'year_built': 1953, 'propulsion': 'Diesel-Electric', 'status': 'Under Restoration', 'current_depot_id': 'DEP-RB-02'}, {'id': 'QR-2100-2104A', 'class': '2100 Class', 'name': 'Clyde-GM', 'year_built': 1970, 'propulsion': 'Diesel-Electric', 'status': 'Retired', 'current_depot_id': 'DEP-RK-03'}, {'id': 'QR-1170-1172', 'class': '1170 Class', 'name': 'Paw-Paw', 'year_built': 1956, 'propulsion': 'Diesel-Electric', 'status': 'Museum Display', 'current_depot_id': 'DEP-IW-01'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Consolidate the specs of the retired QR-2100 with the overall diesel-electric fleet statistics in a structured table."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_technical_specs",
+            "arguments": {
+              "locomotive_id": "QR-1170-1172"
+            },
+            "response": "{'id': 'QR-1170-1172', 'class': '1170 Class', 'name': 'Paw-Paw', 'year_built': 1956, 'propulsion': 'Diesel-Electric', 'status': 'Museum Display', 'current_depot_id': 'DEP-IW-01'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Handle a transient 429 Too Many Requests error by retrying once after a simulated pause."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.current_depot_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_depot_details",
+            "arguments": {
+              "depot_id": "DEP-IW-01"
+            },
+            "response": "{'id': 'DEP-IW-01', 'name': 'Ipswich Workshops', 'specialization': 'Heritage Steam Restoration', 'capacity': 12, 'service_status': 'Active'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Navigate the depot response to extract the specific 'specialization' field value for the synthesis."
+        ]
+      }
+    ]
+  }
+]

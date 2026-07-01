@@ -1,0 +1,1115 @@
+{
+  "meta": {
+    "env": "synthetic:toolbench-g1:env_0021",
+    "model": "oracle",
+    "num_examples": 5,
+    "avg_reward": 1.0,
+    "created_at": "2026-05-24T11:56:34.490200+00:00"
+  },
+  "episodes": [
+    {
+      "episode_id": 0,
+      "num_steps": 3,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0021",
+        "query_id": 0,
+        "instruction": "I'm looking for assessment details for the story 'The Brave Little Ant'. Can you check if it's in the grade 1 curriculum, and if not, check grade 2?"
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"list_passages_by_grade\",\n    \"description\": \"Retrieve all reading passages curated for a specific primary grade level.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"grade_level\": {\n          \"type\": \"string\",\n          \"description\": \"The target grade level (e.g., '2', '3').\"\n        }\n      },\n      \"required\": [\n        \"grade_level\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_assessment_details\",\n    \"description\": \"Get quiz metadata and alignment for a specific passage. Use the passage_id returned from list_passages_by_grade.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"passage_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier for the reading passage (e.g., TXT-201).\"\n        }\n      },\n      \"required\": [\n        \"passage_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"fetch_standard_definition\",\n    \"description\": \"Retrieve the full educational description and domain for a specific standard code.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"standard_code\": {\n          \"type\": \"string\",\n          \"description\": \"The CCSS standard code retrieved from assessment details.\"\n        }\n      },\n      \"required\": [\n        \"standard_code\"\n      ]\n    }\n  }\n]\n\nUser query:\nI'm looking for assessment details for the story 'The Brave Little Ant'. Can you check if it's in the grade 1 curriculum, and if not, check grade 2?"
+        },
+        {
+          "role": "assistant",
+          "content": "[list_passages_by_grade(grade_level=\"1\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'total_results': 0, 'passages': []}"
+        },
+        {
+          "role": "assistant",
+          "content": "[list_passages_by_grade(grade_level=\"2\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'total_results': 2, 'passages': [{'id': 'TXT-201', 'title': 'The Brave Little Ant', 'grade_level': '2', 'word_count': 250, 'lexile_score': '450L', 'theme': 'Perseverance'}, {'id': 'TXT-203', 'title': 'A Day in the Life of a Firefighter', 'grade_level': '2', 'word_count': 310, 'lexile_score': '480L', 'theme': 'Community Helpers'}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_assessment_details(passage_id=\"TXT-201\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"list_passages_by_grade\",\n    \"description\": \"Retrieve all reading passages curated for a specific primary grade level.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"grade_level\": {\n          \"type\": \"string\",\n          \"description\": \"The target grade level (e.g., '2', '3').\"\n        }\n      },\n      \"required\": [\n        \"grade_level\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_assessment_details\",\n    \"description\": \"Get quiz metadata and alignment for a specific passage. Use the passage_id returned from list_passages_by_grade.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"passage_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier for the reading passage (e.g., TXT-201).\"\n        }\n      },\n      \"required\": [\n        \"passage_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"fetch_standard_definition\",\n    \"description\": \"Retrieve the full educational description and domain for a specific standard code.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"standard_code\": {\n          \"type\": \"string\",\n          \"description\": \"The CCSS standard code retrieved from assessment details.\"\n        }\n      },\n      \"required\": [\n        \"standard_code\"\n      ]\n    }\n  }\n]\n\nUser query:\nI'm looking for assessment details for the story 'The Brave Little Ant'. Can you check if it's in the grade 1 curriculum, and if not, check grade 2?",
+          "action": "[list_passages_by_grade(grade_level=\"1\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'total_results': 0, 'passages': []}",
+          "info": {
+            "agent_action": "[list_passages_by_grade(grade_level=\"1\")]",
+            "tool_output": {
+              "tool_name": "list_passages_by_grade",
+              "result": "{'total_results': 0, 'passages': []}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "list_passages_by_grade",
+                "args": {
+                  "grade_level": "1"
+                },
+                "valid": true
+              },
+              {
+                "tool": "list_passages_by_grade",
+                "args": {
+                  "grade_level": "2"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_assessment_details",
+                "args": {
+                  "passage_id": "TXT-201"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "list_passages_by_grade",
+                "arguments": {
+                  "grade_level": "1"
+                },
+                "response": "{'total_results': 0, 'passages': []}"
+              },
+              {
+                "tool_name": "list_passages_by_grade",
+                "arguments": {
+                  "grade_level": "2"
+                },
+                "response": "{'total_results': 2, 'passages': [{'id': 'TXT-201', 'title': 'The Brave Little Ant', 'grade_level': '2', 'word_count': 250, 'lexile_score': '450L', 'theme': 'Perseverance'}, {'id': 'TXT-203', 'title': 'A Day in the Life of a Firefighter', 'grade_level': '2', 'word_count': 310, 'lexile_score': '480L', 'theme': 'Community Helpers'}]}"
+              },
+              {
+                "tool_name": "get_assessment_details",
+                "arguments": {
+                  "passage_id": "TXT-201"
+                },
+                "response": "{'id': 'ASM-901', 'passage_id': 'TXT-201', 'question_count': 5, 'standard_code': 'CCSS.ELA-LITERACY.RL.2.1', 'difficulty': 'Easy'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 0
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'total_results': 0, 'passages': []}",
+          "action": "[list_passages_by_grade(grade_level=\"2\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'total_results': 2, 'passages': [{'id': 'TXT-201', 'title': 'The Brave Little Ant', 'grade_level': '2', 'word_count': 250, 'lexile_score': '450L', 'theme': 'Perseverance'}, {'id': 'TXT-203', 'title': 'A Day in the Life of a Firefighter', 'grade_level': '2', 'word_count': 310, 'lexile_score': '480L', 'theme': 'Community Helpers'}]}",
+          "info": {
+            "agent_action": "[list_passages_by_grade(grade_level=\"2\")]",
+            "tool_output": {
+              "tool_name": "list_passages_by_grade",
+              "result": "{'total_results': 2, 'passages': [{'id': 'TXT-201', 'title': 'The Brave Little Ant', 'grade_level': '2', 'word_count': 250, 'lexile_score': '450L', 'theme': 'Perseverance'}, {'id': 'TXT-203', 'title': 'A Day in the Life of a Firefighter', 'grade_level': '2', 'word_count': 310, 'lexile_score': '480L', 'theme': 'Community Helpers'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "list_passages_by_grade",
+                "args": {
+                  "grade_level": "1"
+                },
+                "valid": true
+              },
+              {
+                "tool": "list_passages_by_grade",
+                "args": {
+                  "grade_level": "2"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_assessment_details",
+                "args": {
+                  "passage_id": "TXT-201"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "list_passages_by_grade",
+                "arguments": {
+                  "grade_level": "1"
+                },
+                "response": "{'total_results': 0, 'passages': []}"
+              },
+              {
+                "tool_name": "list_passages_by_grade",
+                "arguments": {
+                  "grade_level": "2"
+                },
+                "response": "{'total_results': 2, 'passages': [{'id': 'TXT-201', 'title': 'The Brave Little Ant', 'grade_level': '2', 'word_count': 250, 'lexile_score': '450L', 'theme': 'Perseverance'}, {'id': 'TXT-203', 'title': 'A Day in the Life of a Firefighter', 'grade_level': '2', 'word_count': 310, 'lexile_score': '480L', 'theme': 'Community Helpers'}]}"
+              },
+              {
+                "tool_name": "get_assessment_details",
+                "arguments": {
+                  "passage_id": "TXT-201"
+                },
+                "response": "{'id': 'ASM-901', 'passage_id': 'TXT-201', 'question_count': 5, 'standard_code': 'CCSS.ELA-LITERACY.RL.2.1', 'difficulty': 'Easy'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 0
+          }
+        },
+        {
+          "step": 2,
+          "observation": "{'total_results': 2, 'passages': [{'id': 'TXT-201', 'title': 'The Brave Little Ant', 'grade_level': '2', 'word_count': 250, 'lexile_score': '450L', 'theme': 'Perseverance'}, {'id': 'TXT-203', 'title': 'A Day in the Life of a Firefighter', 'grade_level': '2', 'word_count': 310, 'lexile_score': '480L', 'theme': 'Community Helpers'}]}",
+          "action": "[get_assessment_details(passage_id=\"TXT-201\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_assessment_details(passage_id=\"TXT-201\")]",
+            "tool_output": {
+              "tool_name": "get_assessment_details",
+              "result": "{'id': 'ASM-901', 'passage_id': 'TXT-201', 'question_count': 5, 'standard_code': 'CCSS.ELA-LITERACY.RL.2.1', 'difficulty': 'Easy'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "list_passages_by_grade",
+                "args": {
+                  "grade_level": "1"
+                },
+                "valid": true
+              },
+              {
+                "tool": "list_passages_by_grade",
+                "args": {
+                  "grade_level": "2"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_assessment_details",
+                "args": {
+                  "passage_id": "TXT-201"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "list_passages_by_grade",
+                "arguments": {
+                  "grade_level": "1"
+                },
+                "response": "{'total_results': 0, 'passages': []}"
+              },
+              {
+                "tool_name": "list_passages_by_grade",
+                "arguments": {
+                  "grade_level": "2"
+                },
+                "response": "{'total_results': 2, 'passages': [{'id': 'TXT-201', 'title': 'The Brave Little Ant', 'grade_level': '2', 'word_count': 250, 'lexile_score': '450L', 'theme': 'Perseverance'}, {'id': 'TXT-203', 'title': 'A Day in the Life of a Firefighter', 'grade_level': '2', 'word_count': 310, 'lexile_score': '480L', 'theme': 'Community Helpers'}]}"
+              },
+              {
+                "tool_name": "get_assessment_details",
+                "arguments": {
+                  "passage_id": "TXT-201"
+                },
+                "response": "{'id': 'ASM-901', 'passage_id': 'TXT-201', 'question_count': 5, 'standard_code': 'CCSS.ELA-LITERACY.RL.2.1', 'difficulty': 'Easy'}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 0
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 1,
+      "num_steps": 2,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0021",
+        "query_id": 1,
+        "instruction": "Please look up the assessment details for passage TXT-202 and then provide the description for the curriculum standard associated with it."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"list_passages_by_grade\",\n    \"description\": \"Retrieve all reading passages curated for a specific primary grade level.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"grade_level\": {\n          \"type\": \"string\",\n          \"description\": \"The target grade level (e.g., '2', '3').\"\n        }\n      },\n      \"required\": [\n        \"grade_level\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_assessment_details\",\n    \"description\": \"Get quiz metadata and alignment for a specific passage. Use the passage_id returned from list_passages_by_grade.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"passage_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier for the reading passage (e.g., TXT-201).\"\n        }\n      },\n      \"required\": [\n        \"passage_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"fetch_standard_definition\",\n    \"description\": \"Retrieve the full educational description and domain for a specific standard code.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"standard_code\": {\n          \"type\": \"string\",\n          \"description\": \"The CCSS standard code retrieved from assessment details.\"\n        }\n      },\n      \"required\": [\n        \"standard_code\"\n      ]\n    }\n  }\n]\n\nUser query:\nPlease look up the assessment details for passage TXT-202 and then provide the description for the curriculum standard associated with it."
+        },
+        {
+          "role": "assistant",
+          "content": "[get_assessment_details(passage_id=\"TXT-202\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'id': 'ASM-902', 'passage_id': 'TXT-202', 'question_count': 8, 'standard_code': 'CCSS.ELA-LITERACY.RI.3.1', 'difficulty': 'Medium'}"
+        },
+        {
+          "role": "assistant",
+          "content": "[fetch_standard_definition(standard_code=\"CCSS.ELA-LITERACY.RI.3.1\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"list_passages_by_grade\",\n    \"description\": \"Retrieve all reading passages curated for a specific primary grade level.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"grade_level\": {\n          \"type\": \"string\",\n          \"description\": \"The target grade level (e.g., '2', '3').\"\n        }\n      },\n      \"required\": [\n        \"grade_level\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_assessment_details\",\n    \"description\": \"Get quiz metadata and alignment for a specific passage. Use the passage_id returned from list_passages_by_grade.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"passage_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier for the reading passage (e.g., TXT-201).\"\n        }\n      },\n      \"required\": [\n        \"passage_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"fetch_standard_definition\",\n    \"description\": \"Retrieve the full educational description and domain for a specific standard code.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"standard_code\": {\n          \"type\": \"string\",\n          \"description\": \"The CCSS standard code retrieved from assessment details.\"\n        }\n      },\n      \"required\": [\n        \"standard_code\"\n      ]\n    }\n  }\n]\n\nUser query:\nPlease look up the assessment details for passage TXT-202 and then provide the description for the curriculum standard associated with it.",
+          "action": "[get_assessment_details(passage_id=\"TXT-202\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'id': 'ASM-902', 'passage_id': 'TXT-202', 'question_count': 8, 'standard_code': 'CCSS.ELA-LITERACY.RI.3.1', 'difficulty': 'Medium'}",
+          "info": {
+            "agent_action": "[get_assessment_details(passage_id=\"TXT-202\")]",
+            "tool_output": {
+              "tool_name": "get_assessment_details",
+              "result": "{'id': 'ASM-902', 'passage_id': 'TXT-202', 'question_count': 8, 'standard_code': 'CCSS.ELA-LITERACY.RI.3.1', 'difficulty': 'Medium'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_assessment_details",
+                "args": {
+                  "passage_id": "TXT-202"
+                },
+                "valid": true
+              },
+              {
+                "tool": "fetch_standard_definition",
+                "args": {
+                  "standard_code": "CCSS.ELA-LITERACY.RI.3.1"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_assessment_details",
+                "arguments": {
+                  "passage_id": "TXT-202"
+                },
+                "response": "{'id': 'ASM-902', 'passage_id': 'TXT-202', 'question_count': 8, 'standard_code': 'CCSS.ELA-LITERACY.RI.3.1', 'difficulty': 'Medium'}"
+              },
+              {
+                "tool_name": "fetch_standard_definition",
+                "arguments": {
+                  "standard_code": "CCSS.ELA-LITERACY.RI.3.1"
+                },
+                "response": "{'code': 'CCSS.ELA-LITERACY.RI.3.1', 'description': 'Ask and answer questions to demonstrate understanding of a text, referring explicitly to the text as the basis for the answers.', 'domain': 'Reading Informational Text'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 1
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'id': 'ASM-902', 'passage_id': 'TXT-202', 'question_count': 8, 'standard_code': 'CCSS.ELA-LITERACY.RI.3.1', 'difficulty': 'Medium'}",
+          "action": "[fetch_standard_definition(standard_code=\"CCSS.ELA-LITERACY.RI.3.1\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[fetch_standard_definition(standard_code=\"CCSS.ELA-LITERACY.RI.3.1\")]",
+            "tool_output": {
+              "tool_name": "fetch_standard_definition",
+              "result": "{'code': 'CCSS.ELA-LITERACY.RI.3.1', 'description': 'Ask and answer questions to demonstrate understanding of a text, referring explicitly to the text as the basis for the answers.', 'domain': 'Reading Informational Text'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "get_assessment_details",
+                "args": {
+                  "passage_id": "TXT-202"
+                },
+                "valid": true
+              },
+              {
+                "tool": "fetch_standard_definition",
+                "args": {
+                  "standard_code": "CCSS.ELA-LITERACY.RI.3.1"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "get_assessment_details",
+                "arguments": {
+                  "passage_id": "TXT-202"
+                },
+                "response": "{'id': 'ASM-902', 'passage_id': 'TXT-202', 'question_count': 8, 'standard_code': 'CCSS.ELA-LITERACY.RI.3.1', 'difficulty': 'Medium'}"
+              },
+              {
+                "tool_name": "fetch_standard_definition",
+                "arguments": {
+                  "standard_code": "CCSS.ELA-LITERACY.RI.3.1"
+                },
+                "response": "{'code': 'CCSS.ELA-LITERACY.RI.3.1', 'description': 'Ask and answer questions to demonstrate understanding of a text, referring explicitly to the text as the basis for the answers.', 'domain': 'Reading Informational Text'}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 1
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 2,
+      "num_steps": 3,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0021",
+        "query_id": 2,
+        "instruction": "Can you provide the definition for standard CCSS.ELA-LITERACY.RL.4.3? If you can't find it directly, please list the grade 4 passages and get the assessment details for 'The Midnight Ride'."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"list_passages_by_grade\",\n    \"description\": \"Retrieve all reading passages curated for a specific primary grade level.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"grade_level\": {\n          \"type\": \"string\",\n          \"description\": \"The target grade level (e.g., '2', '3').\"\n        }\n      },\n      \"required\": [\n        \"grade_level\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_assessment_details\",\n    \"description\": \"Get quiz metadata and alignment for a specific passage. Use the passage_id returned from list_passages_by_grade.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"passage_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier for the reading passage (e.g., TXT-201).\"\n        }\n      },\n      \"required\": [\n        \"passage_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"fetch_standard_definition\",\n    \"description\": \"Retrieve the full educational description and domain for a specific standard code.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"standard_code\": {\n          \"type\": \"string\",\n          \"description\": \"The CCSS standard code retrieved from assessment details.\"\n        }\n      },\n      \"required\": [\n        \"standard_code\"\n      ]\n    }\n  }\n]\n\nUser query:\nCan you provide the definition for standard CCSS.ELA-LITERACY.RL.4.3? If you can't find it directly, please list the grade 4 passages and get the assessment details for 'The Midnight Ride'."
+        },
+        {
+          "role": "assistant",
+          "content": "[fetch_standard_definition(standard_code=\"CCSS.ELA-LITERACY.RL.4.3\")]"
+        },
+        {
+          "role": "user",
+          "content": "Informative: No definition found for the provided standard code."
+        },
+        {
+          "role": "assistant",
+          "content": "[list_passages_by_grade(grade_level=\"4\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'total_results': 1, 'passages': [{'id': 'TXT-205', 'title': 'The Midnight Ride', 'grade_level': '4', 'word_count': 600, 'lexile_score': '750L', 'theme': 'History'}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_assessment_details(passage_id=\"TXT-205\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"list_passages_by_grade\",\n    \"description\": \"Retrieve all reading passages curated for a specific primary grade level.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"grade_level\": {\n          \"type\": \"string\",\n          \"description\": \"The target grade level (e.g., '2', '3').\"\n        }\n      },\n      \"required\": [\n        \"grade_level\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_assessment_details\",\n    \"description\": \"Get quiz metadata and alignment for a specific passage. Use the passage_id returned from list_passages_by_grade.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"passage_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier for the reading passage (e.g., TXT-201).\"\n        }\n      },\n      \"required\": [\n        \"passage_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"fetch_standard_definition\",\n    \"description\": \"Retrieve the full educational description and domain for a specific standard code.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"standard_code\": {\n          \"type\": \"string\",\n          \"description\": \"The CCSS standard code retrieved from assessment details.\"\n        }\n      },\n      \"required\": [\n        \"standard_code\"\n      ]\n    }\n  }\n]\n\nUser query:\nCan you provide the definition for standard CCSS.ELA-LITERACY.RL.4.3? If you can't find it directly, please list the grade 4 passages and get the assessment details for 'The Midnight Ride'.",
+          "action": "[fetch_standard_definition(standard_code=\"CCSS.ELA-LITERACY.RL.4.3\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "Informative: No definition found for the provided standard code.",
+          "info": {
+            "agent_action": "[fetch_standard_definition(standard_code=\"CCSS.ELA-LITERACY.RL.4.3\")]",
+            "tool_output": {
+              "tool_name": "fetch_standard_definition",
+              "result": "Informative: No definition found for the provided standard code.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "fetch_standard_definition",
+                "args": {
+                  "standard_code": "CCSS.ELA-LITERACY.RL.4.3"
+                },
+                "valid": true
+              },
+              {
+                "tool": "list_passages_by_grade",
+                "args": {
+                  "grade_level": "4"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_assessment_details",
+                "args": {
+                  "passage_id": "TXT-205"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "fetch_standard_definition",
+                "arguments": {
+                  "standard_code": "CCSS.ELA-LITERACY.RL.4.3"
+                },
+                "response": "Informative: No definition found for the provided standard code."
+              },
+              {
+                "tool_name": "list_passages_by_grade",
+                "arguments": {
+                  "grade_level": "4"
+                },
+                "response": "{'total_results': 1, 'passages': [{'id': 'TXT-205', 'title': 'The Midnight Ride', 'grade_level': '4', 'word_count': 600, 'lexile_score': '750L', 'theme': 'History'}]}"
+              },
+              {
+                "tool_name": "get_assessment_details",
+                "arguments": {
+                  "passage_id": "TXT-205"
+                },
+                "response": "{'id': 'ASM-905', 'passage_id': 'TXT-205', 'question_count': 10, 'standard_code': 'CCSS.ELA-LITERACY.RL.4.3', 'difficulty': 'Medium'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 2
+          }
+        },
+        {
+          "step": 1,
+          "observation": "Informative: No definition found for the provided standard code.",
+          "action": "[list_passages_by_grade(grade_level=\"4\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'total_results': 1, 'passages': [{'id': 'TXT-205', 'title': 'The Midnight Ride', 'grade_level': '4', 'word_count': 600, 'lexile_score': '750L', 'theme': 'History'}]}",
+          "info": {
+            "agent_action": "[list_passages_by_grade(grade_level=\"4\")]",
+            "tool_output": {
+              "tool_name": "list_passages_by_grade",
+              "result": "{'total_results': 1, 'passages': [{'id': 'TXT-205', 'title': 'The Midnight Ride', 'grade_level': '4', 'word_count': 600, 'lexile_score': '750L', 'theme': 'History'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "fetch_standard_definition",
+                "args": {
+                  "standard_code": "CCSS.ELA-LITERACY.RL.4.3"
+                },
+                "valid": true
+              },
+              {
+                "tool": "list_passages_by_grade",
+                "args": {
+                  "grade_level": "4"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_assessment_details",
+                "args": {
+                  "passage_id": "TXT-205"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "fetch_standard_definition",
+                "arguments": {
+                  "standard_code": "CCSS.ELA-LITERACY.RL.4.3"
+                },
+                "response": "Informative: No definition found for the provided standard code."
+              },
+              {
+                "tool_name": "list_passages_by_grade",
+                "arguments": {
+                  "grade_level": "4"
+                },
+                "response": "{'total_results': 1, 'passages': [{'id': 'TXT-205', 'title': 'The Midnight Ride', 'grade_level': '4', 'word_count': 600, 'lexile_score': '750L', 'theme': 'History'}]}"
+              },
+              {
+                "tool_name": "get_assessment_details",
+                "arguments": {
+                  "passage_id": "TXT-205"
+                },
+                "response": "{'id': 'ASM-905', 'passage_id': 'TXT-205', 'question_count': 10, 'standard_code': 'CCSS.ELA-LITERACY.RL.4.3', 'difficulty': 'Medium'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 2
+          }
+        },
+        {
+          "step": 2,
+          "observation": "{'total_results': 1, 'passages': [{'id': 'TXT-205', 'title': 'The Midnight Ride', 'grade_level': '4', 'word_count': 600, 'lexile_score': '750L', 'theme': 'History'}]}",
+          "action": "[get_assessment_details(passage_id=\"TXT-205\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_assessment_details(passage_id=\"TXT-205\")]",
+            "tool_output": {
+              "tool_name": "get_assessment_details",
+              "result": "{'id': 'ASM-905', 'passage_id': 'TXT-205', 'question_count': 10, 'standard_code': 'CCSS.ELA-LITERACY.RL.4.3', 'difficulty': 'Medium'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "fetch_standard_definition",
+                "args": {
+                  "standard_code": "CCSS.ELA-LITERACY.RL.4.3"
+                },
+                "valid": true
+              },
+              {
+                "tool": "list_passages_by_grade",
+                "args": {
+                  "grade_level": "4"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_assessment_details",
+                "args": {
+                  "passage_id": "TXT-205"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "fetch_standard_definition",
+                "arguments": {
+                  "standard_code": "CCSS.ELA-LITERACY.RL.4.3"
+                },
+                "response": "Informative: No definition found for the provided standard code."
+              },
+              {
+                "tool_name": "list_passages_by_grade",
+                "arguments": {
+                  "grade_level": "4"
+                },
+                "response": "{'total_results': 1, 'passages': [{'id': 'TXT-205', 'title': 'The Midnight Ride', 'grade_level': '4', 'word_count': 600, 'lexile_score': '750L', 'theme': 'History'}]}"
+              },
+              {
+                "tool_name": "get_assessment_details",
+                "arguments": {
+                  "passage_id": "TXT-205"
+                },
+                "response": "{'id': 'ASM-905', 'passage_id': 'TXT-205', 'question_count': 10, 'standard_code': 'CCSS.ELA-LITERACY.RL.4.3', 'difficulty': 'Medium'}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 2
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 3,
+      "num_steps": 3,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0021",
+        "query_id": 3,
+        "instruction": "I need the assessment details for the grade 5 passage 'Understanding Photosynthesis', as well as the definition of the standard it covers."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"list_passages_by_grade\",\n    \"description\": \"Retrieve all reading passages curated for a specific primary grade level.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"grade_level\": {\n          \"type\": \"string\",\n          \"description\": \"The target grade level (e.g., '2', '3').\"\n        }\n      },\n      \"required\": [\n        \"grade_level\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_assessment_details\",\n    \"description\": \"Get quiz metadata and alignment for a specific passage. Use the passage_id returned from list_passages_by_grade.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"passage_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier for the reading passage (e.g., TXT-201).\"\n        }\n      },\n      \"required\": [\n        \"passage_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"fetch_standard_definition\",\n    \"description\": \"Retrieve the full educational description and domain for a specific standard code.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"standard_code\": {\n          \"type\": \"string\",\n          \"description\": \"The CCSS standard code retrieved from assessment details.\"\n        }\n      },\n      \"required\": [\n        \"standard_code\"\n      ]\n    }\n  }\n]\n\nUser query:\nI need the assessment details for the grade 5 passage 'Understanding Photosynthesis', as well as the definition of the standard it covers."
+        },
+        {
+          "role": "assistant",
+          "content": "[list_passages_by_grade(grade_level=\"5\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'total_results': 1, 'passages': [{'id': 'TXT-204', 'title': 'Understanding Photosynthesis', 'grade_level': '5', 'word_count': 850, 'lexile_score': '920L', 'theme': 'Science'}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_assessment_details(passage_id=\"TXT-204\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'id': 'ASM-904', 'passage_id': 'TXT-204', 'question_count': 12, 'standard_code': 'CCSS.ELA-LITERACY.RI.5.2', 'difficulty': 'Hard'}"
+        },
+        {
+          "role": "assistant",
+          "content": "[fetch_standard_definition(standard_code=\"CCSS.ELA-LITERACY.RI.5.2\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"list_passages_by_grade\",\n    \"description\": \"Retrieve all reading passages curated for a specific primary grade level.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"grade_level\": {\n          \"type\": \"string\",\n          \"description\": \"The target grade level (e.g., '2', '3').\"\n        }\n      },\n      \"required\": [\n        \"grade_level\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_assessment_details\",\n    \"description\": \"Get quiz metadata and alignment for a specific passage. Use the passage_id returned from list_passages_by_grade.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"passage_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier for the reading passage (e.g., TXT-201).\"\n        }\n      },\n      \"required\": [\n        \"passage_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"fetch_standard_definition\",\n    \"description\": \"Retrieve the full educational description and domain for a specific standard code.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"standard_code\": {\n          \"type\": \"string\",\n          \"description\": \"The CCSS standard code retrieved from assessment details.\"\n        }\n      },\n      \"required\": [\n        \"standard_code\"\n      ]\n    }\n  }\n]\n\nUser query:\nI need the assessment details for the grade 5 passage 'Understanding Photosynthesis', as well as the definition of the standard it covers.",
+          "action": "[list_passages_by_grade(grade_level=\"5\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'total_results': 1, 'passages': [{'id': 'TXT-204', 'title': 'Understanding Photosynthesis', 'grade_level': '5', 'word_count': 850, 'lexile_score': '920L', 'theme': 'Science'}]}",
+          "info": {
+            "agent_action": "[list_passages_by_grade(grade_level=\"5\")]",
+            "tool_output": {
+              "tool_name": "list_passages_by_grade",
+              "result": "{'total_results': 1, 'passages': [{'id': 'TXT-204', 'title': 'Understanding Photosynthesis', 'grade_level': '5', 'word_count': 850, 'lexile_score': '920L', 'theme': 'Science'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "list_passages_by_grade",
+                "args": {
+                  "grade_level": "5"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_assessment_details",
+                "args": {
+                  "passage_id": "TXT-204"
+                },
+                "valid": true
+              },
+              {
+                "tool": "fetch_standard_definition",
+                "args": {
+                  "standard_code": "CCSS.ELA-LITERACY.RI.5.2"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "list_passages_by_grade",
+                "arguments": {
+                  "grade_level": "5"
+                },
+                "response": "{'total_results': 1, 'passages': [{'id': 'TXT-204', 'title': 'Understanding Photosynthesis', 'grade_level': '5', 'word_count': 850, 'lexile_score': '920L', 'theme': 'Science'}]}"
+              },
+              {
+                "tool_name": "get_assessment_details",
+                "arguments": {
+                  "passage_id": "TXT-204"
+                },
+                "response": "{'id': 'ASM-904', 'passage_id': 'TXT-204', 'question_count': 12, 'standard_code': 'CCSS.ELA-LITERACY.RI.5.2', 'difficulty': 'Hard'}"
+              },
+              {
+                "tool_name": "fetch_standard_definition",
+                "arguments": {
+                  "standard_code": "CCSS.ELA-LITERACY.RI.5.2"
+                },
+                "response": "Error 503: Standard repository service is temporarily overloaded. Please retry."
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 3
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'total_results': 1, 'passages': [{'id': 'TXT-204', 'title': 'Understanding Photosynthesis', 'grade_level': '5', 'word_count': 850, 'lexile_score': '920L', 'theme': 'Science'}]}",
+          "action": "[get_assessment_details(passage_id=\"TXT-204\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'id': 'ASM-904', 'passage_id': 'TXT-204', 'question_count': 12, 'standard_code': 'CCSS.ELA-LITERACY.RI.5.2', 'difficulty': 'Hard'}",
+          "info": {
+            "agent_action": "[get_assessment_details(passage_id=\"TXT-204\")]",
+            "tool_output": {
+              "tool_name": "get_assessment_details",
+              "result": "{'id': 'ASM-904', 'passage_id': 'TXT-204', 'question_count': 12, 'standard_code': 'CCSS.ELA-LITERACY.RI.5.2', 'difficulty': 'Hard'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "list_passages_by_grade",
+                "args": {
+                  "grade_level": "5"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_assessment_details",
+                "args": {
+                  "passage_id": "TXT-204"
+                },
+                "valid": true
+              },
+              {
+                "tool": "fetch_standard_definition",
+                "args": {
+                  "standard_code": "CCSS.ELA-LITERACY.RI.5.2"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "list_passages_by_grade",
+                "arguments": {
+                  "grade_level": "5"
+                },
+                "response": "{'total_results': 1, 'passages': [{'id': 'TXT-204', 'title': 'Understanding Photosynthesis', 'grade_level': '5', 'word_count': 850, 'lexile_score': '920L', 'theme': 'Science'}]}"
+              },
+              {
+                "tool_name": "get_assessment_details",
+                "arguments": {
+                  "passage_id": "TXT-204"
+                },
+                "response": "{'id': 'ASM-904', 'passage_id': 'TXT-204', 'question_count': 12, 'standard_code': 'CCSS.ELA-LITERACY.RI.5.2', 'difficulty': 'Hard'}"
+              },
+              {
+                "tool_name": "fetch_standard_definition",
+                "arguments": {
+                  "standard_code": "CCSS.ELA-LITERACY.RI.5.2"
+                },
+                "response": "Error 503: Standard repository service is temporarily overloaded. Please retry."
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 3
+          }
+        },
+        {
+          "step": 2,
+          "observation": "{'id': 'ASM-904', 'passage_id': 'TXT-204', 'question_count': 12, 'standard_code': 'CCSS.ELA-LITERACY.RI.5.2', 'difficulty': 'Hard'}",
+          "action": "[fetch_standard_definition(standard_code=\"CCSS.ELA-LITERACY.RI.5.2\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[fetch_standard_definition(standard_code=\"CCSS.ELA-LITERACY.RI.5.2\")]",
+            "tool_output": {
+              "tool_name": "fetch_standard_definition",
+              "result": "Error 503: Standard repository service is temporarily overloaded. Please retry.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "list_passages_by_grade",
+                "args": {
+                  "grade_level": "5"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_assessment_details",
+                "args": {
+                  "passage_id": "TXT-204"
+                },
+                "valid": true
+              },
+              {
+                "tool": "fetch_standard_definition",
+                "args": {
+                  "standard_code": "CCSS.ELA-LITERACY.RI.5.2"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "list_passages_by_grade",
+                "arguments": {
+                  "grade_level": "5"
+                },
+                "response": "{'total_results': 1, 'passages': [{'id': 'TXT-204', 'title': 'Understanding Photosynthesis', 'grade_level': '5', 'word_count': 850, 'lexile_score': '920L', 'theme': 'Science'}]}"
+              },
+              {
+                "tool_name": "get_assessment_details",
+                "arguments": {
+                  "passage_id": "TXT-204"
+                },
+                "response": "{'id': 'ASM-904', 'passage_id': 'TXT-204', 'question_count': 12, 'standard_code': 'CCSS.ELA-LITERACY.RI.5.2', 'difficulty': 'Hard'}"
+              },
+              {
+                "tool_name": "fetch_standard_definition",
+                "arguments": {
+                  "standard_code": "CCSS.ELA-LITERACY.RI.5.2"
+                },
+                "response": "Error 503: Standard repository service is temporarily overloaded. Please retry."
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 3
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 4,
+      "num_steps": 3,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0021",
+        "query_id": 4,
+        "instruction": "Please search for any grade 6 passages. If none are available, check grade 2 and provide the assessment details for 'A Day in the Life of a Firefighter'."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"list_passages_by_grade\",\n    \"description\": \"Retrieve all reading passages curated for a specific primary grade level.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"grade_level\": {\n          \"type\": \"string\",\n          \"description\": \"The target grade level (e.g., '2', '3').\"\n        }\n      },\n      \"required\": [\n        \"grade_level\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_assessment_details\",\n    \"description\": \"Get quiz metadata and alignment for a specific passage. Use the passage_id returned from list_passages_by_grade.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"passage_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier for the reading passage (e.g., TXT-201).\"\n        }\n      },\n      \"required\": [\n        \"passage_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"fetch_standard_definition\",\n    \"description\": \"Retrieve the full educational description and domain for a specific standard code.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"standard_code\": {\n          \"type\": \"string\",\n          \"description\": \"The CCSS standard code retrieved from assessment details.\"\n        }\n      },\n      \"required\": [\n        \"standard_code\"\n      ]\n    }\n  }\n]\n\nUser query:\nPlease search for any grade 6 passages. If none are available, check grade 2 and provide the assessment details for 'A Day in the Life of a Firefighter'."
+        },
+        {
+          "role": "assistant",
+          "content": "[list_passages_by_grade(grade_level=\"6\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'total_results': 0, 'passages': []}"
+        },
+        {
+          "role": "assistant",
+          "content": "[list_passages_by_grade(grade_level=\"2\")]"
+        },
+        {
+          "role": "user",
+          "content": "{'total_results': 2, 'passages': [{'id': 'TXT-201', 'title': 'The Brave Little Ant', 'grade_level': '2', 'word_count': 250, 'lexile_score': '450L', 'theme': 'Perseverance'}, {'id': 'TXT-203', 'title': 'A Day in the Life of a Firefighter', 'grade_level': '2', 'word_count': 310, 'lexile_score': '480L', 'theme': 'Community Helpers'}]}"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_assessment_details(passage_id=\"TXT-203\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"list_passages_by_grade\",\n    \"description\": \"Retrieve all reading passages curated for a specific primary grade level.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"grade_level\": {\n          \"type\": \"string\",\n          \"description\": \"The target grade level (e.g., '2', '3').\"\n        }\n      },\n      \"required\": [\n        \"grade_level\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_assessment_details\",\n    \"description\": \"Get quiz metadata and alignment for a specific passage. Use the passage_id returned from list_passages_by_grade.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"passage_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique identifier for the reading passage (e.g., TXT-201).\"\n        }\n      },\n      \"required\": [\n        \"passage_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"fetch_standard_definition\",\n    \"description\": \"Retrieve the full educational description and domain for a specific standard code.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"standard_code\": {\n          \"type\": \"string\",\n          \"description\": \"The CCSS standard code retrieved from assessment details.\"\n        }\n      },\n      \"required\": [\n        \"standard_code\"\n      ]\n    }\n  }\n]\n\nUser query:\nPlease search for any grade 6 passages. If none are available, check grade 2 and provide the assessment details for 'A Day in the Life of a Firefighter'.",
+          "action": "[list_passages_by_grade(grade_level=\"6\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'total_results': 0, 'passages': []}",
+          "info": {
+            "agent_action": "[list_passages_by_grade(grade_level=\"6\")]",
+            "tool_output": {
+              "tool_name": "list_passages_by_grade",
+              "result": "{'total_results': 0, 'passages': []}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "list_passages_by_grade",
+                "args": {
+                  "grade_level": "6"
+                },
+                "valid": true
+              },
+              {
+                "tool": "list_passages_by_grade",
+                "args": {
+                  "grade_level": "2"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_assessment_details",
+                "args": {
+                  "passage_id": "TXT-203"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "list_passages_by_grade",
+                "arguments": {
+                  "grade_level": "6"
+                },
+                "response": "{'total_results': 0, 'passages': []}"
+              },
+              {
+                "tool_name": "list_passages_by_grade",
+                "arguments": {
+                  "grade_level": "2"
+                },
+                "response": "{'total_results': 2, 'passages': [{'id': 'TXT-201', 'title': 'The Brave Little Ant', 'grade_level': '2', 'word_count': 250, 'lexile_score': '450L', 'theme': 'Perseverance'}, {'id': 'TXT-203', 'title': 'A Day in the Life of a Firefighter', 'grade_level': '2', 'word_count': 310, 'lexile_score': '480L', 'theme': 'Community Helpers'}]}"
+              },
+              {
+                "tool_name": "get_assessment_details",
+                "arguments": {
+                  "passage_id": "TXT-203"
+                },
+                "response": "{'id': 'ASM-903', 'passage_id': 'TXT-203', 'question_count': 5, 'standard_code': 'CCSS.ELA-LITERACY.RI.2.4', 'difficulty': 'Easy'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 4
+          }
+        },
+        {
+          "step": 1,
+          "observation": "{'total_results': 0, 'passages': []}",
+          "action": "[list_passages_by_grade(grade_level=\"2\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "{'total_results': 2, 'passages': [{'id': 'TXT-201', 'title': 'The Brave Little Ant', 'grade_level': '2', 'word_count': 250, 'lexile_score': '450L', 'theme': 'Perseverance'}, {'id': 'TXT-203', 'title': 'A Day in the Life of a Firefighter', 'grade_level': '2', 'word_count': 310, 'lexile_score': '480L', 'theme': 'Community Helpers'}]}",
+          "info": {
+            "agent_action": "[list_passages_by_grade(grade_level=\"2\")]",
+            "tool_output": {
+              "tool_name": "list_passages_by_grade",
+              "result": "{'total_results': 2, 'passages': [{'id': 'TXT-201', 'title': 'The Brave Little Ant', 'grade_level': '2', 'word_count': 250, 'lexile_score': '450L', 'theme': 'Perseverance'}, {'id': 'TXT-203', 'title': 'A Day in the Life of a Firefighter', 'grade_level': '2', 'word_count': 310, 'lexile_score': '480L', 'theme': 'Community Helpers'}]}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "list_passages_by_grade",
+                "args": {
+                  "grade_level": "6"
+                },
+                "valid": true
+              },
+              {
+                "tool": "list_passages_by_grade",
+                "args": {
+                  "grade_level": "2"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_assessment_details",
+                "args": {
+                  "passage_id": "TXT-203"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "list_passages_by_grade",
+                "arguments": {
+                  "grade_level": "6"
+                },
+                "response": "{'total_results': 0, 'passages': []}"
+              },
+              {
+                "tool_name": "list_passages_by_grade",
+                "arguments": {
+                  "grade_level": "2"
+                },
+                "response": "{'total_results': 2, 'passages': [{'id': 'TXT-201', 'title': 'The Brave Little Ant', 'grade_level': '2', 'word_count': 250, 'lexile_score': '450L', 'theme': 'Perseverance'}, {'id': 'TXT-203', 'title': 'A Day in the Life of a Firefighter', 'grade_level': '2', 'word_count': 310, 'lexile_score': '480L', 'theme': 'Community Helpers'}]}"
+              },
+              {
+                "tool_name": "get_assessment_details",
+                "arguments": {
+                  "passage_id": "TXT-203"
+                },
+                "response": "{'id': 'ASM-903', 'passage_id': 'TXT-203', 'question_count': 5, 'standard_code': 'CCSS.ELA-LITERACY.RI.2.4', 'difficulty': 'Easy'}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 4
+          }
+        },
+        {
+          "step": 2,
+          "observation": "{'total_results': 2, 'passages': [{'id': 'TXT-201', 'title': 'The Brave Little Ant', 'grade_level': '2', 'word_count': 250, 'lexile_score': '450L', 'theme': 'Perseverance'}, {'id': 'TXT-203', 'title': 'A Day in the Life of a Firefighter', 'grade_level': '2', 'word_count': 310, 'lexile_score': '480L', 'theme': 'Community Helpers'}]}",
+          "action": "[get_assessment_details(passage_id=\"TXT-203\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_assessment_details(passage_id=\"TXT-203\")]",
+            "tool_output": {
+              "tool_name": "get_assessment_details",
+              "result": "{'id': 'ASM-903', 'passage_id': 'TXT-203', 'question_count': 5, 'standard_code': 'CCSS.ELA-LITERACY.RI.2.4', 'difficulty': 'Easy'}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "list_passages_by_grade",
+                "args": {
+                  "grade_level": "6"
+                },
+                "valid": true
+              },
+              {
+                "tool": "list_passages_by_grade",
+                "args": {
+                  "grade_level": "2"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_assessment_details",
+                "args": {
+                  "passage_id": "TXT-203"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "list_passages_by_grade",
+                "arguments": {
+                  "grade_level": "6"
+                },
+                "response": "{'total_results': 0, 'passages': []}"
+              },
+              {
+                "tool_name": "list_passages_by_grade",
+                "arguments": {
+                  "grade_level": "2"
+                },
+                "response": "{'total_results': 2, 'passages': [{'id': 'TXT-201', 'title': 'The Brave Little Ant', 'grade_level': '2', 'word_count': 250, 'lexile_score': '450L', 'theme': 'Perseverance'}, {'id': 'TXT-203', 'title': 'A Day in the Life of a Firefighter', 'grade_level': '2', 'word_count': 310, 'lexile_score': '480L', 'theme': 'Community Helpers'}]}"
+              },
+              {
+                "tool_name": "get_assessment_details",
+                "arguments": {
+                  "passage_id": "TXT-203"
+                },
+                "response": "{'id': 'ASM-903', 'passage_id': 'TXT-203', 'question_count': 5, 'standard_code': 'CCSS.ELA-LITERACY.RI.2.4', 'difficulty': 'Easy'}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 4
+          }
+        }
+      ],
+      "error": null
+    }
+  ]
+}

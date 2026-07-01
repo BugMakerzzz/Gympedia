@@ -1,0 +1,37 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "I need to check the reliability metrics and failure rate for the internal sensor used in breaker BRK-4001.",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "Can you provide the maintenance history for breaker BRK-4002 along with the reliability details of its internal sensor?",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "What is the failure rate and certification date for the sensor located inside breaker BRK-4003?",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "Please retrieve the specifications and maintenance history for breaker BRK-4005.",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 4,
+    "instruction": "List all our breakers, then find the specifications and sensor reliability data for the unit BRK-4004.",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  }
+]

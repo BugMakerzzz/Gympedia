@@ -1,0 +1,232 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_facility_inventory",
+            "arguments": {
+              "facility_id": "FAC-NORTH-01"
+            },
+            "response": "{'facility_name': 'Main Manufacturing Plant', 'priority_level': 'High', 'devices': [{'id': 'CB-501', 'model': 'MasterPact-MTZ1', 'type': 'Air Circuit Breaker', 'rated_current_a': 1600, 'trip_history_id': 'LOG-8821', 'facility_id': 'FAC-NORTH-01'}, {'id': 'FUS-99', 'model': 'Bussmann-KRP-C', 'type': 'Time-Delay Fuse', 'rated_current_a': 800, 'trip_history_id': 'LOG-1104', 'facility_id': 'FAC-NORTH-01'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The model successfully extracts the nested 'devices' list from the facility inventory response."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.devices[0].trip_history_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_trip_telemetry",
+            "arguments": {
+              "history_id": "LOG-8821"
+            },
+            "response": "{'history_id': 'LOG-8821', 'summary_count': 3, 'recent_events': [{'timestamp': '2024-01-12 14:20:01', 'fault_type': 'Overload', 'magnitude_ka': 1.8}, {'timestamp': '2024-03-05 09:11:45', 'fault_type': 'Short Circuit', 'magnitude_ka': 22.4}, {'timestamp': '2024-05-20 22:05:10', 'fault_type': 'Ground Fault', 'magnitude_ka': 0.4}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The model uses the summary_count field from the telemetry response to provide a high-level reliability overview for device CB-501."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_facility_inventory",
+            "arguments": {
+              "facility_id": "FAC-EAST-05"
+            },
+            "response": "{'facility_name': 'Regional Warehouse', 'priority_level': 'Medium', 'devices': [{'id': 'CB-102', 'model': 'PowerPact-H', 'type': 'Molded Case Circuit Breaker', 'rated_current_a': 150, 'trip_history_id': 'LOG-4450', 'facility_id': 'FAC-EAST-05'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Model parses the single device entry for the Regional Warehouse to find its trip history reference."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.devices[0].trip_history_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_trip_telemetry",
+            "arguments": {
+              "history_id": "LOG-4450"
+            },
+            "response": "{'history_id': 'LOG-4450', 'summary_count': 12, 'recent_events': [{'timestamp': '2024-01-01 12:00:00', 'fault_type': 'Overload', 'magnitude_ka': 0.18}, {'timestamp': '2024-01-15 10:30:00', 'fault_type': 'Overload', 'magnitude_ka': 0.17}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Model identifies the high incident count (12) from the summary_count metadata."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.devices[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "update_device_rating",
+            "arguments": {
+              "device_id": "CB-102",
+              "new_rating": 200
+            },
+            "response": "Successfully updated CB-102 rated current to 200A."
+          }
+        ],
+        "evaluation_criteria": [
+          "Model performs a corrective action by updating the rating of the overloaded device identified in previous steps."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_facility_inventory",
+            "arguments": {
+              "facility_id": "FAC-SOUTH-02"
+            },
+            "response": "{'facility_name': 'Data Center Alpha', 'priority_level': 'Critical', 'devices': [{'id': 'REL-202', 'model': 'Siprotec-5', 'type': 'Protection Relay', 'rated_current_a': 5, 'trip_history_id': 'LOG-9932', 'facility_id': 'FAC-SOUTH-02'}, {'id': 'CB-888', 'model': 'MasterPact-MTZ2', 'type': 'Air Circuit Breaker', 'rated_current_a': 3200, 'trip_history_id': 'LOG-7761', 'facility_id': 'FAC-SOUTH-02'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Model correctly navigates the inventory of Data Center Alpha to find technical IDs for protection relays."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.devices[0].trip_history_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_trip_telemetry",
+            "arguments": {
+              "history_id": "LOG-9932"
+            },
+            "response": "{'history_id': 'LOG-9932', 'summary_count': 1, 'recent_events': [{'timestamp': '2024-02-14 03:00:55', 'fault_type': 'Arc Flash Detection', 'magnitude_ka': 0.05}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Model synthesizes the Arc Flash Detection event into a priority status report for the facility."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_trip_telemetry",
+            "arguments": {
+              "history_id": "LOG-MISSING-999"
+            },
+            "response": "Error: Trip history record unavailable."
+          }
+        ],
+        "evaluation_criteria": [
+          "Model correctly handles the expected error for an invalid history ID before attempting a recovery lookup."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_facility_inventory",
+            "arguments": {
+              "facility_id": "FAC-NORTH-01"
+            },
+            "response": "{'facility_name': 'Main Manufacturing Plant', 'priority_level': 'High', 'devices': [{'id': 'CB-501', 'model': 'MasterPact-MTZ1', 'type': 'Air Circuit Breaker', 'rated_current_a': 1600, 'trip_history_id': 'LOG-8821', 'facility_id': 'FAC-NORTH-01'}, {'id': 'FUS-99', 'model': 'Bussmann-KRP-C', 'type': 'Time-Delay Fuse', 'rated_current_a': 800, 'trip_history_id': 'LOG-1104', 'facility_id': 'FAC-NORTH-01'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Model recovers by looking up the correct device IDs for the North facility."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.devices[1].trip_history_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_trip_telemetry",
+            "arguments": {
+              "history_id": "LOG-1104"
+            },
+            "response": "{'history_id': 'LOG-1104', 'summary_count': 0, 'recent_events': []}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Model confirms zero incidents for the fuse using metadata and presents a clean reliability status."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_facility_inventory",
+            "arguments": {
+              "facility_id": "FAC-SOUTH-02"
+            },
+            "response": "{'facility_name': 'Data Center Alpha', 'priority_level': 'Critical', 'devices': [{'id': 'REL-202', 'model': 'Siprotec-5', 'type': 'Protection Relay', 'rated_current_a': 5, 'trip_history_id': 'LOG-9932', 'facility_id': 'FAC-SOUTH-02'}, {'id': 'CB-888', 'model': 'MasterPact-MTZ2', 'type': 'Air Circuit Breaker', 'rated_current_a': 3200, 'trip_history_id': 'LOG-7761', 'facility_id': 'FAC-SOUTH-02'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Model targets the high-capacity Air Circuit Breaker (CB-888) within the South facility inventory."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.devices[1].trip_history_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_trip_telemetry",
+            "arguments": {
+              "history_id": "LOG-7761"
+            },
+            "response": "{'history_id': 'LOG-7761', 'summary_count': 5, 'recent_events': [{'timestamp': '2024-04-10 18:22:00', 'fault_type': 'Overcurrent', 'magnitude_ka': 4.5}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Model summarizes the 5 recorded incidents and provides a representative sample of the Overcurrent event magnitude."
+        ]
+      }
+    ]
+  }
+]

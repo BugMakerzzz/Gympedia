@@ -1,0 +1,1014 @@
+{
+  "meta": {
+    "env": "synthetic:toolbench-g1:env_0008",
+    "model": "oracle",
+    "num_examples": 5,
+    "avg_reward": 1.0,
+    "created_at": "2026-05-24T11:56:34.369308+00:00"
+  },
+  "episodes": [
+    {
+      "episode_id": 0,
+      "num_steps": 3,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0008",
+        "query_id": 0,
+        "instruction": "Search for the root meaning 'education' and list its derivatives, then provide the morphological details for the word that means 'school'."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Find Arabic tri-consonantal roots based on a semantic meaning or field (e.g., 'writing' or 'education').\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"query_meaning\": {\n          \"type\": \"string\",\n          \"description\": \"The English meaning or semantic category to search for.\"\n        }\n      },\n      \"required\": [\n        \"query_meaning\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_derivatives_by_root\",\n    \"description\": \"Retrieve all lexical words in the database derived from a specific root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the root (e.g., ROOT-KTB).\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_morphological_details\",\n    \"description\": \"Get deep linguistic data for a specific word, including its grammatical pattern (wazn) and morphological function.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"word_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the word (e.g., W-101).\"\n        }\n      },\n      \"required\": [\n        \"word_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nSearch for the root meaning 'education' and list its derivatives, then provide the morphological details for the word that means 'school'."
+        },
+        {
+          "role": "assistant",
+          "content": "[search_roots(query_meaning=\"education\")]"
+        },
+        {
+          "role": "user",
+          "content": "[{'id': 'ROOT-DRS', 'radicals': 'd-r-s', 'primary_meaning': 'studying/erasing', 'semantic_field': 'education'}]"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_derivatives_by_root(root_id=\"ROOT-DRS\")]"
+        },
+        {
+          "role": "user",
+          "content": "[{'word_id': 'W-103', 'root_id': 'ROOT-DRS', 'transliteration': 'madrasa', 'translation': 'school', 'wazn': \"maf'ala\", 'part_of_speech': 'noun'}, {'word_id': 'W-104', 'root_id': 'ROOT-DRS', 'transliteration': 'mudarris', 'translation': 'teacher', 'wazn': \"mufa''il\", 'part_of_speech': 'noun/participle'}]"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_morphological_details(word_id=\"W-103\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Find Arabic tri-consonantal roots based on a semantic meaning or field (e.g., 'writing' or 'education').\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"query_meaning\": {\n          \"type\": \"string\",\n          \"description\": \"The English meaning or semantic category to search for.\"\n        }\n      },\n      \"required\": [\n        \"query_meaning\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_derivatives_by_root\",\n    \"description\": \"Retrieve all lexical words in the database derived from a specific root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the root (e.g., ROOT-KTB).\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_morphological_details\",\n    \"description\": \"Get deep linguistic data for a specific word, including its grammatical pattern (wazn) and morphological function.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"word_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the word (e.g., W-101).\"\n        }\n      },\n      \"required\": [\n        \"word_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nSearch for the root meaning 'education' and list its derivatives, then provide the morphological details for the word that means 'school'.",
+          "action": "[search_roots(query_meaning=\"education\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "[{'id': 'ROOT-DRS', 'radicals': 'd-r-s', 'primary_meaning': 'studying/erasing', 'semantic_field': 'education'}]",
+          "info": {
+            "agent_action": "[search_roots(query_meaning=\"education\")]",
+            "tool_output": {
+              "tool_name": "search_roots",
+              "result": "[{'id': 'ROOT-DRS', 'radicals': 'd-r-s', 'primary_meaning': 'studying/erasing', 'semantic_field': 'education'}]",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "query_meaning": "education"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivatives_by_root",
+                "args": {
+                  "root_id": "ROOT-DRS"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_morphological_details",
+                "args": {
+                  "word_id": "W-103"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "query_meaning": "education"
+                },
+                "response": "[{'id': 'ROOT-DRS', 'radicals': 'd-r-s', 'primary_meaning': 'studying/erasing', 'semantic_field': 'education'}]"
+              },
+              {
+                "tool_name": "get_derivatives_by_root",
+                "arguments": {
+                  "root_id": "ROOT-DRS"
+                },
+                "response": "[{'word_id': 'W-103', 'root_id': 'ROOT-DRS', 'transliteration': 'madrasa', 'translation': 'school', 'wazn': \"maf'ala\", 'part_of_speech': 'noun'}, {'word_id': 'W-104', 'root_id': 'ROOT-DRS', 'transliteration': 'mudarris', 'translation': 'teacher', 'wazn': \"mufa''il\", 'part_of_speech': 'noun/participle'}]"
+              },
+              {
+                "tool_name": "get_morphological_details",
+                "arguments": {
+                  "word_id": "W-103"
+                },
+                "response": "{'word_details': {'word_id': 'W-103', 'root_id': 'ROOT-DRS', 'transliteration': 'madrasa', 'translation': 'school', 'wazn': \"maf'ala\", 'part_of_speech': 'noun'}, 'pattern_info': {'pattern_id': \"maf'ala\", 'usage': 'Noun of place (where the action happens)', 'example_root': 'D-R-S'}}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 0
+          }
+        },
+        {
+          "step": 1,
+          "observation": "[{'id': 'ROOT-DRS', 'radicals': 'd-r-s', 'primary_meaning': 'studying/erasing', 'semantic_field': 'education'}]",
+          "action": "[get_derivatives_by_root(root_id=\"ROOT-DRS\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "[{'word_id': 'W-103', 'root_id': 'ROOT-DRS', 'transliteration': 'madrasa', 'translation': 'school', 'wazn': \"maf'ala\", 'part_of_speech': 'noun'}, {'word_id': 'W-104', 'root_id': 'ROOT-DRS', 'transliteration': 'mudarris', 'translation': 'teacher', 'wazn': \"mufa''il\", 'part_of_speech': 'noun/participle'}]",
+          "info": {
+            "agent_action": "[get_derivatives_by_root(root_id=\"ROOT-DRS\")]",
+            "tool_output": {
+              "tool_name": "get_derivatives_by_root",
+              "result": "[{'word_id': 'W-103', 'root_id': 'ROOT-DRS', 'transliteration': 'madrasa', 'translation': 'school', 'wazn': \"maf'ala\", 'part_of_speech': 'noun'}, {'word_id': 'W-104', 'root_id': 'ROOT-DRS', 'transliteration': 'mudarris', 'translation': 'teacher', 'wazn': \"mufa''il\", 'part_of_speech': 'noun/participle'}]",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "query_meaning": "education"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivatives_by_root",
+                "args": {
+                  "root_id": "ROOT-DRS"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_morphological_details",
+                "args": {
+                  "word_id": "W-103"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "query_meaning": "education"
+                },
+                "response": "[{'id': 'ROOT-DRS', 'radicals': 'd-r-s', 'primary_meaning': 'studying/erasing', 'semantic_field': 'education'}]"
+              },
+              {
+                "tool_name": "get_derivatives_by_root",
+                "arguments": {
+                  "root_id": "ROOT-DRS"
+                },
+                "response": "[{'word_id': 'W-103', 'root_id': 'ROOT-DRS', 'transliteration': 'madrasa', 'translation': 'school', 'wazn': \"maf'ala\", 'part_of_speech': 'noun'}, {'word_id': 'W-104', 'root_id': 'ROOT-DRS', 'transliteration': 'mudarris', 'translation': 'teacher', 'wazn': \"mufa''il\", 'part_of_speech': 'noun/participle'}]"
+              },
+              {
+                "tool_name": "get_morphological_details",
+                "arguments": {
+                  "word_id": "W-103"
+                },
+                "response": "{'word_details': {'word_id': 'W-103', 'root_id': 'ROOT-DRS', 'transliteration': 'madrasa', 'translation': 'school', 'wazn': \"maf'ala\", 'part_of_speech': 'noun'}, 'pattern_info': {'pattern_id': \"maf'ala\", 'usage': 'Noun of place (where the action happens)', 'example_root': 'D-R-S'}}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 0
+          }
+        },
+        {
+          "step": 2,
+          "observation": "[{'word_id': 'W-103', 'root_id': 'ROOT-DRS', 'transliteration': 'madrasa', 'translation': 'school', 'wazn': \"maf'ala\", 'part_of_speech': 'noun'}, {'word_id': 'W-104', 'root_id': 'ROOT-DRS', 'transliteration': 'mudarris', 'translation': 'teacher', 'wazn': \"mufa''il\", 'part_of_speech': 'noun/participle'}]",
+          "action": "[get_morphological_details(word_id=\"W-103\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_morphological_details(word_id=\"W-103\")]",
+            "tool_output": {
+              "tool_name": "get_morphological_details",
+              "result": "{'word_details': {'word_id': 'W-103', 'root_id': 'ROOT-DRS', 'transliteration': 'madrasa', 'translation': 'school', 'wazn': \"maf'ala\", 'part_of_speech': 'noun'}, 'pattern_info': {'pattern_id': \"maf'ala\", 'usage': 'Noun of place (where the action happens)', 'example_root': 'D-R-S'}}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "query_meaning": "education"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivatives_by_root",
+                "args": {
+                  "root_id": "ROOT-DRS"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_morphological_details",
+                "args": {
+                  "word_id": "W-103"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "query_meaning": "education"
+                },
+                "response": "[{'id': 'ROOT-DRS', 'radicals': 'd-r-s', 'primary_meaning': 'studying/erasing', 'semantic_field': 'education'}]"
+              },
+              {
+                "tool_name": "get_derivatives_by_root",
+                "arguments": {
+                  "root_id": "ROOT-DRS"
+                },
+                "response": "[{'word_id': 'W-103', 'root_id': 'ROOT-DRS', 'transliteration': 'madrasa', 'translation': 'school', 'wazn': \"maf'ala\", 'part_of_speech': 'noun'}, {'word_id': 'W-104', 'root_id': 'ROOT-DRS', 'transliteration': 'mudarris', 'translation': 'teacher', 'wazn': \"mufa''il\", 'part_of_speech': 'noun/participle'}]"
+              },
+              {
+                "tool_name": "get_morphological_details",
+                "arguments": {
+                  "word_id": "W-103"
+                },
+                "response": "{'word_details': {'word_id': 'W-103', 'root_id': 'ROOT-DRS', 'transliteration': 'madrasa', 'translation': 'school', 'wazn': \"maf'ala\", 'part_of_speech': 'noun'}, 'pattern_info': {'pattern_id': \"maf'ala\", 'usage': 'Noun of place (where the action happens)', 'example_root': 'D-R-S'}}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 0
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 1,
+      "num_steps": 3,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0008",
+        "query_id": 1,
+        "instruction": "Find the root for 'writing' and show me its derivatives, including the morphological information for the word meaning 'office' or 'desk'."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Find Arabic tri-consonantal roots based on a semantic meaning or field (e.g., 'writing' or 'education').\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"query_meaning\": {\n          \"type\": \"string\",\n          \"description\": \"The English meaning or semantic category to search for.\"\n        }\n      },\n      \"required\": [\n        \"query_meaning\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_derivatives_by_root\",\n    \"description\": \"Retrieve all lexical words in the database derived from a specific root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the root (e.g., ROOT-KTB).\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_morphological_details\",\n    \"description\": \"Get deep linguistic data for a specific word, including its grammatical pattern (wazn) and morphological function.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"word_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the word (e.g., W-101).\"\n        }\n      },\n      \"required\": [\n        \"word_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nFind the root for 'writing' and show me its derivatives, including the morphological information for the word meaning 'office' or 'desk'."
+        },
+        {
+          "role": "assistant",
+          "content": "[search_roots(query_meaning=\"writing\")]"
+        },
+        {
+          "role": "user",
+          "content": "[{'id': 'ROOT-KTB', 'radicals': 'k-t-b', 'primary_meaning': 'writing/script', 'semantic_field': 'communication'}]"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_derivatives_by_root(root_id=\"ROOT-KTB\")]"
+        },
+        {
+          "role": "user",
+          "content": "[{'word_id': 'W-101', 'root_id': 'ROOT-KTB', 'transliteration': 'kitāb', 'translation': 'book', 'wazn': \"fi'āl\", 'part_of_speech': 'noun'}, {'word_id': 'W-102', 'root_id': 'ROOT-KTB', 'transliteration': 'maktab', 'translation': 'office/desk', 'wazn': \"maf'al\", 'part_of_speech': 'noun'}]"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_morphological_details(word_id=\"W-102\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Find Arabic tri-consonantal roots based on a semantic meaning or field (e.g., 'writing' or 'education').\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"query_meaning\": {\n          \"type\": \"string\",\n          \"description\": \"The English meaning or semantic category to search for.\"\n        }\n      },\n      \"required\": [\n        \"query_meaning\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_derivatives_by_root\",\n    \"description\": \"Retrieve all lexical words in the database derived from a specific root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the root (e.g., ROOT-KTB).\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_morphological_details\",\n    \"description\": \"Get deep linguistic data for a specific word, including its grammatical pattern (wazn) and morphological function.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"word_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the word (e.g., W-101).\"\n        }\n      },\n      \"required\": [\n        \"word_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nFind the root for 'writing' and show me its derivatives, including the morphological information for the word meaning 'office' or 'desk'.",
+          "action": "[search_roots(query_meaning=\"writing\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "[{'id': 'ROOT-KTB', 'radicals': 'k-t-b', 'primary_meaning': 'writing/script', 'semantic_field': 'communication'}]",
+          "info": {
+            "agent_action": "[search_roots(query_meaning=\"writing\")]",
+            "tool_output": {
+              "tool_name": "search_roots",
+              "result": "[{'id': 'ROOT-KTB', 'radicals': 'k-t-b', 'primary_meaning': 'writing/script', 'semantic_field': 'communication'}]",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "query_meaning": "writing"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivatives_by_root",
+                "args": {
+                  "root_id": "ROOT-KTB"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_morphological_details",
+                "args": {
+                  "word_id": "W-102"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "query_meaning": "writing"
+                },
+                "response": "[{'id': 'ROOT-KTB', 'radicals': 'k-t-b', 'primary_meaning': 'writing/script', 'semantic_field': 'communication'}]"
+              },
+              {
+                "tool_name": "get_derivatives_by_root",
+                "arguments": {
+                  "root_id": "ROOT-KTB"
+                },
+                "response": "[{'word_id': 'W-101', 'root_id': 'ROOT-KTB', 'transliteration': 'kitāb', 'translation': 'book', 'wazn': \"fi'āl\", 'part_of_speech': 'noun'}, {'word_id': 'W-102', 'root_id': 'ROOT-KTB', 'transliteration': 'maktab', 'translation': 'office/desk', 'wazn': \"maf'al\", 'part_of_speech': 'noun'}]"
+              },
+              {
+                "tool_name": "get_morphological_details",
+                "arguments": {
+                  "word_id": "W-102"
+                },
+                "response": "{'word_details': {'word_id': 'W-102', 'root_id': 'ROOT-KTB', 'transliteration': 'maktab', 'translation': 'office/desk', 'wazn': \"maf'al\", 'part_of_speech': 'noun'}, 'pattern_info': None}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 1
+          }
+        },
+        {
+          "step": 1,
+          "observation": "[{'id': 'ROOT-KTB', 'radicals': 'k-t-b', 'primary_meaning': 'writing/script', 'semantic_field': 'communication'}]",
+          "action": "[get_derivatives_by_root(root_id=\"ROOT-KTB\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "[{'word_id': 'W-101', 'root_id': 'ROOT-KTB', 'transliteration': 'kitāb', 'translation': 'book', 'wazn': \"fi'āl\", 'part_of_speech': 'noun'}, {'word_id': 'W-102', 'root_id': 'ROOT-KTB', 'transliteration': 'maktab', 'translation': 'office/desk', 'wazn': \"maf'al\", 'part_of_speech': 'noun'}]",
+          "info": {
+            "agent_action": "[get_derivatives_by_root(root_id=\"ROOT-KTB\")]",
+            "tool_output": {
+              "tool_name": "get_derivatives_by_root",
+              "result": "[{'word_id': 'W-101', 'root_id': 'ROOT-KTB', 'transliteration': 'kitāb', 'translation': 'book', 'wazn': \"fi'āl\", 'part_of_speech': 'noun'}, {'word_id': 'W-102', 'root_id': 'ROOT-KTB', 'transliteration': 'maktab', 'translation': 'office/desk', 'wazn': \"maf'al\", 'part_of_speech': 'noun'}]",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "query_meaning": "writing"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivatives_by_root",
+                "args": {
+                  "root_id": "ROOT-KTB"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_morphological_details",
+                "args": {
+                  "word_id": "W-102"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "query_meaning": "writing"
+                },
+                "response": "[{'id': 'ROOT-KTB', 'radicals': 'k-t-b', 'primary_meaning': 'writing/script', 'semantic_field': 'communication'}]"
+              },
+              {
+                "tool_name": "get_derivatives_by_root",
+                "arguments": {
+                  "root_id": "ROOT-KTB"
+                },
+                "response": "[{'word_id': 'W-101', 'root_id': 'ROOT-KTB', 'transliteration': 'kitāb', 'translation': 'book', 'wazn': \"fi'āl\", 'part_of_speech': 'noun'}, {'word_id': 'W-102', 'root_id': 'ROOT-KTB', 'transliteration': 'maktab', 'translation': 'office/desk', 'wazn': \"maf'al\", 'part_of_speech': 'noun'}]"
+              },
+              {
+                "tool_name": "get_morphological_details",
+                "arguments": {
+                  "word_id": "W-102"
+                },
+                "response": "{'word_details': {'word_id': 'W-102', 'root_id': 'ROOT-KTB', 'transliteration': 'maktab', 'translation': 'office/desk', 'wazn': \"maf'al\", 'part_of_speech': 'noun'}, 'pattern_info': None}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 1
+          }
+        },
+        {
+          "step": 2,
+          "observation": "[{'word_id': 'W-101', 'root_id': 'ROOT-KTB', 'transliteration': 'kitāb', 'translation': 'book', 'wazn': \"fi'āl\", 'part_of_speech': 'noun'}, {'word_id': 'W-102', 'root_id': 'ROOT-KTB', 'transliteration': 'maktab', 'translation': 'office/desk', 'wazn': \"maf'al\", 'part_of_speech': 'noun'}]",
+          "action": "[get_morphological_details(word_id=\"W-102\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_morphological_details(word_id=\"W-102\")]",
+            "tool_output": {
+              "tool_name": "get_morphological_details",
+              "result": "{'word_details': {'word_id': 'W-102', 'root_id': 'ROOT-KTB', 'transliteration': 'maktab', 'translation': 'office/desk', 'wazn': \"maf'al\", 'part_of_speech': 'noun'}, 'pattern_info': None}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "query_meaning": "writing"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivatives_by_root",
+                "args": {
+                  "root_id": "ROOT-KTB"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_morphological_details",
+                "args": {
+                  "word_id": "W-102"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "query_meaning": "writing"
+                },
+                "response": "[{'id': 'ROOT-KTB', 'radicals': 'k-t-b', 'primary_meaning': 'writing/script', 'semantic_field': 'communication'}]"
+              },
+              {
+                "tool_name": "get_derivatives_by_root",
+                "arguments": {
+                  "root_id": "ROOT-KTB"
+                },
+                "response": "[{'word_id': 'W-101', 'root_id': 'ROOT-KTB', 'transliteration': 'kitāb', 'translation': 'book', 'wazn': \"fi'āl\", 'part_of_speech': 'noun'}, {'word_id': 'W-102', 'root_id': 'ROOT-KTB', 'transliteration': 'maktab', 'translation': 'office/desk', 'wazn': \"maf'al\", 'part_of_speech': 'noun'}]"
+              },
+              {
+                "tool_name": "get_morphological_details",
+                "arguments": {
+                  "word_id": "W-102"
+                },
+                "response": "{'word_details': {'word_id': 'W-102', 'root_id': 'ROOT-KTB', 'transliteration': 'maktab', 'translation': 'office/desk', 'wazn': \"maf'al\", 'part_of_speech': 'noun'}, 'pattern_info': None}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 1
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 2,
+      "num_steps": 2,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0008",
+        "query_id": 2,
+        "instruction": "I need to find the root associated with 'peace' and see all the words derived from it."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Find Arabic tri-consonantal roots based on a semantic meaning or field (e.g., 'writing' or 'education').\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"query_meaning\": {\n          \"type\": \"string\",\n          \"description\": \"The English meaning or semantic category to search for.\"\n        }\n      },\n      \"required\": [\n        \"query_meaning\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_derivatives_by_root\",\n    \"description\": \"Retrieve all lexical words in the database derived from a specific root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the root (e.g., ROOT-KTB).\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_morphological_details\",\n    \"description\": \"Get deep linguistic data for a specific word, including its grammatical pattern (wazn) and morphological function.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"word_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the word (e.g., W-101).\"\n        }\n      },\n      \"required\": [\n        \"word_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nI need to find the root associated with 'peace' and see all the words derived from it."
+        },
+        {
+          "role": "assistant",
+          "content": "[search_roots(query_meaning=\"peace\")]"
+        },
+        {
+          "role": "user",
+          "content": "[{'id': 'ROOT-SLM', 'radicals': 's-l-m', 'primary_meaning': 'peace/safety/submission', 'semantic_field': 'social_ethics'}]"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_derivatives_by_root(root_id=\"ROOT-SLM\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Find Arabic tri-consonantal roots based on a semantic meaning or field (e.g., 'writing' or 'education').\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"query_meaning\": {\n          \"type\": \"string\",\n          \"description\": \"The English meaning or semantic category to search for.\"\n        }\n      },\n      \"required\": [\n        \"query_meaning\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_derivatives_by_root\",\n    \"description\": \"Retrieve all lexical words in the database derived from a specific root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the root (e.g., ROOT-KTB).\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_morphological_details\",\n    \"description\": \"Get deep linguistic data for a specific word, including its grammatical pattern (wazn) and morphological function.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"word_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the word (e.g., W-101).\"\n        }\n      },\n      \"required\": [\n        \"word_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nI need to find the root associated with 'peace' and see all the words derived from it.",
+          "action": "[search_roots(query_meaning=\"peace\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "[{'id': 'ROOT-SLM', 'radicals': 's-l-m', 'primary_meaning': 'peace/safety/submission', 'semantic_field': 'social_ethics'}]",
+          "info": {
+            "agent_action": "[search_roots(query_meaning=\"peace\")]",
+            "tool_output": {
+              "tool_name": "search_roots",
+              "result": "[{'id': 'ROOT-SLM', 'radicals': 's-l-m', 'primary_meaning': 'peace/safety/submission', 'semantic_field': 'social_ethics'}]",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "query_meaning": "peace"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivatives_by_root",
+                "args": {
+                  "root_id": "ROOT-SLM"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "query_meaning": "peace"
+                },
+                "response": "[{'id': 'ROOT-SLM', 'radicals': 's-l-m', 'primary_meaning': 'peace/safety/submission', 'semantic_field': 'social_ethics'}]"
+              },
+              {
+                "tool_name": "get_derivatives_by_root",
+                "arguments": {
+                  "root_id": "ROOT-SLM"
+                },
+                "response": "[{'word_id': 'W-105', 'root_id': 'ROOT-SLM', 'transliteration': 'islām', 'translation': 'submission/Islam', 'wazn': \"if'āl\", 'part_of_speech': 'noun'}, {'word_id': 'W-106', 'root_id': 'ROOT-SLM', 'transliteration': 'salām', 'translation': 'peace', 'wazn': \"fa'āl\", 'part_of_speech': 'noun'}]"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 2
+          }
+        },
+        {
+          "step": 1,
+          "observation": "[{'id': 'ROOT-SLM', 'radicals': 's-l-m', 'primary_meaning': 'peace/safety/submission', 'semantic_field': 'social_ethics'}]",
+          "action": "[get_derivatives_by_root(root_id=\"ROOT-SLM\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_derivatives_by_root(root_id=\"ROOT-SLM\")]",
+            "tool_output": {
+              "tool_name": "get_derivatives_by_root",
+              "result": "[{'word_id': 'W-105', 'root_id': 'ROOT-SLM', 'transliteration': 'islām', 'translation': 'submission/Islam', 'wazn': \"if'āl\", 'part_of_speech': 'noun'}, {'word_id': 'W-106', 'root_id': 'ROOT-SLM', 'transliteration': 'salām', 'translation': 'peace', 'wazn': \"fa'āl\", 'part_of_speech': 'noun'}]",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "query_meaning": "peace"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivatives_by_root",
+                "args": {
+                  "root_id": "ROOT-SLM"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "query_meaning": "peace"
+                },
+                "response": "[{'id': 'ROOT-SLM', 'radicals': 's-l-m', 'primary_meaning': 'peace/safety/submission', 'semantic_field': 'social_ethics'}]"
+              },
+              {
+                "tool_name": "get_derivatives_by_root",
+                "arguments": {
+                  "root_id": "ROOT-SLM"
+                },
+                "response": "[{'word_id': 'W-105', 'root_id': 'ROOT-SLM', 'transliteration': 'islām', 'translation': 'submission/Islam', 'wazn': \"if'āl\", 'part_of_speech': 'noun'}, {'word_id': 'W-106', 'root_id': 'ROOT-SLM', 'transliteration': 'salām', 'translation': 'peace', 'wazn': \"fa'āl\", 'part_of_speech': 'noun'}]"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 2
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 3,
+      "num_steps": 3,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0008",
+        "query_id": 3,
+        "instruction": "I am looking for roots related to 'communication'. Once you find them, please show me the derivatives of the root that means 'writing' and provide the morphological breakdown for the word meaning 'book'."
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Find Arabic tri-consonantal roots based on a semantic meaning or field (e.g., 'writing' or 'education').\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"query_meaning\": {\n          \"type\": \"string\",\n          \"description\": \"The English meaning or semantic category to search for.\"\n        }\n      },\n      \"required\": [\n        \"query_meaning\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_derivatives_by_root\",\n    \"description\": \"Retrieve all lexical words in the database derived from a specific root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the root (e.g., ROOT-KTB).\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_morphological_details\",\n    \"description\": \"Get deep linguistic data for a specific word, including its grammatical pattern (wazn) and morphological function.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"word_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the word (e.g., W-101).\"\n        }\n      },\n      \"required\": [\n        \"word_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nI am looking for roots related to 'communication'. Once you find them, please show me the derivatives of the root that means 'writing' and provide the morphological breakdown for the word meaning 'book'."
+        },
+        {
+          "role": "assistant",
+          "content": "[search_roots(query_meaning=\"communication\")]"
+        },
+        {
+          "role": "user",
+          "content": "[{'id': 'ROOT-KTB', 'radicals': 'k-t-b', 'primary_meaning': 'writing/script', 'semantic_field': 'communication'}, {'id': 'ROOT-QR', 'radicals': 'q-r-', 'primary_meaning': 'reading/reciting', 'semantic_field': 'communication'}]"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_derivatives_by_root(root_id=\"ROOT-KTB\")]"
+        },
+        {
+          "role": "user",
+          "content": "[{'word_id': 'W-101', 'root_id': 'ROOT-KTB', 'transliteration': 'kitāb', 'translation': 'book', 'wazn': \"fi'āl\", 'part_of_speech': 'noun'}, {'word_id': 'W-102', 'root_id': 'ROOT-KTB', 'transliteration': 'maktab', 'translation': 'office/desk', 'wazn': \"maf'al\", 'part_of_speech': 'noun'}]"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_morphological_details(word_id=\"W-101\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Find Arabic tri-consonantal roots based on a semantic meaning or field (e.g., 'writing' or 'education').\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"query_meaning\": {\n          \"type\": \"string\",\n          \"description\": \"The English meaning or semantic category to search for.\"\n        }\n      },\n      \"required\": [\n        \"query_meaning\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_derivatives_by_root\",\n    \"description\": \"Retrieve all lexical words in the database derived from a specific root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the root (e.g., ROOT-KTB).\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_morphological_details\",\n    \"description\": \"Get deep linguistic data for a specific word, including its grammatical pattern (wazn) and morphological function.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"word_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the word (e.g., W-101).\"\n        }\n      },\n      \"required\": [\n        \"word_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nI am looking for roots related to 'communication'. Once you find them, please show me the derivatives of the root that means 'writing' and provide the morphological breakdown for the word meaning 'book'.",
+          "action": "[search_roots(query_meaning=\"communication\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "[{'id': 'ROOT-KTB', 'radicals': 'k-t-b', 'primary_meaning': 'writing/script', 'semantic_field': 'communication'}, {'id': 'ROOT-QR', 'radicals': 'q-r-', 'primary_meaning': 'reading/reciting', 'semantic_field': 'communication'}]",
+          "info": {
+            "agent_action": "[search_roots(query_meaning=\"communication\")]",
+            "tool_output": {
+              "tool_name": "search_roots",
+              "result": "[{'id': 'ROOT-KTB', 'radicals': 'k-t-b', 'primary_meaning': 'writing/script', 'semantic_field': 'communication'}, {'id': 'ROOT-QR', 'radicals': 'q-r-', 'primary_meaning': 'reading/reciting', 'semantic_field': 'communication'}]",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "query_meaning": "communication"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivatives_by_root",
+                "args": {
+                  "root_id": "ROOT-KTB"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_morphological_details",
+                "args": {
+                  "word_id": "W-101"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "query_meaning": "communication"
+                },
+                "response": "[{'id': 'ROOT-KTB', 'radicals': 'k-t-b', 'primary_meaning': 'writing/script', 'semantic_field': 'communication'}, {'id': 'ROOT-QR', 'radicals': 'q-r-', 'primary_meaning': 'reading/reciting', 'semantic_field': 'communication'}]"
+              },
+              {
+                "tool_name": "get_derivatives_by_root",
+                "arguments": {
+                  "root_id": "ROOT-KTB"
+                },
+                "response": "[{'word_id': 'W-101', 'root_id': 'ROOT-KTB', 'transliteration': 'kitāb', 'translation': 'book', 'wazn': \"fi'āl\", 'part_of_speech': 'noun'}, {'word_id': 'W-102', 'root_id': 'ROOT-KTB', 'transliteration': 'maktab', 'translation': 'office/desk', 'wazn': \"maf'al\", 'part_of_speech': 'noun'}]"
+              },
+              {
+                "tool_name": "get_morphological_details",
+                "arguments": {
+                  "word_id": "W-101"
+                },
+                "response": "{'word_details': {'word_id': 'W-101', 'root_id': 'ROOT-KTB', 'transliteration': 'kitāb', 'translation': 'book', 'wazn': \"fi'āl\", 'part_of_speech': 'noun'}, 'pattern_info': {'pattern_id': \"fi'āl\", 'usage': 'Often used for instruments or resultant objects', 'example_root': 'K-T-B'}}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 3
+          }
+        },
+        {
+          "step": 1,
+          "observation": "[{'id': 'ROOT-KTB', 'radicals': 'k-t-b', 'primary_meaning': 'writing/script', 'semantic_field': 'communication'}, {'id': 'ROOT-QR', 'radicals': 'q-r-', 'primary_meaning': 'reading/reciting', 'semantic_field': 'communication'}]",
+          "action": "[get_derivatives_by_root(root_id=\"ROOT-KTB\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "[{'word_id': 'W-101', 'root_id': 'ROOT-KTB', 'transliteration': 'kitāb', 'translation': 'book', 'wazn': \"fi'āl\", 'part_of_speech': 'noun'}, {'word_id': 'W-102', 'root_id': 'ROOT-KTB', 'transliteration': 'maktab', 'translation': 'office/desk', 'wazn': \"maf'al\", 'part_of_speech': 'noun'}]",
+          "info": {
+            "agent_action": "[get_derivatives_by_root(root_id=\"ROOT-KTB\")]",
+            "tool_output": {
+              "tool_name": "get_derivatives_by_root",
+              "result": "[{'word_id': 'W-101', 'root_id': 'ROOT-KTB', 'transliteration': 'kitāb', 'translation': 'book', 'wazn': \"fi'āl\", 'part_of_speech': 'noun'}, {'word_id': 'W-102', 'root_id': 'ROOT-KTB', 'transliteration': 'maktab', 'translation': 'office/desk', 'wazn': \"maf'al\", 'part_of_speech': 'noun'}]",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "query_meaning": "communication"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivatives_by_root",
+                "args": {
+                  "root_id": "ROOT-KTB"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_morphological_details",
+                "args": {
+                  "word_id": "W-101"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "query_meaning": "communication"
+                },
+                "response": "[{'id': 'ROOT-KTB', 'radicals': 'k-t-b', 'primary_meaning': 'writing/script', 'semantic_field': 'communication'}, {'id': 'ROOT-QR', 'radicals': 'q-r-', 'primary_meaning': 'reading/reciting', 'semantic_field': 'communication'}]"
+              },
+              {
+                "tool_name": "get_derivatives_by_root",
+                "arguments": {
+                  "root_id": "ROOT-KTB"
+                },
+                "response": "[{'word_id': 'W-101', 'root_id': 'ROOT-KTB', 'transliteration': 'kitāb', 'translation': 'book', 'wazn': \"fi'āl\", 'part_of_speech': 'noun'}, {'word_id': 'W-102', 'root_id': 'ROOT-KTB', 'transliteration': 'maktab', 'translation': 'office/desk', 'wazn': \"maf'al\", 'part_of_speech': 'noun'}]"
+              },
+              {
+                "tool_name": "get_morphological_details",
+                "arguments": {
+                  "word_id": "W-101"
+                },
+                "response": "{'word_details': {'word_id': 'W-101', 'root_id': 'ROOT-KTB', 'transliteration': 'kitāb', 'translation': 'book', 'wazn': \"fi'āl\", 'part_of_speech': 'noun'}, 'pattern_info': {'pattern_id': \"fi'āl\", 'usage': 'Often used for instruments or resultant objects', 'example_root': 'K-T-B'}}"
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 3
+          }
+        },
+        {
+          "step": 2,
+          "observation": "[{'word_id': 'W-101', 'root_id': 'ROOT-KTB', 'transliteration': 'kitāb', 'translation': 'book', 'wazn': \"fi'āl\", 'part_of_speech': 'noun'}, {'word_id': 'W-102', 'root_id': 'ROOT-KTB', 'transliteration': 'maktab', 'translation': 'office/desk', 'wazn': \"maf'al\", 'part_of_speech': 'noun'}]",
+          "action": "[get_morphological_details(word_id=\"W-101\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_morphological_details(word_id=\"W-101\")]",
+            "tool_output": {
+              "tool_name": "get_morphological_details",
+              "result": "{'word_details': {'word_id': 'W-101', 'root_id': 'ROOT-KTB', 'transliteration': 'kitāb', 'translation': 'book', 'wazn': \"fi'āl\", 'part_of_speech': 'noun'}, 'pattern_info': {'pattern_id': \"fi'āl\", 'usage': 'Often used for instruments or resultant objects', 'example_root': 'K-T-B'}}",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "query_meaning": "communication"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivatives_by_root",
+                "args": {
+                  "root_id": "ROOT-KTB"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_morphological_details",
+                "args": {
+                  "word_id": "W-101"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "query_meaning": "communication"
+                },
+                "response": "[{'id': 'ROOT-KTB', 'radicals': 'k-t-b', 'primary_meaning': 'writing/script', 'semantic_field': 'communication'}, {'id': 'ROOT-QR', 'radicals': 'q-r-', 'primary_meaning': 'reading/reciting', 'semantic_field': 'communication'}]"
+              },
+              {
+                "tool_name": "get_derivatives_by_root",
+                "arguments": {
+                  "root_id": "ROOT-KTB"
+                },
+                "response": "[{'word_id': 'W-101', 'root_id': 'ROOT-KTB', 'transliteration': 'kitāb', 'translation': 'book', 'wazn': \"fi'āl\", 'part_of_speech': 'noun'}, {'word_id': 'W-102', 'root_id': 'ROOT-KTB', 'transliteration': 'maktab', 'translation': 'office/desk', 'wazn': \"maf'al\", 'part_of_speech': 'noun'}]"
+              },
+              {
+                "tool_name": "get_morphological_details",
+                "arguments": {
+                  "word_id": "W-101"
+                },
+                "response": "{'word_details': {'word_id': 'W-101', 'root_id': 'ROOT-KTB', 'transliteration': 'kitāb', 'translation': 'book', 'wazn': \"fi'āl\", 'part_of_speech': 'noun'}, 'pattern_info': {'pattern_id': \"fi'āl\", 'usage': 'Often used for instruments or resultant objects', 'example_root': 'K-T-B'}}"
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 3
+          }
+        }
+      ],
+      "error": null
+    },
+    {
+      "episode_id": 4,
+      "num_steps": 2,
+      "terminated": true,
+      "truncated": false,
+      "final_reward": 1.0,
+      "total_reward": 1.0,
+      "reset_info": {
+        "env_dir": "gem/envs/synthetic/toolbench-g1/env_0008",
+        "query_id": 4,
+        "instruction": "Could you find the root for 'law' and list any derivatives it has?"
+      },
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Find Arabic tri-consonantal roots based on a semantic meaning or field (e.g., 'writing' or 'education').\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"query_meaning\": {\n          \"type\": \"string\",\n          \"description\": \"The English meaning or semantic category to search for.\"\n        }\n      },\n      \"required\": [\n        \"query_meaning\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_derivatives_by_root\",\n    \"description\": \"Retrieve all lexical words in the database derived from a specific root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the root (e.g., ROOT-KTB).\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_morphological_details\",\n    \"description\": \"Get deep linguistic data for a specific word, including its grammatical pattern (wazn) and morphological function.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"word_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the word (e.g., W-101).\"\n        }\n      },\n      \"required\": [\n        \"word_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nCould you find the root for 'law' and list any derivatives it has?"
+        },
+        {
+          "role": "assistant",
+          "content": "[search_roots(query_meaning=\"law\")]"
+        },
+        {
+          "role": "user",
+          "content": "[{'id': 'ROOT-HBS', 'radicals': 'h-b-s', 'primary_meaning': 'imprisonment/retention', 'semantic_field': 'law'}]"
+        },
+        {
+          "role": "assistant",
+          "content": "[get_derivatives_by_root(root_id=\"ROOT-HBS\")]"
+        },
+        {
+          "role": "user",
+          "content": "<｜TERMINAL_STATE｜>"
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "observation": "You are solving a ToolBench task.\nOutput one action JSON each turn.\nFormat: {\"name\": \"<function_name>\", \"arguments\": {...}}\nYou must eventually call {\"name\":\"Finish\",\"arguments\":{\"return_type\":\"give_answer\",\"final_answer\":\"...\"}}.\n\nAvailable tools:\n[\n  {\n    \"name\": \"search_roots\",\n    \"description\": \"Find Arabic tri-consonantal roots based on a semantic meaning or field (e.g., 'writing' or 'education').\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"query_meaning\": {\n          \"type\": \"string\",\n          \"description\": \"The English meaning or semantic category to search for.\"\n        }\n      },\n      \"required\": [\n        \"query_meaning\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_derivatives_by_root\",\n    \"description\": \"Retrieve all lexical words in the database derived from a specific root ID.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"root_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the root (e.g., ROOT-KTB).\"\n        }\n      },\n      \"required\": [\n        \"root_id\"\n      ]\n    }\n  },\n  {\n    \"name\": \"get_morphological_details\",\n    \"description\": \"Get deep linguistic data for a specific word, including its grammatical pattern (wazn) and morphological function.\",\n    \"parameters\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"word_id\": {\n          \"type\": \"string\",\n          \"description\": \"The unique ID of the word (e.g., W-101).\"\n        }\n      },\n      \"required\": [\n        \"word_id\"\n      ]\n    }\n  }\n]\n\nUser query:\nCould you find the root for 'law' and list any derivatives it has?",
+          "action": "[search_roots(query_meaning=\"law\")]",
+          "reward": 0.0,
+          "terminated": false,
+          "truncated": false,
+          "next_observation": "[{'id': 'ROOT-HBS', 'radicals': 'h-b-s', 'primary_meaning': 'imprisonment/retention', 'semantic_field': 'law'}]",
+          "info": {
+            "agent_action": "[search_roots(query_meaning=\"law\")]",
+            "tool_output": {
+              "tool_name": "search_roots",
+              "result": "[{'id': 'ROOT-HBS', 'radicals': 'h-b-s', 'primary_meaning': 'imprisonment/retention', 'semantic_field': 'law'}]",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "query_meaning": "law"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivatives_by_root",
+                "args": {
+                  "root_id": "ROOT-HBS"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "query_meaning": "law"
+                },
+                "response": "[{'id': 'ROOT-HBS', 'radicals': 'h-b-s', 'primary_meaning': 'imprisonment/retention', 'semantic_field': 'law'}]"
+              },
+              {
+                "tool_name": "get_derivatives_by_root",
+                "arguments": {
+                  "root_id": "ROOT-HBS"
+                },
+                "response": "No lexical derivatives found for root ROOT-HBS."
+              }
+            ],
+            "reward": 0.0,
+            "query_id": 4
+          }
+        },
+        {
+          "step": 1,
+          "observation": "[{'id': 'ROOT-HBS', 'radicals': 'h-b-s', 'primary_meaning': 'imprisonment/retention', 'semantic_field': 'law'}]",
+          "action": "[get_derivatives_by_root(root_id=\"ROOT-HBS\")]",
+          "reward": 1.0,
+          "terminated": true,
+          "truncated": false,
+          "next_observation": "<｜TERMINAL_STATE｜>",
+          "info": {
+            "agent_action": "[get_derivatives_by_root(root_id=\"ROOT-HBS\")]",
+            "tool_output": {
+              "tool_name": "get_derivatives_by_root",
+              "result": "No lexical derivatives found for root ROOT-HBS.",
+              "valid": true
+            },
+            "agent_chain": [
+              {
+                "tool": "search_roots",
+                "args": {
+                  "query_meaning": "law"
+                },
+                "valid": true
+              },
+              {
+                "tool": "get_derivatives_by_root",
+                "args": {
+                  "root_id": "ROOT-HBS"
+                },
+                "valid": true
+              }
+            ],
+            "golden_chain": [
+              {
+                "tool_name": "search_roots",
+                "arguments": {
+                  "query_meaning": "law"
+                },
+                "response": "[{'id': 'ROOT-HBS', 'radicals': 'h-b-s', 'primary_meaning': 'imprisonment/retention', 'semantic_field': 'law'}]"
+              },
+              {
+                "tool_name": "get_derivatives_by_root",
+                "arguments": {
+                  "root_id": "ROOT-HBS"
+                },
+                "response": "No lexical derivatives found for root ROOT-HBS."
+              }
+            ],
+            "reward": 1.0,
+            "query_id": 4
+          }
+        }
+      ],
+      "error": null
+    }
+  ]
+}

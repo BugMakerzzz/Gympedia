@@ -1,0 +1,122 @@
+{
+  "code/intercode": {
+    "url": "https://github.com/princeton-nlp/intercode.git",
+    "commit": "c3e46d827cfc9d4c704ec078f7abf9f41e3191d8"
+  },
+  "code/KernelBench": {
+    "url": "https://github.com/ScalingIntelligence/KernelBench.git",
+    "commit": "423217d9fda91e0c2d67e4a43bf62f96f6d104f1"
+  },
+  "code/mbpp": {
+    "url": "https://github.com/google-research/google-research.git",
+    "commit": null
+  },
+  "code/SWE_bench": {
+    "url": "https://github.com/SWE-bench/SWE-bench.git",
+    "commit": "f7bbbb2ccdf479001d6467c9e34af59e44a840f9"
+  },
+  "code/SWE-smith": {
+    "url": "https://github.com/SWE-bench/SWE-smith.git",
+    "commit": "9b74ac08118a85c39c356802f7961893af73e07f"
+  },
+  "code/terminal_bench": {
+    "url": "https://github.com/harbor-framework/terminal-bench.git",
+    "commit": "1a6ffa9674b571da0ed040c470cb40c4d85f9b9b"
+  },
+  "deepresearch/deep_research_bench": {
+    "url": "https://github.com/Ayanami0730/deep_research_bench.git",
+    "commit": "469cce54ea7f6a63c163d3d9fec879cf289ec484"
+  },
+  "deepresearch/hle": {
+    "url": "https://github.com/centerforaisafety/hle.git",
+    "commit": "26dca2e253b405105b4c3d8c2f5af06f86f90c66"
+  },
+  "deepresearch/ReportBench": {
+    "url": "https://github.com/ByteDance-BandAI/ReportBench.git",
+    "commit": "ca3d65b9ff3136fd7e6107955eeb711b2a7fd894"
+  },
+  "deepresearch/SIGIR2026_DeepResearch-R1": {
+    "url": "https://github.com/Applied-Machine-Learning-Lab/SIGIR2026_DeepResearch-R1.git",
+    "commit": "93e646fbd67988a19f8a27152db893ae117d938f"
+  },
+  "domain/agentclinic": {
+    "url": "https://github.com/samuelschmidgall/agentclinic",
+    "commit": "b6570edefb940857a7c334350656b29f9d984f24"
+  },
+  "domain/clawgym_bench": {
+    "url": "https://github.com/ClawGym/ClawGym-Bench.git",
+    "commit": "c8cbd1d0df033af24fc14064d40d6964ca8f611f"
+  },
+  "domain/DSBench": {
+    "url": "https://github.com/LiqiangJing/DSBench.git",
+    "commit": "ba786096137a5108af11c016ad3f09cdb97beefd"
+  },
+  "domain/MedAgentBench": {
+    "url": "https://github.com/stanfordmlgroup/MedAgentBench.git",
+    "commit": "99260117137b09f04837a8c18d18a1107efa55ae"
+  },
+  "domain/mle_bench": {
+    "url": "https://github.com/openai/mle-bench.git",
+    "commit": "507f92e1138bb6e40dac5c6ee7a6758e6424bf97"
+  },
+  "domain/SciAgentGYM": {
+    "url": "https://github.com/CMarsRover/SciAgentGYM.git",
+    "commit": "c0bc78242ba00c2317be1de3cb71d37ec50f4dc9"
+  },
+  "domain/ScienceAgentBench": {
+    "url": "https://github.com/OSU-NLP-Group/ScienceAgentBench.git",
+    "commit": "72220ee8d20a0b8770835e48c22675c65074c364"
+  },
+  "domain/stockbench": {
+    "url": "https://github.com/ChenYXxxx/stockbench.git",
+    "commit": "ce8b2b3483590646ad3b650ac8221f43f76fd091"
+  },
+  "embodied/alfred": {
+    "url": "https://github.com/askforalfred/alfred.git",
+    "commit": "f91f4c0c96c7a29f33d0557f86b0a21035379b3b"
+  },
+  "embodied/alfworld": {
+    "url": "https://github.com/alfworld/alfworld.git",
+    "commit": "aaba6870f86c5be6a08a491f32a50b906227bc3e"
+  },
+  "embodied/ScienceWorld": {
+    "url": "https://github.com/allenai/ScienceWorld.git",
+    "commit": "f6d8f5ec41eadfdcad23cc3ab097f0903dc1378b"
+  },
+  "gui/Mind2Web": {
+    "url": "https://github.com/OSU-NLP-Group/Mind2Web.git",
+    "commit": "33bd95caeee7bba22dd08ecc935845e15c5e5dc7"
+  },
+  "gui/miniwob_plusplus": {
+    "url": "https://github.com/Farama-Foundation/miniwob-plusplus.git",
+    "commit": "3f461ffcca7cecd2e84f603c6908ea16a0dfbc0c"
+  },
+  "gui/OSWorld": {
+    "url": "https://github.com/xlang-ai/OSWorld.git",
+    "commit": "fa42911b85be0efe4821ab228b17fc595eea9ec6"
+  },
+  "gui/webarena": {
+    "url": "https://github.com/web-arena-x/webarena.git",
+    "commit": "dce04686a56253aefba7b18a4fa0937cf1dc987b"
+  },
+  "tool/bfcl": {
+    "url": "https://github.com/ShishirPatil/gorilla.git",
+    "commit": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8"
+  },
+  "tool/DAMO-ConvAI": {
+    "url": "https://github.com/AlibabaResearch/DAMO-ConvAI.git",
+    "commit": "4b9eea5c10aef90117ccf2f5da6ee8719163e346"
+  },
+  "tool/tau2-bench": {
+    "url": "https://github.com/sierra-research/tau2-bench",
+    "commit": "7483cc60e4957fb2cf834c05a41059a715ee287c"
+  },
+  "tool/tau_bench": {
+    "url": "https://github.com/sierra-research/tau-bench.git",
+    "commit": "59a200c6d575d595120f1cb70fea53cef0632f6b"
+  },
+  "tool/ToolBench": {
+    "url": "https://github.com/OpenBMB/ToolBench.git",
+    "commit": "d56fdd89faf8c91fa135090b212bb9057ee5cfc2"
+  }
+}

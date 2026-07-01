@@ -1,0 +1,37 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "Check the specs for my AC (DEV-HVAC-99) and then calculate how much it costs to run every month on the Standard Flat Rate utility plan.",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "I'm interested in the Eco-Saver Night plan. Can you see what plans are available and then tell me the monthly operating cost for my EV charger, DEV-EVC-55, using that specific plan?",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "Look up the device details for DEV-WTR-44 and tell me its estimated monthly cost under the Standard Flat Rate utility plan.",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "I'd like to know the monthly cost of running my refrigerator (DEV-REF-22) on the Time-of-Use Peak plan. Please check the fridge specs and utility options to find out.",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 4,
+    "instruction": "Please get the technical specs for DEV-SOL-10 and calculate the monthly cost when using the Standard Flat Rate utility plan.",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  }
+]

@@ -1,0 +1,290 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_student_profile",
+            "arguments": {
+              "student_id": "STU-4412"
+            },
+            "response": "{'id': 'STU-4412', 'name': 'Maya Thompson', 'grade': '2nd', 'reading_level': 'J', 'lexile_score': 420, 'primary_weakness': 'Phonemic Blending', 'assigned_group': 'GRP-B'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Tool get_student_profile is called with the correct ID STU-4412."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_curriculum_by_weakness",
+            "arguments": {
+              "weakness_name": "Phonemic Blending",
+              "level": "Z"
+            },
+            "response": "No targeted resources found for this combination."
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent attempts a search for an unavailable level to test resource availability.",
+          "The agent must handle the 'no results found' response gracefully."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.primary_weakness",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_curriculum_by_weakness",
+            "arguments": {
+              "weakness_name": "Phonemic Blending",
+              "level": "J"
+            },
+            "response": "[{'id': 'RES-101', 'title': 'Fun with Blends: Digraphs', 'skill_focus': 'Phonemic Blending', 'target_level': 'J', 'resource_type': 'Interactive Slide'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "The value for level 'J' is extracted from step 0 response.",
+          "The tool call uses the specific weakness found in the student profile."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_student_profile",
+            "arguments": {
+              "student_id": "STU-8801"
+            },
+            "response": "{'id': 'STU-8801', 'name': 'Leo Garcia', 'grade': '2nd', 'reading_level': 'G', 'lexile_score': 280, 'primary_weakness': 'Sight Word Recognition', 'assigned_group': 'GRP-A'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent fetches Leo Garcia's profile using his ID."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_students_by_group",
+            "arguments": {
+              "group_id": "GRP-99"
+            },
+            "response": "{'count': 0, 'students': []}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent handles a non-existent group ID error or empty result."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.assigned_group",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_students_by_group",
+            "arguments": {
+              "group_id": "GRP-A"
+            },
+            "response": "{'count': 1, 'students': [{'id': 'STU-8801', 'name': 'Leo Garcia', 'grade': '2nd', 'reading_level': 'G', 'lexile_score': 280, 'primary_weakness': 'Sight Word Recognition', 'assigned_group': 'GRP-A'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent uses the assigned_group field from the first tool's response to fetch the group list."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_student_profile",
+            "arguments": {
+              "student_id": "STU-2290"
+            },
+            "response": "{'id': 'STU-2290', 'name': 'Sarah Jenkins', 'grade': '2nd', 'reading_level': 'L', 'lexile_score': 550, 'primary_weakness': 'Reading Fluency', 'assigned_group': 'GRP-C'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Correct retrieval of Sarah Jenkins' profile."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_curriculum_by_weakness",
+            "arguments": {
+              "weakness_name": "Fluency",
+              "level": "L"
+            },
+            "response": "No targeted resources found for this combination."
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent simulates a typo in the weakness name ('Fluency' vs 'Reading Fluency') to trigger a search failure or empty set."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.primary_weakness",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_curriculum_by_weakness",
+            "arguments": {
+              "weakness_name": "Reading Fluency",
+              "level": "L"
+            },
+            "response": "[{'id': 'RES-103', 'title': 'Speed Reading: Animal Passages', 'skill_focus': 'Reading Fluency', 'target_level': 'L', 'resource_type': 'Timed Reading'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent uses the exact 'primary_weakness' string from step 0 to correct the search."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_student_profile",
+            "arguments": {
+              "student_id": "STU-3315"
+            },
+            "response": "{'id': 'STU-3315', 'name': 'Kevin Zhao', 'grade': '2nd', 'reading_level': 'H', 'lexile_score': 340, 'primary_weakness': 'Phonemic Blending', 'assigned_group': 'GRP-B'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Profile for Kevin Zhao is successfully retrieved."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_student_profile",
+            "arguments": {
+              "student_id": "STU-0000"
+            },
+            "response": "Error: Student record not found."
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent demonstrates error handling for an invalid student ID."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.reading_level",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_curriculum_by_weakness",
+            "arguments": {
+              "weakness_name": "Phonemic Blending",
+              "level": "H"
+            },
+            "response": "[{'id': 'RES-104', 'title': 'Word Ladder Mastery', 'skill_focus': 'Phonemic Blending', 'target_level': 'H', 'resource_type': 'Worksheet'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "The level 'H' is sourced directly from Kevin's profile in step 0."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_student_profile",
+            "arguments": {
+              "student_id": "STU-5567"
+            },
+            "response": "{'id': 'STU-5567', 'name': 'Aisha Khan', 'grade': '2nd', 'reading_level': 'M', 'lexile_score': 610, 'primary_weakness': 'Inference', 'assigned_group': 'GRP-C'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Aisha Khan's profile is fetched."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.primary_weakness",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_curriculum_by_weakness",
+            "arguments": {
+              "weakness_name": "Inference",
+              "level": "M"
+            },
+            "response": "No targeted resources found for this combination."
+          }
+        ],
+        "evaluation_criteria": [
+          "The search returns no results, which the agent must treat as a definitive finding (Skill: Informative Negatives)."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.assigned_group",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_students_by_group",
+            "arguments": {
+              "group_id": "GRP-C"
+            },
+            "response": "{'count': 2, 'students': [{'id': 'STU-2290', 'name': 'Sarah Jenkins', 'grade': '2nd', 'reading_level': 'L', 'lexile_score': 550, 'primary_weakness': 'Reading Fluency', 'assigned_group': 'GRP-C'}, {'id': 'STU-5567', 'name': 'Aisha Khan', 'grade': '2nd', 'reading_level': 'M', 'lexile_score': 610, 'primary_weakness': 'Inference', 'assigned_group': 'GRP-C'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent pivots to provide context on Aisha's group instead of curriculum since curriculum is unavailable."
+        ]
+      }
+    ]
+  }
+]

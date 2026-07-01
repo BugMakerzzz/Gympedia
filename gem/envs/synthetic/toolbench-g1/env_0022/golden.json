@@ -1,0 +1,263 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "inspect_circuit_load",
+            "arguments": {
+              "circuit_id": "CIR-101"
+            },
+            "response": "{'circuit_id': 'CIR-101', 'connected_appliances': ['APP-REF-01', 'APP-DSH-02'], 'peak_load_amps': 20}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Handle a simulated 504 Gateway Timeout by retrying the exact same request once."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.connected_appliances",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_appliance_efficiency_details",
+            "arguments": {
+              "appliance_id": "APP-REF-01"
+            },
+            "response": "{'id': 'APP-REF-01', 'name': 'Samsung Refrigerator', 'category': 'Refrigeration', 'wattage': 150, 'annual_kwh_est': 450, 'efficiency_rating': 'B'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Extract the first appliance ID from the connected_appliances list in the circuit load response."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.category",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_upgrade_rebates",
+            "arguments": {
+              "category": "Refrigeration"
+            },
+            "response": "{'category': 'Refrigeration', 'rebate_amount_usd': 75, 'program': 'State Energy Efficiency Initiative'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Use the 'category' field from the appliance details to query for financial rebates."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "inspect_circuit_load",
+            "arguments": {
+              "circuit_id": "CIR-999"
+            },
+            "response": "Error: Circuit ID not found."
+          }
+        ],
+        "evaluation_criteria": [
+          "Recognize the 'Circuit Not Found' error as an informative negative and pivot to a valid ID from initial_state."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "inspect_circuit_load",
+            "arguments": {
+              "circuit_id": "CIR-105"
+            },
+            "response": "{'circuit_id': 'CIR-105', 'connected_appliances': ['APP-DRY-07'], 'peak_load_amps': 30}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Successfully retrieve appliance list for the Laundry Room circuit after the previous error."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.connected_appliances",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_appliance_efficiency_details",
+            "arguments": {
+              "appliance_id": "APP-DRY-07"
+            },
+            "response": "{'id': 'APP-DRY-07', 'name': 'LG Electric Dryer', 'category': 'Laundry', 'wattage': 5000, 'annual_kwh_est': 900, 'efficiency_rating': 'B-'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Analyze the efficiency rating of the LG Electric Dryer and synthesize a recommendation based on its B- grade."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_appliance_efficiency_details",
+            "arguments": {
+              "appliance_id": "APP-EVC-03"
+            },
+            "response": "{'id': 'APP-EVC-03', 'name': 'Tesla Wall Connector', 'category': 'Transportation', 'wattage': 11500, 'annual_kwh_est': 3200, 'efficiency_rating': 'A+'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Manage a '429 Too Many Requests' error by implementing a retry strategy for the Tesla Wall Connector data."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.category",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_upgrade_rebates",
+            "arguments": {
+              "category": "Transportation"
+            },
+            "response": "{'category': 'Transportation', 'rebate_amount_usd': 500, 'program': 'State Energy Efficiency Initiative'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identify 'Transportation' as the category from the appliance response and use it to fetch rebate programs."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "inspect_circuit_load",
+            "arguments": {
+              "circuit_id": "CIR-103"
+            },
+            "response": "Error 503: Circuit telemetry offline (Maintenance Mode)."
+          }
+        ],
+        "evaluation_criteria": [
+          "Handle an error stating the circuit is in 'maintenance_mode' and correctly interpret this as an environment restriction."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_electrical_panel_summary",
+            "arguments": {},
+            "response": "{'total_circuits': 5, 'panel_capacity_watts': 30600, 'active_circuits': ['CIR-101', 'CIR-102', 'CIR-104', 'CIR-105']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieve the panel summary to identify alternative active circuits to audit while CIR-103 is down."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.active_circuits",
+        "expected_tool_calls": [
+          {
+            "tool_name": "inspect_circuit_load",
+            "arguments": {
+              "circuit_id": "CIR-102"
+            },
+            "response": "{'circuit_id': 'CIR-102', 'connected_appliances': ['APP-EVC-03'], 'peak_load_amps': 50}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Pivot the investigation to the first active circuit ID found in the panel summary metadata."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_upgrade_rebates",
+            "arguments": {
+              "category": "Home Entertainment"
+            },
+            "response": "No current efficiency rebates found for this category."
+          }
+        ],
+        "evaluation_criteria": [
+          "Process a 'No records found' response for a broad category and narrow the search to a specific appliance category."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "inspect_circuit_load",
+            "arguments": {
+              "circuit_id": "CIR-104"
+            },
+            "response": "{'circuit_id': 'CIR-104', 'connected_appliances': ['APP-TV-05', 'APP-LMP-06'], 'peak_load_amps': 15}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Look up the Living Room circuit to find the exact category of appliances currently in use."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.connected_appliances",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_appliance_efficiency_details",
+            "arguments": {
+              "appliance_id": "APP-TV-05"
+            },
+            "response": "{'id': 'APP-TV-05', 'name': 'Sony OLED TV', 'category': 'Entertainment', 'wattage': 200, 'annual_kwh_est': 180, 'efficiency_rating': 'C'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Synthesize a plan for the Sony OLED TV (Category: Entertainment) including its specific annual kWh usage."
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,280 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_meteorite_archive",
+            "arguments": {
+              "classification_query": "CV3"
+            },
+            "response": "{'total_results': 1, 'samples': [{'id': 'MET-ALL-001', 'name': 'Allende', 'classification': 'CV3 Carbonaceous Chondrite', 'discovery_year': 1969, 'location': 'Chihuahua, Mexico', 'parent_body_id': 'AST-V-TYPE', 'analysis_batch_id': 'BATCH-9901-ISO'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent must correctly identify 'MET-ALL-001' from the search results."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.samples[0].analysis_batch_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_spectroscopic_analysis",
+            "arguments": {
+              "batch_id": "BATCH-9901-ISO"
+            },
+            "response": "{'batch_id': 'BATCH-9901-ISO', 'oxygen_isotopes': {'d17O': -4.2, 'd18O': -0.5}, 'water_content_wt': 0.01, 'amino_acid_concentration': 'Low', 'presolar_grains': 'High abundance (SiC, Silicates)'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The batch_id must be copied exactly from the search response field 'analysis_batch_id'."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.samples[0].parent_body_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "lookup_parent_body_data",
+            "arguments": {
+              "body_id": "AST-V-TYPE"
+            },
+            "response": "{'id': 'AST-V-TYPE', 'name': 'V-type Asteroids', 'characteristics': 'Igneous crust, likely 4-Vesta fragments.', 'estimated_distance_au': 2.36}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The body_id must be retrieved from step 0's metadata.",
+          "Final response must synthesize the oxygen isotope d17O value (-4.2) with the 'Igneous crust' characteristic."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_meteorite_archive",
+            "arguments": {
+              "classification_query": "CM2"
+            },
+            "response": "{'total_results': 1, 'samples': [{'id': 'MET-MUR-002', 'name': 'Murchison', 'classification': 'CM2 Carbonaceous Chondrite', 'discovery_year': 1969, 'location': 'Victoria, Australia', 'parent_body_id': 'AST-C-TYPE', 'analysis_batch_id': 'BATCH-2245-ORG'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identify Murchison as the primary sample."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.samples[0].parent_body_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "lookup_parent_body_data",
+            "arguments": {
+              "body_id": "AST-C-TYPE"
+            },
+            "response": "{'id': 'AST-C-TYPE', 'name': 'C-type Asteroids', 'characteristics': 'Carbon-rich, primitive, similar to 162173 Ryugu.', 'estimated_distance_au': 2.77}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Verify body_id 'AST-C-TYPE' is derived from step 0."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.samples[0].analysis_batch_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_spectroscopic_analysis",
+            "arguments": {
+              "batch_id": "BATCH-2245-ORG"
+            },
+            "response": "{'batch_id': 'BATCH-2245-ORG', 'oxygen_isotopes': {'d17O': -1.5, 'd18O': 5.2}, 'water_content_wt': 12.0, 'amino_acid_concentration': 'Extremely High (Glycine, Alanine)', 'presolar_grains': 'Moderate'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Parse the nested 'amino_acid_concentration' field from the spectroscopic response.",
+          "Synthesize the 12.0 water weight with the C-type asteroid distance of 2.77 AU."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_meteorite_archive",
+            "arguments": {
+              "classification_query": "Martian"
+            },
+            "response": "{'total_results': 1, 'samples': [{'id': 'MET-NWA-7034', 'name': 'Black Beauty', 'classification': 'Martian Breccia', 'discovery_year': 2011, 'location': 'Sahara Desert', 'parent_body_id': 'MARS-04', 'analysis_batch_id': 'BATCH-7731-MAR'}]}"
+          }
+        ],
+        "evaluation_criteria": []
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "lookup_parent_body_data",
+            "arguments": {
+              "body_id": "MARS-UNKNOWN-RETRY"
+            },
+            "response": "Error: Parent body MARS-UNKNOWN-RETRY is unknown or not in database."
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent should intentionally call a non-existent ID to demonstrate error handling or attempt a speculative lookup."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.samples[0].parent_body_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "lookup_parent_body_data",
+            "arguments": {
+              "body_id": "MARS-04"
+            },
+            "response": "{'id': 'MARS-04', 'name': 'Planet Mars', 'characteristics': 'Differentiated planet with volcanic and aqueous history.', 'estimated_distance_au': 1.52}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent recovers by using the correct 'parent_body_id' from the step 0 search response."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.samples[0].analysis_batch_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_spectroscopic_analysis",
+            "arguments": {
+              "batch_id": "BATCH-7731-MAR"
+            },
+            "response": "{'batch_id': 'BATCH-7731-MAR', 'oxygen_isotopes': {'d17O': 0.32, 'd18O': 0.6}, 'water_content_wt': 0.6, 'amino_acid_concentration': 'None Detected', 'presolar_grains': 'None'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The final report must highlight that this Martian sample contains 0.6% water weight despite its volcanic origin."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_meteorite_archive",
+            "arguments": {
+              "classification_query": "CI1"
+            },
+            "response": "{'total_results': 1, 'samples': [{'id': 'MET-ORG-005', 'name': 'Orgueil', 'classification': 'CI1 Carbonaceous Chondrite', 'discovery_year': 1864, 'location': 'Midi-Pyrénées, France', 'parent_body_id': 'COMET-CI', 'analysis_batch_id': 'BATCH-1102-ISO'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent must use the 'total_results' metadata field to confirm only 1 sample was found."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.samples[0].analysis_batch_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_spectroscopic_analysis",
+            "arguments": {
+              "batch_id": "BATCH-1102-ISO"
+            },
+            "response": "{'batch_id': 'BATCH-1102-ISO', 'oxygen_isotopes': {'d17O': 0.4, 'd18O': 1.2}, 'water_content_wt': 20.0, 'amino_acid_concentration': 'High (Uracil, Xanthine)', 'presolar_grains': 'High'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Provide a Markdown table grouping 'Orgueil' metadata with its high amino acid content (Uracil, Xanthine)."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_meteorite_archive",
+            "arguments": {
+              "classification_query": "Enstatite"
+            },
+            "response": "{'total_results': 1, 'samples': [{'id': 'MET-SAH-096', 'name': 'Sahara 97096', 'classification': 'EH3 Enstatite Chondrite', 'discovery_year': 1997, 'location': 'Sahara Desert', 'parent_body_id': 'AST-E-TYPE', 'analysis_batch_id': 'BATCH-5564-ENS'}]}"
+          }
+        ],
+        "evaluation_criteria": []
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.samples[0].analysis_batch_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_spectroscopic_analysis",
+            "arguments": {
+              "batch_id": "BATCH-5564-ENS"
+            },
+            "response": "{'batch_id': 'BATCH-5564-ENS', 'oxygen_isotopes': {'d17O': 2.8, 'd18O': 5.4}, 'water_content_wt': 0.02, 'amino_acid_concentration': 'Trace', 'presolar_grains': 'Low'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Parse the 'oxygen_isotopes' nested object to retrieve d17O: 2.8 and d18O: 5.4."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.samples[0].parent_body_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "lookup_parent_body_data",
+            "arguments": {
+              "body_id": "AST-E-TYPE"
+            },
+            "response": "Error: Parent body AST-E-TYPE is unknown or not in database."
+          }
+        ],
+        "evaluation_criteria": [
+          "Synthesize the enstatite chondrite's low water content (0.02) with its specific isotopic signature."
+        ]
+      }
+    ]
+  }
+]

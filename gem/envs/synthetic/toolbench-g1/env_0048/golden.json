@@ -1,0 +1,258 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_roots",
+            "arguments": {
+              "semantic_query": "writing"
+            },
+            "response": "{'total_count': 1, 'matching_roots': [{'root_id': 'RT-KTB', 'radical_letters': 'k-t-b', 'primary_meaning': 'writing/marking', 'total_derivations': 142, 'semantic_domain': 'Communication'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent calls search_roots with the semantic query 'writing'.",
+          "The agent parses the root_id 'RT-KTB' from the matching_roots list."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.matching_roots[0].root_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_derivations_by_root",
+            "arguments": {
+              "root_id": "RT-KTB"
+            },
+            "response": "{'root_id': 'RT-KTB', 'count': 2, 'entries': [{'entry_id': 'LEX-KTB-001', 'root_id': 'RT-KTB', 'word_arabic': 'كِتَاب', 'transliteration': 'kitāb', 'morphology': 'Noun: singular, masculine', 'meaning': 'Book'}, {'entry_id': 'LEX-KTB-002', 'root_id': 'RT-KTB', 'word_arabic': 'كَاتِب', 'transliteration': 'kātib', 'morphology': 'Active Participle: Form I', 'meaning': 'Writer/Scribe'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent uses the root_id 'RT-KTB' obtained from the previous search step.",
+          "The agent interprets the 'count' field to report the number of derivations available."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.entries[0].entry_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_morphological_analysis",
+            "arguments": {
+              "entry_id": "LEX-KTB-001"
+            },
+            "response": "{'entry_id': 'LEX-KTB-001', 'detailed_analysis': 'Noun: singular, masculine', 'phonetic': 'kitāb'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent requests detailed analysis for the first entry ID 'LEX-KTB-001'.",
+          "The final response organizes findings under a 'RT-KTB' header and mentions the specific Entry ID."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_roots",
+            "arguments": {
+              "semantic_query": "Education"
+            },
+            "response": "{'total_count': 1, 'matching_roots': [{'root_id': 'RT-DRS', 'radical_letters': 'd-r-s', 'primary_meaning': 'studying/learning/erasing', 'total_derivations': 56, 'semantic_domain': 'Education'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent correctly targets the 'Education' semantic domain.",
+          "The agent identifies 'RT-DRS' from the search results."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.matching_roots[0].root_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_derivations_by_root",
+            "arguments": {
+              "root_id": "RT-DRS"
+            },
+            "response": "{'root_id': 'RT-DRS', 'count': 1, 'entries': [{'entry_id': 'LEX-DRS-001', 'root_id': 'RT-DRS', 'word_arabic': 'مَدْرَسَة', 'transliteration': 'madrasah', 'morphology': 'Noun of Place', 'meaning': 'School'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent fetches derivations specifically for the ID 'RT-DRS'.",
+          "The agent synthesizes the word count and lexical examples into a structured report."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_roots",
+            "arguments": {
+              "semantic_query": "peace"
+            },
+            "response": "{'total_count': 1, 'matching_roots': [{'root_id': 'RT-SLM', 'radical_letters': 's-l-m', 'primary_meaning': 'peace/safety/submission', 'total_derivations': 218, 'semantic_domain': 'Spirituality/Social'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent searches for 'peace' to find relevant roots."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_derivations_by_root",
+            "arguments": {
+              "root_id": "RT-INVALID-99"
+            },
+            "response": "Error: Root ID not found."
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent demonstrates error handling by attempting an invalid ID or handling an expected error state.",
+          "The agent subsequently recovers by using the correct ID from step 0."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.matching_roots[0].root_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_derivations_by_root",
+            "arguments": {
+              "root_id": "RT-SLM"
+            },
+            "response": "{'root_id': 'RT-SLM', 'count': 2, 'entries': [{'entry_id': 'LEX-SLM-001', 'root_id': 'RT-SLM', 'word_arabic': 'إِسْلَام', 'transliteration': 'islām', 'morphology': 'Verbal Noun: Form IV', 'meaning': 'Islam/Submission'}, {'entry_id': 'LEX-SLM-002', 'word_arabic': 'مُسْتَسْلِم', 'root_id': 'RT-SLM', 'transliteration': 'mustaslim', 'morphology': 'Active Participle: Form X', 'meaning': 'Surrendering/Submitting'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent retries or corrects the path using 'RT-SLM' from step 0."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_2_response.entries[1].entry_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_morphological_analysis",
+            "arguments": {
+              "entry_id": "LEX-SLM-002"
+            },
+            "response": "{'entry_id': 'LEX-SLM-002', 'detailed_analysis': 'Active Participle: Form X', 'phonetic': 'mustaslim'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent selects 'LEX-SLM-002' (mustaslim) for analysis.",
+          "Final output includes the detailed morphological breakdown in a human-readable format."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_roots",
+            "arguments": {
+              "semantic_query": "Communication"
+            },
+            "response": "{'total_count': 2, 'matching_roots': [{'root_id': 'RT-KTB', 'radical_letters': 'k-t-b', 'primary_meaning': 'writing/marking', 'total_derivations': 142, 'semantic_domain': 'Communication'}, {'root_id': 'RT-QRA', 'radical_letters': 'q-r-a', 'primary_meaning': 'reading/recitation', 'total_derivations': 34, 'semantic_domain': 'Communication'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent finds multiple roots (RT-KTB and RT-QRA) and uses the metadata total_count.",
+          "The agent recognizes that 'RT-QRA' is the second item in the nested matching_roots list."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.matching_roots[1].root_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_derivations_by_root",
+            "arguments": {
+              "root_id": "RT-QRA"
+            },
+            "response": "{'root_id': 'RT-QRA', 'count': 0, 'entries': []}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent fetches derivations for 'RT-QRA' specifically.",
+          "The agent summarizes the results for the Communication domain, highlighting the difference in derivation counts between roots."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_roots",
+            "arguments": {
+              "semantic_query": "Social"
+            },
+            "response": "{'total_count': 2, 'matching_roots': [{'root_id': 'RT-SLM', 'radical_letters': 's-l-m', 'primary_meaning': 'peace/safety/submission', 'total_derivations': 218, 'semantic_domain': 'Spirituality/Social'}, {'root_id': 'RT-SMR', 'radical_letters': 's-m-r', 'primary_meaning': 'night-talk/brown color', 'total_derivations': 12, 'semantic_domain': 'Social/Description'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent parses the search results to identify 'RT-SMR'."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.matching_roots[1].root_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_derivations_by_root",
+            "arguments": {
+              "root_id": "RT-SMR"
+            },
+            "response": "{'root_id': 'RT-SMR', 'count': 0, 'entries': []}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent requests derivations for 'RT-SMR' which was found at index 1 of the search response.",
+          "The agent presents a summary of 'RT-SMR' (Social/Description) and notes the quantity of derivations available without listing them all if the count is high."
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,253 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_locomotives_by_class",
+            "arguments": {
+              "class_name": "PB15"
+            },
+            "response": "[{'id': 'LOC-PB15-448', 'class': 'PB15', 'builder': 'Walkers Limited, Maryborough', 'year_built': 1908, 'gauge': '3ft 6in', 'status': 'Operational', 'site_id': 'SITE-IPSWICH', 'notable_feature': 'Stephenson valve gear'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "Tool call uses class name 'PB15' from initial state."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.results[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_technical_specs",
+            "arguments": {
+              "locomotive_id": "LOC-PB15-448"
+            },
+            "response": "{'id': 'LOC-PB15-448', 'class': 'PB15', 'builder': 'Walkers Limited, Maryborough', 'year_built': 1908, 'gauge': '3ft 6in', 'status': 'Operational', 'site_id': 'SITE-IPSWICH', 'notable_feature': 'Stephenson valve gear'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Uses the locomotive ID 'LOC-PB15-448' returned from the search result."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.site_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_heritage_site_info",
+            "arguments": {
+              "site_id": "SITE-IPSWICH"
+            },
+            "response": "{'id': 'SITE-IPSWICH', 'name': 'The Workshops Rail Museum', 'location': 'North Ipswich', 'established': 2002, 'facilities': ['Restoration pits', 'Historical archives', 'Large-scale model railway']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Uses the site ID 'SITE-IPSWICH' from the locomotive specifications.",
+          "Final response must group technical specs and museum facilities under a 'PB15-448' header."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_technical_specs",
+            "arguments": {
+              "locomotive_id": "LOC-AC16-221A"
+            },
+            "response": "{'id': 'LOC-AC16-221A', 'class': 'AC16', 'builder': 'Baldwin Locomotive Works', 'year_built': 1943, 'gauge': '3ft 6in', 'status': 'Operational', 'site_id': 'SITE-IPSWICH', 'notable_feature': \"USATC S118 Class 'Yankee'\"}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Requests specifications for the AC16 locomotive directly using the known ID."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.site_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_heritage_site_info",
+            "arguments": {
+              "site_id": "SITE-IPSWICH"
+            },
+            "response": "{'id': 'SITE-IPSWICH', 'name': 'The Workshops Rail Museum', 'location': 'North Ipswich', 'established': 2002, 'facilities': ['Restoration pits', 'Historical archives', 'Large-scale model railway']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieves museum info for the site where LOC-AC16-221A is housed.",
+          "Final output must present data with Markdown headers and mention the 'USATC S118 Class' feature."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_locomotives_by_class",
+            "arguments": {
+              "class_name": "C17"
+            },
+            "response": "[{'id': 'LOC-C17-974', 'class': 'C17', 'builder': 'Evans, Anderson, Phelan & Co', 'year_built': 1950, 'gauge': '3ft 6in', 'status': 'Under Restoration', 'site_id': 'SITE-GYMPIE', 'notable_feature': \"Brown's sand box and piston valves\"}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "Searches for locomotives in the 'C17' class."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.results[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_technical_specs",
+            "arguments": {
+              "locomotive_id": "LOC-C17-974"
+            },
+            "response": "{'id': 'LOC-C17-974', 'class': 'C17', 'builder': 'Evans, Anderson, Phelan & Co', 'year_built': 1950, 'gauge': '3ft 6in', 'status': 'Under Restoration', 'site_id': 'SITE-GYMPIE', 'notable_feature': \"Brown's sand box and piston valves\"}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Fetches specs for the C17-974 identified in the search."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.site_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_heritage_site_info",
+            "arguments": {
+              "site_id": "SITE-GYMPIE"
+            },
+            "response": "{'id': 'SITE-GYMPIE', 'name': 'Mary Valley Rattler', 'location': 'Gympie', 'established': 1998, 'facilities': ['Historic Gympie Station', 'Operational turntable', 'Refreshment rooms']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Fetches site info for 'SITE-GYMPIE' obtained from specs.",
+          "Final response summarizes the restoration status and the facilities at Mary Valley Rattler."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_locomotives_by_class",
+            "arguments": {
+              "class_name": "1200 Class"
+            },
+            "response": "[{'id': 'LOC-DEL-1200', 'class': '1200 Class', 'builder': 'English Electric', 'year_built': 1953, 'gauge': '3ft 6in', 'status': 'Preserved', 'site_id': 'SITE-ROCKHAMPTON', 'notable_feature': 'First mainline diesel-electric in QLD'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "Searches for the specific diesel-electric class '1200 Class'."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.results[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_technical_specs",
+            "arguments": {
+              "locomotive_id": "LOC-DEL-1200"
+            },
+            "response": "{'id': 'LOC-DEL-1200', 'class': '1200 Class', 'builder': 'English Electric', 'year_built': 1953, 'gauge': '3ft 6in', 'status': 'Preserved', 'site_id': 'SITE-ROCKHAMPTON', 'notable_feature': 'First mainline diesel-electric in QLD'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Uses the ID 'LOC-DEL-1200' from search results."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.site_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_heritage_site_info",
+            "arguments": {
+              "site_id": "SITE-ROCKHAMPTON"
+            },
+            "response": "{'id': 'SITE-ROCKHAMPTON', 'name': 'Archer Park Rail Museum', 'location': 'Rockhampton', 'established': 1999, 'facilities': ['Tram trackage', 'Original station canopy', 'Digital sound system']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieves site info for Archer Park (SITE-ROCKHAMPTON).",
+          "Final synthesis must highlight its status as the 'First mainline diesel-electric in QLD' and list Rockhampton facilities."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_locomotives_by_class",
+            "arguments": {
+              "class_name": "BB18 1/4"
+            },
+            "response": "[{'id': 'LOC-BB18-1089', 'class': 'BB18 1/4', 'builder': 'Vulcan Foundry', 'year_built': 1958, 'gauge': '3ft 6in', 'status': 'Static Display', 'site_id': 'SITE-IPSWICH', 'notable_feature': 'Last steam locomotive built for QR'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identifies the BB18 1/4 class from initial state data."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.results[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_technical_specs",
+            "arguments": {
+              "locomotive_id": "LOC-BB18-1089"
+            },
+            "response": "{'id': 'LOC-BB18-1089', 'class': 'BB18 1/4', 'builder': 'Vulcan Foundry', 'year_built': 1958, 'gauge': '3ft 6in', 'status': 'Static Display', 'site_id': 'SITE-IPSWICH', 'notable_feature': 'Last steam locomotive built for QR'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Obtains specs for the specific locomotive 'LOC-BB18-1089'.",
+          "Synthesizes results into a structured profile including the 'Static Display' status."
+        ]
+      }
+    ]
+  }
+]

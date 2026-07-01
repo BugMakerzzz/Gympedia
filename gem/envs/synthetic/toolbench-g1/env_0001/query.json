@@ -1,0 +1,37 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "I'm looking for some teaching materials for Maya Chen. Could you check her latest assessment results and recommend curriculum modules that address her weaknesses at her current reading level?",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "Could you retrieve the student summary for Leo Martinez and show me the details of his most recent assessment?",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "Can you suggest a curriculum module for Zara Thompson based on her reading level and her performance in her most recent assessment?",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "I need to help Sam O'Connor with his reading. Please look up his latest assessment to see what he's struggling with and recommend a suitable curriculum module for his level.",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 4,
+    "instruction": "Based on Amira Haddad's latest reading assessment and current level, which curriculum modules would you recommend for her?",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  }
+]

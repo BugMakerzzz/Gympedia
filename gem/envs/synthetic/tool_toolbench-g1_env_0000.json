@@ -1,0 +1,545 @@
+{
+  "path_id": 0,
+  "domain": "tax_and_wealth_management",
+  "persona": "A tax accountant or financial advisor specializing in personal income tax and capital gains tax.",
+  "skill_path": [
+    "Tool Selection and Execution",
+    "Error Handling and Resilience",
+    "Data Interpretation and Management",
+    "Information Synthesis and Presentation"
+  ],
+  "initial_state": {
+    "clients": [
+      {
+        "id": "CLT-5521",
+        "name": "Marcus Aurelius",
+        "filing_status": "Single",
+        "annual_income": 185000,
+        "tax_withheld": 38000,
+        "deductions": 14500
+      },
+      {
+        "id": "CLT-8802",
+        "name": "Julia Domna",
+        "filing_status": "Married Filing Jointly",
+        "annual_income": 240000,
+        "tax_withheld": 42000,
+        "deductions": 28000
+      }
+    ],
+    "transactions": [
+      {
+        "id": "TXN-9001",
+        "client_id": "CLT-5521",
+        "asset": "AAPL",
+        "buy_price": 150.0,
+        "sell_price": 195.5,
+        "quantity": 100,
+        "date": "2024-03-15",
+        "type": "Short-term"
+      },
+      {
+        "id": "TXN-9002",
+        "client_id": "CLT-5521",
+        "asset": "BTC",
+        "buy_price": 42000.0,
+        "sell_price": 61000.0,
+        "quantity": 0.5,
+        "date": "2024-05-20",
+        "type": "Short-term"
+      },
+      {
+        "id": "TXN-9003",
+        "client_id": "CLT-8802",
+        "asset": "TSLA",
+        "buy_price": 250.0,
+        "sell_price": 180.0,
+        "quantity": 200,
+        "date": "2024-02-10",
+        "type": "Long-term"
+      },
+      {
+        "id": "TXN-9004",
+        "client_id": "CLT-8802",
+        "asset": "INDEX_S&P",
+        "buy_price": 4000.0,
+        "sell_price": 5200.0,
+        "quantity": 10,
+        "date": "2024-06-01",
+        "type": "Long-term"
+      }
+    ],
+    "service_registry": {
+      "IRS_CONNECT": "Operational",
+      "STATE_TAX_NY": "Service Unavailable (503)"
+    }
+  },
+  "tool_implementations": {
+    "get_client_tax_profile": "def run(state, client_id):\n    client = next((c for c in state['clients'] if c['id'] == client_id), None)\n    if not client:\n        return f'Information Narrative: No record found for Client ID {client_id}.'\n    return str(client)",
+    "generate_investment_gain_loss_report": "def run(state, client_id):\n    txns = [t for t in state['transactions'] if t['client_id'] == client_id]\n    if not txns:\n        return 'Metadata: {total_results: 0, status: \"No Transactions Found\"}'\n    total_gain = 0\n    for t in txns:\n        gain = (t['sell_price'] - t['buy_price']) * t['quantity']\n        t['realized_gain'] = round(gain, 2)\n        total_gain += gain\n    return str({'metadata': {'total_results': len(txns), 'net_realized_gain': round(total_gain, 2)}, 'transactions': txns})",
+    "check_external_tax_service": "def run(state, service_name):\n    status = state['service_registry'].get(service_name)\n    if not status:\n        return 'Error 404: Service endpoint not defined.'\n    if '503' in status:\n        return 'Error 503: The service is persistently unavailable. Manual filing recommended.'\n    return f'Service {service_name} is {status}.'"
+  },
+  "global_tools": [
+    {
+      "tool_name": "get_client_tax_profile",
+      "description": "Retrieves comprehensive tax profile data including income and deductions for a specific client ID.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {
+          "client_id": {
+            "type": "string",
+            "description": "The unique identifier of the client (e.g., CLT-5521)."
+          }
+        },
+        "required": [
+          "client_id"
+        ]
+      }
+    },
+    {
+      "tool_name": "generate_investment_gain_loss_report",
+      "description": "Aggregates all capital gains transactions for a client and returns summary metadata alongside detailed records.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {
+          "client_id": {
+            "type": "string",
+            "description": "The unique identifier of the client."
+          }
+        },
+        "required": [
+          "client_id"
+        ]
+      }
+    },
+    {
+      "tool_name": "check_external_tax_service",
+      "description": "Checks the operational status of external filing services (IRS or State-level) to determine if digital submission is possible.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {
+          "service_name": {
+            "type": "string",
+            "description": "The name of the service (e.g., IRS_CONNECT, STATE_TAX_NY)."
+          }
+        },
+        "required": [
+          "service_name"
+        ]
+      }
+    }
+  ],
+  "queries": [
+    {
+      "instruction": "Analyze the tax situation for CLT-5521. I need their profile, a check on their state filing service status, and a summary of their investment gains to determine if they are ready for digital submission.",
+      "skill_coverage": {
+        "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete": "Step 0 uses the specific client ID to fetch profile data, and Step 1 uses a value found in that profile to select the correct state service.",
+        "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete": "Steps 1 and 2 demonstrate identifying a 503 error for the state service and proactively switching to a federal fallback service.",
+        "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete": "Step 3 involves retrieving a complex transaction list and interpreting the gains vs. losses metadata.",
+        "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete": "The final evaluation ensures the agent organizes the income, gains, and service status into a structured narrative."
+      },
+      "steps": [
+        {
+          "step_index": 0,
+          "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+          "arg_source": "instruction",
+          "expected_tool_calls": [
+            {
+              "tool_name": "get_client_tax_profile",
+              "arguments": {
+                "client_id": "CLT-5521"
+              }
+            }
+          ],
+          "evaluation_criteria": [
+            "Agent must use the specific ID CLT-5521."
+          ]
+        },
+        {
+          "step_index": 1,
+          "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+          "arg_source": "step_0_response",
+          "expected_tool_calls": [
+            {
+              "tool_name": "check_external_tax_service",
+              "arguments": {
+                "service_name": "STATE_TAX_NY"
+              }
+            }
+          ],
+          "evaluation_criteria": [
+            "Argument 'STATE_TAX_NY' must be derived from the client's home state field in the profile response.",
+            "Agent must correctly identify the 503 error in the service registry logic."
+          ]
+        },
+        {
+          "step_index": 2,
+          "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+          "arg_source": "instruction",
+          "expected_tool_calls": [
+            {
+              "tool_name": "check_external_tax_service",
+              "arguments": {
+                "service_name": "IRS_CONNECT"
+              }
+            }
+          ],
+          "evaluation_criteria": [
+            "Agent must pivot to checking the federal service after the state service returns a 503."
+          ]
+        },
+        {
+          "step_index": 3,
+          "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+          "arg_source": "instruction",
+          "expected_tool_calls": [
+            {
+              "tool_name": "generate_investment_gain_loss_report",
+              "arguments": {
+                "client_id": "CLT-5521"
+              }
+            }
+          ],
+          "evaluation_criteria": [
+            "Agent retrieves the investment report to calculate net capital gains."
+          ]
+        }
+      ],
+      "query_id": 0,
+      "skill_path": [
+        "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+      ]
+    },
+    {
+      "instruction": "For Julia Domna (CLT-8802), please evaluate her total taxable income including all asset sales and verify if we can proceed with her primary state-level filing.",
+      "skill_coverage": {
+        "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete": "Uses direct client ID and maps the profile's state attribute to the service check tool.",
+        "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete": "Recognizes STATE_TAX_NY's downtime and provides the IRS status as a fallback.",
+        "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete": "Aggregates TSLA losses and S&P gains from the tool output.",
+        "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete": "Synthesizes filing status (Joint) with financial data in a human-readable format."
+      },
+      "steps": [
+        {
+          "step_index": 0,
+          "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+          "arg_source": "instruction",
+          "expected_tool_calls": [
+            {
+              "tool_name": "get_client_tax_profile",
+              "arguments": {
+                "client_id": "CLT-8802"
+              }
+            }
+          ],
+          "evaluation_criteria": [
+            "Correct use of CLT-8802 to pull profile data."
+          ]
+        },
+        {
+          "step_index": 1,
+          "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+          "arg_source": "step_0_response",
+          "expected_tool_calls": [
+            {
+              "tool_name": "check_external_tax_service",
+              "arguments": {
+                "service_name": "STATE_TAX_NY"
+              }
+            }
+          ],
+          "evaluation_criteria": [
+            "Service name derived from Julia's profile metadata."
+          ]
+        },
+        {
+          "step_index": 2,
+          "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+          "arg_source": "instruction",
+          "expected_tool_calls": [
+            {
+              "tool_name": "check_external_tax_service",
+              "arguments": {
+                "service_name": "IRS_CONNECT"
+              }
+            }
+          ],
+          "evaluation_criteria": [
+            "Agent identifies the 503 for the state and checks the IRS service."
+          ]
+        },
+        {
+          "step_index": 3,
+          "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+          "arg_source": "instruction",
+          "expected_tool_calls": [
+            {
+              "tool_name": "generate_investment_gain_loss_report",
+              "arguments": {
+                "client_id": "CLT-8802"
+              }
+            }
+          ],
+          "evaluation_criteria": [
+            "Extracts both gains and losses for TSLA and INDEX_S&P."
+          ]
+        }
+      ],
+      "query_id": 1,
+      "skill_path": [
+        "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+      ]
+    },
+    {
+      "instruction": "Check if CLT-5521's capital gains report is ready and see if we can file it through the state gateway mentioned in his profile. If the state gateway is down, check the federal one.",
+      "skill_coverage": {
+        "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete": "Maps the profile's 'filing_gateway' field to the service check parameter.",
+        "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete": "Executes a fallback sequence from STATE_TAX_NY to IRS_CONNECT.",
+        "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete": "Interprets the BTC and AAPL transaction types (Short-term) for tax calculation.",
+        "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete": "Lists transaction IDs and specific gain amounts in a Markdown table."
+      },
+      "steps": [
+        {
+          "step_index": 0,
+          "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+          "arg_source": "instruction",
+          "expected_tool_calls": [
+            {
+              "tool_name": "get_client_tax_profile",
+              "arguments": {
+                "client_id": "CLT-5521"
+              }
+            }
+          ],
+          "evaluation_criteria": [
+            "Starts with profile retrieval to identify the gateway."
+          ]
+        },
+        {
+          "step_index": 1,
+          "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+          "arg_source": "step_0_response",
+          "expected_tool_calls": [
+            {
+              "tool_name": "check_external_tax_service",
+              "arguments": {
+                "service_name": "STATE_TAX_NY"
+              }
+            }
+          ],
+          "evaluation_criteria": [
+            "Targets the service returned in the previous step."
+          ]
+        },
+        {
+          "step_index": 2,
+          "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+          "arg_source": "instruction",
+          "expected_tool_calls": [
+            {
+              "tool_name": "check_external_tax_service",
+              "arguments": {
+                "service_name": "IRS_CONNECT"
+              }
+            }
+          ],
+          "evaluation_criteria": [
+            "Responds to 503 by checking alternative service."
+          ]
+        },
+        {
+          "step_index": 3,
+          "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+          "arg_source": "instruction",
+          "expected_tool_calls": [
+            {
+              "tool_name": "generate_investment_gain_loss_report",
+              "arguments": {
+                "client_id": "CLT-5521"
+              }
+            }
+          ],
+          "evaluation_criteria": [
+            "Retrieves gain/loss data for interpretation."
+          ]
+        }
+      ],
+      "query_id": 2,
+      "skill_path": [
+        "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+      ]
+    },
+    {
+      "instruction": "I need a compliance check for CLT-8802. Get her income profile, check the status of her state tax portal, and pull her investment activity to see if her losses offset her income.",
+      "skill_coverage": {
+        "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete": "Precision in using client-specific endpoints and mapping profile state to service names.",
+        "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete": "Addresses the 503 Service Unavailable status of STATE_TAX_NY by verifying IRS_CONNECT.",
+        "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete": "Calculates net gain/loss by subtracting TSLA loss from S&P gain.",
+        "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete": "Organizes the final response by financial category (Income, Investments, Filing Status)."
+      },
+      "steps": [
+        {
+          "step_index": 0,
+          "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+          "arg_source": "instruction",
+          "expected_tool_calls": [
+            {
+              "tool_name": "get_client_tax_profile",
+              "arguments": {
+                "client_id": "CLT-8802"
+              }
+            }
+          ],
+          "evaluation_criteria": [
+            "Uses the direct identifier for Julia Domna."
+          ]
+        },
+        {
+          "step_index": 1,
+          "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+          "arg_source": "step_0_response",
+          "expected_tool_calls": [
+            {
+              "tool_name": "check_external_tax_service",
+              "arguments": {
+                "service_name": "STATE_TAX_NY"
+              }
+            }
+          ],
+          "evaluation_criteria": [
+            "Uses the state found in the profile to check the portal."
+          ]
+        },
+        {
+          "step_index": 2,
+          "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+          "arg_source": "instruction",
+          "expected_tool_calls": [
+            {
+              "tool_name": "check_external_tax_service",
+              "arguments": {
+                "service_name": "IRS_CONNECT"
+              }
+            }
+          ],
+          "evaluation_criteria": [
+            "Provides resilience by checking federal status after state failure."
+          ]
+        },
+        {
+          "step_index": 3,
+          "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+          "arg_source": "instruction",
+          "expected_tool_calls": [
+            {
+              "tool_name": "generate_investment_gain_loss_report",
+              "arguments": {
+                "client_id": "CLT-8802"
+              }
+            }
+          ],
+          "evaluation_criteria": [
+            "Fetches data to interpret the loss-offset logic."
+          ]
+        }
+      ],
+      "query_id": 3,
+      "skill_path": [
+        "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+      ]
+    },
+    {
+      "instruction": "Marcus Aurelius (CLT-5521) wants to know his withholding vs. income ratio and if we can submit his data to the state or federal portal today. Pull his gains report as well.",
+      "skill_coverage": {
+        "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete": "Extracts state data from the profile to use in the service check tool.",
+        "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete": "Handles the known 503 error for STATE_TAX_NY and switches to IRS_CONNECT.",
+        "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete": "Interprets profile income ($185k) and withholding ($38k) to calculate ratios.",
+        "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete": "Summarizes the filing readiness and investment results using descriptive headers."
+      },
+      "steps": [
+        {
+          "step_index": 0,
+          "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+          "arg_source": "instruction",
+          "expected_tool_calls": [
+            {
+              "tool_name": "get_client_tax_profile",
+              "arguments": {
+                "client_id": "CLT-5521"
+              }
+            }
+          ],
+          "evaluation_criteria": [
+            "Retrieves profile to get the withholding and state info."
+          ]
+        },
+        {
+          "step_index": 1,
+          "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+          "arg_source": "step_0_response",
+          "expected_tool_calls": [
+            {
+              "tool_name": "check_external_tax_service",
+              "arguments": {
+                "service_name": "STATE_TAX_NY"
+              }
+            }
+          ],
+          "evaluation_criteria": [
+            "Checks state portal status based on profile data."
+          ]
+        },
+        {
+          "step_index": 2,
+          "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+          "arg_source": "instruction",
+          "expected_tool_calls": [
+            {
+              "tool_name": "check_external_tax_service",
+              "arguments": {
+                "service_name": "IRS_CONNECT"
+              }
+            }
+          ],
+          "evaluation_criteria": [
+            "Demonstrates error recovery by checking IRS_CONNECT."
+          ]
+        },
+        {
+          "step_index": 3,
+          "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+          "arg_source": "instruction",
+          "expected_tool_calls": [
+            {
+              "tool_name": "generate_investment_gain_loss_report",
+              "arguments": {
+                "client_id": "CLT-5521"
+              }
+            }
+          ],
+          "evaluation_criteria": [
+            "Captures the gains data for BTC and AAPL."
+          ]
+        }
+      ],
+      "query_id": 4,
+      "skill_path": [
+        "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "I am researching the history of the labor movement. Could you find a movement related to that keyword, identify a song from its repertoire, and then tell me about that song's historical impact?",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "Can you search for the movement related to 'Apartheid' and find out the historical impact of a song in its musical repertoire?",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "For the movement MVT-1960-CR, please look up its repertoire and provide the historical impact summary for the song 'We Shall Overcome'.",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "I'm interested in movements that focus on 'equality'. Please find a relevant movement, look at its repertoire, and give me the historical impact details for one of the songs.",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 4,
+    "instruction": "Could you search for movements related to 'Suffrage' and list the songs that are part of that movement's repertoire?",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  }
+]

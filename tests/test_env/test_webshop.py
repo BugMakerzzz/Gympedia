@@ -29,7 +29,7 @@ class HumanAgent:
         return result
 
 
-def test(env_name: str = "webshop:Webshop-test"):
+def test(env_name: str = "gui:webshop-test-text"):
     policy = HumanAgent()
     env = gem.make(env_name)
     print("\n" * 5, "EPISODE 2: CONCATENATED OBSERVATION")
@@ -43,6 +43,6 @@ if __name__ == "__main__":
     print("\n\nAll tests run.\n\n")
 
     """Run with:
-        python -m tests.test_env.test_webshop --env_name webshop:Webshop-test-text_rich
-        python -m tests.test_env.test_webshop --env_name webshop:Webshop-train
+        python -m tests.test_env.test_webshop --env_name gui:webshop-test-text_rich
+        python -m tests.test_env.test_webshop --env_name gui:webshop-train-text
     """

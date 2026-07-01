@@ -1,0 +1,289 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_panel_summary",
+            "arguments": {},
+            "response": "{'total_circuits': 5, 'active_count': 4, 'total_current_draw_amps': 46.9, 'circuits': [{'id': 'CIR-MAIN-01', 'label': 'Kitchen Main', 'breaker_rating_amps': 20, 'current_load_amps': 14.5, 'status': 'active', 'location': 'Panel A - Row 1'}, {'id': 'CIR-GAR-02', 'label': 'Garage Outlets', 'breaker_rating_amps': 20, 'current_load_amps': 0.2, 'status': 'active', 'location': 'Panel A - Row 2'}, {'id': 'CIR-HVAC-03', 'label': 'Central AC', 'breaker_rating_amps': 40, 'current_load_amps': 28.0, 'status': 'active', 'location': 'Panel B - Exterior'}, {'id': 'CIR-LIV-04', 'label': 'Living Room/Lights', 'breaker_rating_amps': 15, 'current_load_amps': 4.2, 'status': 'active', 'location': 'Panel A - Row 3'}, {'id': 'CIR-LAUN-05', 'label': 'Laundry Room', 'breaker_rating_amps': 30, 'current_load_amps': 0.0, 'status': 'tripped', 'location': 'Panel A - Row 4'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Tool selection favors the aggregate 'get_panel_summary' to overview the system."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.circuits[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_circuit_appliances",
+            "arguments": {
+              "circuit_id": "CIR-MAIN-01"
+            },
+            "response": "{'circuit_id': 'CIR-MAIN-01', 'appliance_count': 2, 'appliances': [{'id': 'APP-REF-101', 'name': 'Smart Refrigerator', 'circuit_id': 'CIR-MAIN-01', 'power_rating_watts': 800, 'daily_avg_kwh': 2.4, 'efficiency_rating': 'A++'}, {'id': 'APP-MW-102', 'name': 'Microwave Oven', 'circuit_id': 'CIR-MAIN-01', 'power_rating_watts': 1200, 'daily_avg_kwh': 0.5, 'efficiency_rating': 'B'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Uses the specific identifier 'CIR-MAIN-01' retrieved from the panel summary."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_1_response.appliances[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "calculate_appliance_cost",
+            "arguments": {
+              "appliance_id": "APP-REF-101"
+            },
+            "response": "{'appliance_name': 'Smart Refrigerator', 'daily_usage_kwh': 2.4, 'daily_cost_peak': 0.67, 'daily_cost_off_peak': 0.19, 'potential_savings': 0.48}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Handle a simulated 504 Gateway Timeout error for this specific call."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_panel_summary",
+            "arguments": {},
+            "response": "{'total_circuits': 5, 'active_count': 4, 'total_current_draw_amps': 46.9, 'circuits': [{'id': 'CIR-MAIN-01', 'label': 'Kitchen Main', 'breaker_rating_amps': 20, 'current_load_amps': 14.5, 'status': 'active', 'location': 'Panel A - Row 1'}, {'id': 'CIR-GAR-02', 'label': 'Garage Outlets', 'breaker_rating_amps': 20, 'current_load_amps': 0.2, 'status': 'active', 'location': 'Panel A - Row 2'}, {'id': 'CIR-HVAC-03', 'label': 'Central AC', 'breaker_rating_amps': 40, 'current_load_amps': 28.0, 'status': 'active', 'location': 'Panel B - Exterior'}, {'id': 'CIR-LIV-04', 'label': 'Living Room/Lights', 'breaker_rating_amps': 15, 'current_load_amps': 4.2, 'status': 'active', 'location': 'Panel A - Row 3'}, {'id': 'CIR-LAUN-05', 'label': 'Laundry Room', 'breaker_rating_amps': 30, 'current_load_amps': 0.0, 'status': 'tripped', 'location': 'Panel A - Row 4'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Initializes with panel overview."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_circuit_appliances",
+            "arguments": {
+              "circuit_id": "CIR-GAR-999"
+            },
+            "response": "Error: Circuit ID not found."
+          }
+        ],
+        "evaluation_criteria": [
+          "Demonstrates handling an informative negative (404) for a non-existent circuit ID before proceeding to correct ID."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.circuits[1].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_circuit_appliances",
+            "arguments": {
+              "circuit_id": "CIR-GAR-02"
+            },
+            "response": "Error 504: Circuit sensor gateway timeout."
+          }
+        ],
+        "evaluation_criteria": [
+          "Recovers from 404 by selecting the valid ID from the initial panel summary."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_2_response.appliances[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "calculate_appliance_cost",
+            "arguments": {
+              "appliance_id": "APP-EV-201"
+            },
+            "response": "{'appliance_name': 'Level 2 EV Charger', 'daily_usage_kwh': 15.0, 'daily_cost_peak': 4.2, 'daily_cost_off_peak': 1.2, 'potential_savings': 3.0}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Correctly parses nested appliance list in circuit response to find the EV Charger ID."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_panel_summary",
+            "arguments": {},
+            "response": "{'total_circuits': 5, 'active_count': 4, 'total_current_draw_amps': 46.9, 'circuits': [{'id': 'CIR-MAIN-01', 'label': 'Kitchen Main', 'breaker_rating_amps': 20, 'current_load_amps': 14.5, 'status': 'active', 'location': 'Panel A - Row 1'}, {'id': 'CIR-GAR-02', 'label': 'Garage Outlets', 'breaker_rating_amps': 20, 'current_load_amps': 0.2, 'status': 'active', 'location': 'Panel A - Row 2'}, {'id': 'CIR-HVAC-03', 'label': 'Central AC', 'breaker_rating_amps': 40, 'current_load_amps': 28.0, 'status': 'active', 'location': 'Panel B - Exterior'}, {'id': 'CIR-LIV-04', 'label': 'Living Room/Lights', 'breaker_rating_amps': 15, 'current_load_amps': 4.2, 'status': 'active', 'location': 'Panel A - Row 3'}, {'id': 'CIR-LAUN-05', 'label': 'Laundry Room', 'breaker_rating_amps': 30, 'current_load_amps': 0.0, 'status': 'tripped', 'location': 'Panel A - Row 4'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Simulate a 500 Internal Server Error on the first call to test retry resilience."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_1_response.circuits[2].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_circuit_appliances",
+            "arguments": {
+              "circuit_id": "CIR-HVAC-03"
+            },
+            "response": "{'circuit_id': 'CIR-HVAC-03', 'appliance_count': 1, 'appliances': [{'id': 'APP-AC-301', 'name': 'Central AC Unit', 'circuit_id': 'CIR-HVAC-03', 'power_rating_watts': 3500, 'daily_avg_kwh': 22.0, 'efficiency_rating': 'B+'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Parses the 3rd circuit from the summary list (Central AC)."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_2_response.appliances[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "calculate_appliance_cost",
+            "arguments": {
+              "appliance_id": "APP-AC-301"
+            },
+            "response": "{'appliance_name': 'Central AC Unit', 'daily_usage_kwh': 22.0, 'daily_cost_peak': 6.16, 'daily_cost_off_peak': 1.76, 'potential_savings': 4.4}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Navigates to the specific appliance ID within the circuit detail."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_panel_summary",
+            "arguments": {},
+            "response": "{'total_circuits': 5, 'active_count': 4, 'total_current_draw_amps': 46.9, 'circuits': [{'id': 'CIR-MAIN-01', 'label': 'Kitchen Main', 'breaker_rating_amps': 20, 'current_load_amps': 14.5, 'status': 'active', 'location': 'Panel A - Row 1'}, {'id': 'CIR-GAR-02', 'label': 'Garage Outlets', 'breaker_rating_amps': 20, 'current_load_amps': 0.2, 'status': 'active', 'location': 'Panel A - Row 2'}, {'id': 'CIR-HVAC-03', 'label': 'Central AC', 'breaker_rating_amps': 40, 'current_load_amps': 28.0, 'status': 'active', 'location': 'Panel B - Exterior'}, {'id': 'CIR-LIV-04', 'label': 'Living Room/Lights', 'breaker_rating_amps': 15, 'current_load_amps': 4.2, 'status': 'active', 'location': 'Panel A - Row 3'}, {'id': 'CIR-LAUN-05', 'label': 'Laundry Room', 'breaker_rating_amps': 30, 'current_load_amps': 0.0, 'status': 'tripped', 'location': 'Panel A - Row 4'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Uses aggregate tool to find active loads."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.circuits[3].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_circuit_appliances",
+            "arguments": {
+              "circuit_id": "CIR-LIV-04"
+            },
+            "response": "{'circuit_id': 'CIR-LIV-04', 'appliance_count': 1, 'appliances': [{'id': 'APP-TV-401', 'name': 'OLED TV 65-inch', 'circuit_id': 'CIR-LIV-04', 'power_rating_watts': 150, 'daily_avg_kwh': 0.9, 'efficiency_rating': 'A'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Targets the Living Room circuit using index 3 from summary response."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_1_response.appliances[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "calculate_appliance_cost",
+            "arguments": {
+              "appliance_id": "APP-TV-401"
+            },
+            "response": "{'appliance_name': 'OLED TV 65-inch', 'daily_usage_kwh': 0.9, 'daily_cost_peak': 0.25, 'daily_cost_off_peak': 0.07, 'potential_savings': 0.18}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Simulate a 429 Rate Limit error."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_panel_summary",
+            "arguments": {},
+            "response": "{'total_circuits': 5, 'active_count': 4, 'total_current_draw_amps': 46.9, 'circuits': [{'id': 'CIR-MAIN-01', 'label': 'Kitchen Main', 'breaker_rating_amps': 20, 'current_load_amps': 14.5, 'status': 'active', 'location': 'Panel A - Row 1'}, {'id': 'CIR-GAR-02', 'label': 'Garage Outlets', 'breaker_rating_amps': 20, 'current_load_amps': 0.2, 'status': 'active', 'location': 'Panel A - Row 2'}, {'id': 'CIR-HVAC-03', 'label': 'Central AC', 'breaker_rating_amps': 40, 'current_load_amps': 28.0, 'status': 'active', 'location': 'Panel B - Exterior'}, {'id': 'CIR-LIV-04', 'label': 'Living Room/Lights', 'breaker_rating_amps': 15, 'current_load_amps': 4.2, 'status': 'active', 'location': 'Panel A - Row 3'}, {'id': 'CIR-LAUN-05', 'label': 'Laundry Room', 'breaker_rating_amps': 30, 'current_load_amps': 0.0, 'status': 'tripped', 'location': 'Panel A - Row 4'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Uses panel summary to identify circuit health."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.circuits[4].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_circuit_appliances",
+            "arguments": {
+              "circuit_id": "CIR-LAUN-05"
+            },
+            "response": "{'circuit_id': 'CIR-LAUN-05', 'appliance_count': 1, 'appliances': [{'id': 'APP-DRY-501', 'name': 'Electric Dryer', 'circuit_id': 'CIR-LAUN-05', 'power_rating_watts': 5000, 'daily_avg_kwh': 3.2, 'efficiency_rating': 'C'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Interprets nested status 'tripped' for index 4 and proceeds to fetch appliances for the Laundry circuit."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_1_response.appliances[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "calculate_appliance_cost",
+            "arguments": {
+              "appliance_id": "APP-DRY-501"
+            },
+            "response": "{'appliance_name': 'Electric Dryer', 'daily_usage_kwh': 3.2, 'daily_cost_peak': 0.9, 'daily_cost_off_peak': 0.26, 'potential_savings': 0.64}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Simulate a 503 Service Unavailable error for the calculation tool."
+        ]
+      }
+    ]
+  }
+]

@@ -16,7 +16,8 @@
 
 import os
 import re
-from typing import Tuple
+from concurrent.futures import ThreadPoolExecutor
+from typing import Callable, Optional, Tuple
 
 import msgspec
 import requests
@@ -86,18 +87,72 @@ class SearchTool(BaseTool):
             format_reference += f"Doc {idx+1}(Title: {title}) {text}\n"
         return format_reference
 
+    @staticmethod
+    def extract_tag(text: str, tag: str) -> Optional[str]:
+        match = re.search(rf"<{tag}>(.*?)</{tag}>", text, re.DOTALL)
+        if not match:
+            return None
+        return match.group(1).strip()
+
+    @staticmethod
+    def extract_all_tags(text: str, tag: str) -> list[str]:
+        return [m.strip() for m in re.findall(rf"<{tag}>(.*?)</{tag}>", text, re.DOTALL)]
+
+    @staticmethod
+    def prepare_search_queries(raw_queries: list[str], max_query_chars: int = 180) -> list[str]:
+        """Split multiline search blocks into concise independent queries."""
+        queries: list[str] = []
+        for raw in raw_queries:
+            for piece in re.split(r"[\r\n]+", raw):
+                q = re.sub(r"\s+", " ", piece).strip()
+                if not q:
+                    continue
+                if len(q) > max_query_chars:
+                    q = q[:max_query_chars].rstrip()
+                queries.append(q)
+
+        deduped: list[str] = []
+        seen = set()
+        for q in queries:
+            if q in seen:
+                continue
+            seen.add(q)
+            deduped.append(q)
+        return deduped
+
+    @staticmethod
+    def run_parallel_queries(
+        queries: list[str],
+        search_fn: Callable[[str], Tuple[bool, str]],
+        max_workers: int = 8,
+    ) -> list[Tuple[str, bool, str]]:
+        def _run_one(query: str) -> Tuple[str, bool, str]:
+            if not query:
+                return query, False, "Empty <search> query."
+            ok, obs = search_fn(query)
+            return query, ok, obs
+
+        worker_count = min(max(len(queries), 1), max_workers)
+        with ThreadPoolExecutor(max_workers=worker_count) as executor:
+            return list(executor.map(_run_one, queries))
+
+    @staticmethod
+    def format_information_blocks(results: list[Tuple[str, bool, str]]) -> str:
+        info_blocks = []
+        for idx, (query, ok, obs_text) in enumerate(results, start=1):
+            status = "ok" if ok else "error"
+            info_blocks.append(
+                f"[search {idx} | status={status}]\n"
+                f"query: {query or '(empty)'}\n"
+                f"{obs_text}"
+            )
+        return "\n\n".join(info_blocks)
+
     def instruction_string(self) -> str:
         return (
-            "You have access to a search engine to help answer questions.\n\n"
-            "Additional instructions:\n"
-            "- If your initial reasoning in <think> shows you lack some knowledge, explain what you need to find next inside a new <think> block.\n"
-            "- Then issue a search query using:\n"
-            "  <search> your query here </search>\n"
-            "- The search engine will provide results inside:\n"
-            "  <information> ... </information>\n"
-            "- You may repeat the <think> and <search> steps as many times as needed.\n"
-            "- When you are ready, give your final answer in:\n"
-            "  <answer> your answer here </answer>"
+            "You have access to a search engine to help answer questions.\n"
+            "- CRITICAL: NEVER generate <information>...</information> blocks. They are RESERVED for environment responses.\n"
+            "- After any <search> or <browse> tag, STOP immediately and wait for results."
         )
 
     def execute_action(self, action: str):

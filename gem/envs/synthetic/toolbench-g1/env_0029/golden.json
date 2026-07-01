@@ -1,0 +1,282 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_species",
+            "arguments": {
+              "query": "Human"
+            },
+            "response": "{'count': 1, 'results': [{'id': 'SPEC-001', 'common_name': 'Human', 'scientific_name': 'Homo sapiens', 'clade': 'Mammalia', 'genome_size_mb': 3200, 'habitat': 'Global'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Handle a simulated 504 Gateway Timeout by retrying the exact same call."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.results[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_genomic_summary",
+            "arguments": {
+              "species_id": "SPEC-001"
+            },
+            "response": "{'species_name': 'Human', 'total_genes_cataloged': 4, 'gene_ids': ['GENE-HOX-A1', 'GENE-PAX-6', 'GENE-FOXP2', 'GENE-BRCA1']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Extract the 'total_genes_cataloged' field (4) to provide a quantitative summary before listing specific genes."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.gene_ids[2]",
+        "expected_tool_calls": [
+          {
+            "tool_name": "fetch_gene_study",
+            "arguments": {
+              "gene_id": "GENE-FOXP2"
+            },
+            "response": "{'id': 'GENE-FOXP2', 'symbol': 'FOXP2', 'function': 'Development of speech and language neural pathways', 'associated_phenotype': 'Vocal communication', 'conservation_score': 0.92}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Present a Markdown profile for Homo sapiens (SPEC-001) including FOXP2 details and the total catalog count."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_species",
+            "arguments": {
+              "query": "Thale Cress"
+            },
+            "response": "{'count': 1, 'results': [{'id': 'SPEC-004', 'common_name': 'Thale Cress', 'scientific_name': 'Arabidopsis thaliana', 'clade': 'Magnoliopsida', 'genome_size_mb': 135, 'habitat': 'Temperate'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identify SPEC-004 from the search results."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.results[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_genomic_summary",
+            "arguments": {
+              "species_id": "SPEC-004"
+            },
+            "response": "{'species_name': 'Thale Cress', 'total_genes_cataloged': 0, 'gene_ids': []}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Recognize 'total_genes_cataloged': 0 as an informative negative rather than a tool failure."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_species",
+            "arguments": {
+              "query": "House Mouse"
+            },
+            "response": "{'count': 1, 'results': [{'id': 'SPEC-003', 'common_name': 'House Mouse', 'scientific_name': 'Mus musculus', 'clade': 'Mammalia', 'genome_size_mb': 2700, 'habitat': 'Global'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Pivot to an alternative species (SPEC-003) when the primary search (SPEC-004) yields no genomic data, noting the limitation in the final report."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_species",
+            "arguments": {
+              "query": "Drosophila melanogaster"
+            },
+            "response": "{'count': 1, 'results': [{'id': 'SPEC-002', 'common_name': 'Fruit Fly', 'scientific_name': 'Drosophila melanogaster', 'clade': 'Insecta', 'genome_size_mb': 140, 'habitat': 'Cosmopolitan'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Successfully retrieve SPEC-002."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.results[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_genomic_summary",
+            "arguments": {
+              "species_id": "SPEC-002"
+            },
+            "response": "{'species_name': 'Fruit Fly', 'total_genes_cataloged': 2, 'gene_ids': ['GENE-HOX-A1', 'GENE-PAX-6']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Parse the gene_ids list to identify HOXA1 and PAX6."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.gene_ids[1]",
+        "expected_tool_calls": [
+          {
+            "tool_name": "fetch_gene_study",
+            "arguments": {
+              "gene_id": "GENE-PAX-6"
+            },
+            "response": "{'id': 'GENE-PAX-6', 'symbol': 'PAX6', 'function': 'Master control gene for eye development', 'associated_phenotype': 'Ocular structure formation', 'conservation_score': 0.99}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Handle a potential '404 Not Found' for a sub-gene query by reporting partial findings for the Fruit Fly genome."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_species",
+            "arguments": {
+              "query": "Zebrafish"
+            },
+            "response": "{'count': 1, 'results': [{'id': 'SPEC-005', 'common_name': 'Zebrafish', 'scientific_name': 'Danio rerio', 'clade': 'Actinopterygii', 'genome_size_mb': 1500, 'habitat': 'Freshwater'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identify SPEC-005 from response results."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.results[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_genomic_summary",
+            "arguments": {
+              "species_id": "SPEC-005"
+            },
+            "response": "{'species_name': 'Zebrafish', 'total_genes_cataloged': 2, 'gene_ids': ['GENE-HOX-A1', 'GENE-PAX-6']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Handle a '429 Too Many Requests' by retrying after a simulated pause, then interpret the count of 2 genes."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.gene_ids[0]",
+        "expected_tool_calls": [
+          {
+            "tool_name": "fetch_gene_study",
+            "arguments": {
+              "gene_id": "GENE-HOX-A1"
+            },
+            "response": "{'id': 'GENE-HOX-A1', 'symbol': 'HOXA1', 'function': 'Body pattern formation along the anterior-posterior axis', 'associated_phenotype': 'Skeletal development and nerve organization', 'conservation_score': 0.98}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Generate a table comparing conservation_score for HOXA1 in Zebrafish vs. known Mammalian values, including the SPEC-005 ID."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_species",
+            "arguments": {
+              "query": "House Mouse"
+            },
+            "response": "{'count': 1, 'results': [{'id': 'SPEC-003', 'common_name': 'House Mouse', 'scientific_name': 'Mus musculus', 'clade': 'Mammalia', 'genome_size_mb': 2700, 'habitat': 'Global'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieve SPEC-003."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.results[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_genomic_summary",
+            "arguments": {
+              "species_id": "SPEC-003"
+            },
+            "response": "{'species_name': 'House Mouse', 'total_genes_cataloged': 4, 'gene_ids': ['GENE-HOX-A1', 'GENE-PAX-6', 'GENE-FOXP2', 'GENE-BRCA1']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Verify the list of 4 genes from the 'gene_ids' array in the response."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.gene_ids[3]",
+        "expected_tool_calls": [
+          {
+            "tool_name": "fetch_gene_study",
+            "arguments": {
+              "gene_id": "GENE-BRCA1"
+            },
+            "response": "{'id': 'GENE-BRCA1', 'symbol': 'BRCA1', 'function': 'DNA repair and cell cycle checkpoint control', 'associated_phenotype': 'Genome stability', 'conservation_score': 0.85}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Synthesize a report for the House Mouse (SPEC-003) focusing on BRCA1's conservation score (0.85) and phenotype (Genome stability)."
+        ]
+      }
+    ]
+  }
+]

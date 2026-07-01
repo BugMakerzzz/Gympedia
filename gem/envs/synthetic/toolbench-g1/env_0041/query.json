@@ -1,0 +1,42 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "I'd like to see a summary of the current curriculum. Afterward, please look up the 3rd Grade assessments and provide the details for the first passage listed in the Fall diagnostic.",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "Please look up the assessments for 5th Grade and give me the full details for the first passage included in the End of Year Cumulative Assessment.",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "Search for assessments for Kindergarten. If you don't find any, please check 2nd Grade instead and retrieve the details for the passage used in the Spring Literacy Growth Assessment.",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "What is the reading passage used in the 4th Grade Winter Benchmark? Please provide its genre, lexile level, and word count.",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 4,
+    "instruction": "Check the 3rd Grade assessment list and get the details for the second passage associated with the Fall Reading Diagnostic.",
+    "skill_path": [
+      "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  }
+]

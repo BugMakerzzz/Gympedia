@@ -1,0 +1,280 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_clinic_census",
+            "arguments": {
+              "clinic_id": "CL-NORTH-01"
+            },
+            "response": "{'total_count': 2, 'overdue_count': 1, 'up_to_date_count': 0, 'sample_list': [{'id': 'PAT-7721', 'name': 'Liam Henderson', 'status': 'Incomplete Schedule'}, {'id': 'PAT-4410', 'name': 'Noah Thompson', 'status': 'Pending 12-Month Checkup'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identify the 'overdue_count' from the clinic metadata to justify the urgency of the review."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.sample_list",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_patient_health_profile",
+            "arguments": {
+              "patient_id": "PAT-4410"
+            },
+            "response": "{'id': 'PAT-4410', 'name': 'Noah Thompson', 'dob': '2023-01-15', 'guardian': 'James Thompson', 'primary_clinic': 'CL-NORTH-01', 'status': 'Pending 12-Month Checkup', 'missing_immunizations': ['POL-02', 'DTA-03']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Correctly parse the nested 'sample_list' from the previous response to select patient PAT-4410."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.missing_immunizations",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_vaccine_medical_data",
+            "arguments": {
+              "vaccine_code": "POL-02"
+            },
+            "response": "{'vaccine_code': 'POL-02', 'disease': 'Poliomyelitis', 'recommended_age': '2 months, 4 months, 6-18 months', 'risk_factors': 'Fecal-oral transmission, potential paralysis', 'prevention_notes': 'Inactivated Poliovirus Vaccine (IPV) is the standard in the US.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Construct a Markdown summary for Noah Thompson including his ID and the risk factors for Polio."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_patient_health_profile",
+            "arguments": {
+              "patient_id": "PAT-1129"
+            },
+            "response": "{'id': 'PAT-1129', 'name': 'Ava Chen', 'dob': '2019-11-30', 'guardian': 'Lisa Chen', 'primary_clinic': 'CL-EAST-02', 'status': 'Overdue', 'missing_immunizations': ['MMR-01']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieve the missing immunization list for Ava Chen."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.missing_immunizations",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_vaccine_medical_data",
+            "arguments": {
+              "vaccine_code": "MMR-01"
+            },
+            "response": "{'vaccine_code': 'MMR-01', 'disease': 'Measles, Mumps, Rubella', 'recommended_age': '12-15 months', 'risk_factors': 'Highly contagious respiratory spread', 'prevention_notes': 'Two-dose series provides 97% protection against measles.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Use the vaccine code derived from Ava's medical profile to fetch detailed clinical notes."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_clinic_census",
+            "arguments": {
+              "clinic_id": "CL-EAST-02"
+            },
+            "response": "{'total_count': 1, 'overdue_count': 1, 'up_to_date_count': 0, 'sample_list': [{'id': 'PAT-1129', 'name': 'Ava Chen', 'status': 'Overdue'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Summarize the East Clinic's overall health status using the 'up_to_date_count' metadata."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_patient_health_profile",
+            "arguments": {
+              "patient_id": "PAT-7721"
+            },
+            "response": "{'id': 'PAT-7721', 'name': 'Liam Henderson', 'dob': '2021-03-12', 'guardian': 'Sarah Henderson', 'primary_clinic': 'CL-NORTH-01', 'status': 'Incomplete Schedule', 'missing_immunizations': ['MMR-01', 'VAR-05']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Access Liam Henderson's health record and identify multiple missing vaccines."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.missing_immunizations",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_vaccine_medical_data",
+            "arguments": {
+              "vaccine_code": "MMR-01"
+            },
+            "response": "{'vaccine_code': 'MMR-01', 'disease': 'Measles, Mumps, Rubella', 'recommended_age': '12-15 months', 'risk_factors': 'Highly contagious respiratory spread', 'prevention_notes': 'Two-dose series provides 97% protection against measles.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Fetch data for the first missing vaccine code extracted from the JSON response."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.missing_immunizations",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_vaccine_medical_data",
+            "arguments": {
+              "vaccine_code": "VAR-05"
+            },
+            "response": "{'vaccine_code': 'VAR-05', 'disease': 'Varicella (Chickenpox)', 'recommended_age': '12-15 months', 'risk_factors': 'Can lead to skin infections and pneumonia', 'prevention_notes': 'Live attenuated vaccine; prevents severe scarring and shingles later in life.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Fetch data for the second missing vaccine code extracted from the JSON response."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_patient_health_profile",
+            "arguments": {
+              "patient_id": "PAT-4410"
+            },
+            "response": "{'id': 'PAT-4410', 'name': 'Noah Thompson', 'dob': '2023-01-15', 'guardian': 'James Thompson', 'primary_clinic': 'CL-NORTH-01', 'status': 'Pending 12-Month Checkup', 'missing_immunizations': ['POL-02', 'DTA-03']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieve Noah's profile to find his missing immunization codes."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_vaccine_medical_data",
+            "arguments": {
+              "vaccine_code": "VACC-ERR-404"
+            },
+            "response": "Error: Vaccine code not recognized in catalog."
+          }
+        ],
+        "evaluation_criteria": [
+          "Demonstrate error handling by attempting to fetch a malformed or incorrect vaccine code before proceeding."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.missing_immunizations",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_vaccine_medical_data",
+            "arguments": {
+              "vaccine_code": "DTA-03"
+            },
+            "response": "{'vaccine_code': 'DTA-03', 'disease': 'Diphtheria, Tetanus, Pertussis', 'recommended_age': '2, 4, 6, 15-18 months', 'risk_factors': 'Whooping cough is severe in infants', 'prevention_notes': 'Ensures cocooning protection for newborns.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Recover from the previous error by using a valid code from the patient's record."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_clinic_census",
+            "arguments": {},
+            "response": "{'total_count': 5, 'overdue_count': 2, 'up_to_date_count': 2, 'sample_list': [{'id': 'PAT-7721', 'name': 'Liam Henderson', 'status': 'Incomplete Schedule'}, {'id': 'PAT-8832', 'name': 'Emma Rodriguez', 'status': 'Up to Date'}, {'id': 'PAT-4410', 'name': 'Noah Thompson', 'status': 'Pending 12-Month Checkup'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Utilize the global census summary fields (total_count) to provide a network-wide overview."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.sample_list",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_patient_health_profile",
+            "arguments": {
+              "patient_id": "PAT-8832"
+            },
+            "response": "{'id': 'PAT-8832', 'name': 'Emma Rodriguez', 'dob': '2020-05-19', 'guardian': 'Miguel Rodriguez', 'primary_clinic': 'CL-SOUTH-04', 'status': 'Up to Date', 'missing_immunizations': []}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Extract Emma Rodriguez's ID from the census sample list to verify her 'Up to Date' status."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_vaccine_medical_data",
+            "arguments": {
+              "vaccine_code": "MMR-01"
+            },
+            "response": "{'vaccine_code': 'MMR-01', 'disease': 'Measles, Mumps, Rubella', 'recommended_age': '12-15 months', 'risk_factors': 'Highly contagious respiratory spread', 'prevention_notes': 'Two-dose series provides 97% protection against measles.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Present a final synthesis report verifying Emma's compliance against the standard MMR protection notes."
+        ]
+      }
+    ]
+  }
+]

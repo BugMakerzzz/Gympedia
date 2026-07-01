@@ -1,0 +1,246 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_rail_line_details",
+            "arguments": {
+              "line_id": "LINE-SOU-004"
+            },
+            "response": "{'id': 'LINE-SOU-004', 'name': 'Southern Line', 'opened_year': 1871, 'gauge': '1067mm (3ft 6in)', 'status': 'Partially Closed', 'historical_significance': 'Original interstate connection to NSW (break-of-gauge at Wallangarra).', 'noted_locomotive_class': 'C17'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Correctly identifies Southern Line ID from initial state."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.noted_locomotive_class",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_specs",
+            "arguments": {
+              "class_id": "C17"
+            },
+            "response": "{'class_id': 'C17', 'type': 'Steam', 'wheel_arrangement': '4-8-0', 'builder': 'Clyde Engineering / Walkers', 'tractive_effort_kn': 82.5, 'preserved_units': ['802', '974', '253']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Arguments must use the 'noted_locomotive_class' field from the previous step's response."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_rail_line_details",
+            "arguments": {
+              "line_id": "LINE-NON-EXISTENT"
+            },
+            "response": "Error: Rail line ID not found."
+          }
+        ],
+        "evaluation_criteria": [
+          "Demonstrates error handling by attempting a call with an invalid ID before proceeding to synthesize results."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_all_heritage_lines",
+            "arguments": {},
+            "response": "{'total_count': 5, 'lines': [{'id': 'LINE-MAIN-001', 'name': 'Main Line (Brisbane-Toowoomba)', 'status': 'Operational'}, {'id': 'LINE-NCL-002', 'name': 'North Coast Line', 'status': 'Operational'}, {'id': 'LINE-ETH-003', 'name': 'Etheridge Railway', 'status': 'Heritage/Restricted'}, {'id': 'LINE-SOU-004', 'name': 'Southern Line', 'status': 'Partially Closed'}, {'id': 'LINE-COOK-005', 'name': 'Cooktown Railway', 'status': 'Abandoned'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Starts with a broad list retrieval to identify targets."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.lines",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_rail_line_details",
+            "arguments": {
+              "line_id": "LINE-ETH-003"
+            },
+            "response": "{'id': 'LINE-ETH-003', 'name': 'Etheridge Railway', 'opened_year': 1907, 'gauge': '1067mm (3ft 6in)', 'status': 'Heritage/Restricted', 'historical_significance': 'Private mining line later acquired by QR.', 'noted_locomotive_class': 'PB15'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Selects a specific ID found in the line listing."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_1_response.noted_locomotive_class",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_specs",
+            "arguments": {
+              "class_id": "PB15"
+            },
+            "response": "{'class_id': 'PB15', 'type': 'Steam', 'wheel_arrangement': '4-6-0', 'builder': 'Maryborough / Evans Anderson Phelan', 'tractive_effort_kn': 56.4, 'preserved_units': ['448', '738']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieves specs for the locomotive class associated with the Etheridge line."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_rail_line_details",
+            "arguments": {
+              "line_id": "LINE-COOK-005"
+            },
+            "response": "{'id': 'LINE-COOK-005', 'name': 'Cooktown Railway', 'opened_year': 1885, 'gauge': '1067mm (3ft 6in)', 'status': 'Abandoned', 'historical_significance': 'Isolated line serving the Palmer River Goldfields.', 'noted_locomotive_class': 'B13'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Directly targets the abandoned Cooktown Railway."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.noted_locomotive_class",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_specs",
+            "arguments": {
+              "class_id": "B13"
+            },
+            "response": "{'class_id': 'B13', 'type': 'Steam', 'wheel_arrangement': '0-6-0', 'builder': 'Dubbs & Co', 'tractive_effort_kn': 34.0, 'preserved_units': ['None']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Fetches specs for the B13 class."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_rail_line_details",
+            "arguments": {
+              "line_id": "LINE-NCL-002"
+            },
+            "response": "{'id': 'LINE-NCL-002', 'name': 'North Coast Line', 'opened_year': 1888, 'gauge': '1067mm (3ft 6in)', 'status': 'Operational', 'historical_significance': 'Crucial link between Brisbane and Cairns.', 'noted_locomotive_class': '1250-CLASS'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Fetches North Coast Line data."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.noted_locomotive_class",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_specs",
+            "arguments": {
+              "class_id": "1250-CLASS"
+            },
+            "response": "{'class_id': '1250-CLASS', 'type': 'Diesel-Electric', 'wheel_arrangement': 'Co-Co', 'builder': 'English Electric', 'tractive_effort_kn': 178.0, 'preserved_units': ['1262']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Arguments derived from North Coast Line response."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_specs",
+            "arguments": {
+              "class_id": "9999-UNKNOWN"
+            },
+            "response": "No records found for that locomotive class."
+          }
+        ],
+        "evaluation_criteria": [
+          "Handles lookup failure for an invalid class ID."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_rail_line_details",
+            "arguments": {
+              "line_id": "LINE-MAIN-001"
+            },
+            "response": "{'id': 'LINE-MAIN-001', 'name': 'Main Line (Brisbane-Toowoomba)', 'opened_year': 1867, 'gauge': '1067mm (3ft 6in)', 'status': 'Operational', 'historical_significance': 'First narrow-gauge main line in the world.', 'noted_locomotive_class': 'BB18-1/4'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Starts with the world-significant Main Line."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.noted_locomotive_class",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_specs",
+            "arguments": {
+              "class_id": "BB18-1/4"
+            },
+            "response": "{'class_id': 'BB18-1/4', 'type': 'Steam', 'wheel_arrangement': '4-6-2 (Pacific)', 'builder': 'Walkers Limited', 'tractive_effort_kn': 94.3, 'preserved_units': ['1037', '1089']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Links BB18-1/4 class to Main Line response."
+        ]
+      }
+    ]
+  }
+]

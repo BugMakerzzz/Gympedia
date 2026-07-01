@@ -1,0 +1,249 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_songs_by_theme",
+            "arguments": {
+              "theme_query": "civil rights"
+            },
+            "response": "{'total_results': 1, 'results': [{'id': 'SONG-004', 'title': 'A Change Is Gonna Come', 'artist_id': 'ART-07', 'year': 1964, 'movement_id': 'MOV-CRM', 'significance': 'Captured the hope and struggle of the Civil Rights Movement.', 'lyrics_sample': \"It's been a long, a long time coming / But I know a change gonna come.\"}], 'page': 1, 'limit': 10}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identify total_results from the response metadata.",
+          "Correctly extract the artist_id and movement_id from the first item in the results array."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.results[0].movement_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_movement_context",
+            "arguments": {
+              "movement_id": "MOV-CRM"
+            },
+            "response": "{'id': 'MOV-CRM', 'name': 'Civil Rights Movement', 'era': '1950s-1960s', 'key_outcome': 'End of legal segregation; Civil Rights Act of 1964.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Pass the specific movement_id derived from the search result."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.results[0].artist_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_artist_dossier",
+            "arguments": {
+              "artist_id": "ART-07"
+            },
+            "response": "{'profile': {'id': 'ART-07', 'name': 'Sam Cooke', 'bio': \"Pioneering soul singer inspired to write for social justice after hearing Bob Dylan's folk protests.\"}, 'recorded_protest_anthems': ['A Change Is Gonna Come']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Consolidate the movement outcome and the artist's biography into a structured final summary."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_songs_by_theme",
+            "arguments": {
+              "theme_query": "labor"
+            },
+            "response": "{'total_results': 0, 'results': [], 'page': 1, 'limit': 10}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Parse the list of results to find the movement_id associated with labor strikes."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.results[0].movement_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_movement_context",
+            "arguments": {
+              "movement_id": "MOV-LAB"
+            },
+            "response": "{'id': 'MOV-LAB', 'name': 'Harlan County Labor Wars', 'era': '1930s', 'key_outcome': 'Strengthened United Mine Workers of America (UMWA) presence.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Link the specific key_outcome of the movement to the song title found in step 0."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_songs_by_theme",
+            "arguments": {
+              "theme_query": "resistance"
+            },
+            "response": "{'total_results': 1, 'results': [{'id': 'SONG-005', 'title': 'El Pueblo Unido Jamás Será Vencido', 'artist_id': 'ART-55', 'year': 1973, 'movement_id': 'MOV-CHL', 'significance': 'Symbol of Chilean resistance against the military dictatorship.', 'lyrics_sample': 'The people united will never be defeated.'}], 'page': 1, 'limit': 10}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Handle an empty results scenario or broad error by attempting a more specific keyword search."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_songs_by_theme",
+            "arguments": {
+              "theme_query": "Chilean"
+            },
+            "response": "{'total_results': 1, 'results': [{'id': 'SONG-005', 'title': 'El Pueblo Unido Jamás Será Vencido', 'artist_id': 'ART-55', 'year': 1973, 'movement_id': 'MOV-CHL', 'significance': 'Symbol of Chilean resistance against the military dictatorship.', 'lyrics_sample': 'The people united will never be defeated.'}], 'page': 1, 'limit': 10}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Successfully interpret the second search result to extract the artist_id."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.results[0].artist_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_artist_dossier",
+            "arguments": {
+              "artist_id": "ART-55"
+            },
+            "response": "{'profile': {'id': 'ART-55', 'name': 'Quilapayún', 'bio': \"Folk music group central to the 'New Song' movement in Latin America.\"}, 'recorded_protest_anthems': ['El Pueblo Unido Jamás Será Vencido']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Present the artist's role in the 'New Song' movement as part of a historical profile."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_songs_by_theme",
+            "arguments": {
+              "theme_query": "racism"
+            },
+            "response": "{'total_results': 1, 'results': [{'id': 'SONG-001', 'title': 'Strange Fruit', 'artist_id': 'ART-99', 'year': 1939, 'movement_id': 'MOV-LNC', 'significance': 'Protest against American racism and lynching.', 'lyrics_sample': 'Southern trees bear a strange fruit / Blood on the leaves and blood at the root.'}], 'page': 1, 'limit': 10}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Determine the number of relevant songs using the total_results metadata field."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.results[0].movement_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_movement_context",
+            "arguments": {
+              "movement_id": "MOV-LNC"
+            },
+            "response": "{'id': 'MOV-LNC', 'name': 'Anti-Lynching Campaign', 'era': 'Early 20th Century', 'key_outcome': 'Raised international awareness of Southern racial violence.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Extract context for the Anti-Lynching Campaign."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.results[0].artist_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_artist_dossier",
+            "arguments": {
+              "artist_id": "ART-99"
+            },
+            "response": "{'profile': {'id': 'ART-99', 'name': 'Billie Holiday', 'bio': \"Jazz singer whose performance of 'Strange Fruit' became a seminal moment in civil rights history.\"}, 'recorded_protest_anthems': ['Strange Fruit']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Synthesize Billie Holiday's bio with the movement's era and outcome."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_songs_by_theme",
+            "arguments": {
+              "theme_query": "Black Power"
+            },
+            "response": "{'total_results': 1, 'results': [{'id': 'SONG-003', 'title': \"Say It Loud – I'm Black and I'm Proud\", 'artist_id': 'ART-21', 'year': 1968, 'movement_id': 'MOV-BPM', 'significance': 'A landmark anthem for the Black Power movement.', 'lyrics_sample': \"We'd rather die on our feet / Than be living on our knees.\"}], 'page': 1, 'limit': 10}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Navigate the nested results array to find the movement_id for the Black Power movement."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.results[0].movement_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_movement_context",
+            "arguments": {
+              "movement_id": "MOV-BPM"
+            },
+            "response": "{'id': 'MOV-BPM', 'name': 'Black Power Movement', 'era': 'Late 1960s', 'key_outcome': 'Shifted focus to self-determination and cultural pride.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Formulate a response detailing how the song contributed to the movement's key outcome of self-determination."
+        ]
+      }
+    ]
+  }
+]

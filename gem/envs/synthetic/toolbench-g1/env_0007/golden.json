@@ -1,0 +1,253 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_movements",
+            "arguments": {
+              "keyword": "labor"
+            },
+            "response": "[{'id': 'MVT-1930-LB', 'name': 'Labor Rights Movement', 'period': '1880–1940', 'focus': 'Fair wages and 8-hour workday', 'region': 'North America'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "Tool call uses keyword 'labor' derived from the focus of MVT-1930-LB."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_movement_repertoire",
+            "arguments": {
+              "movement_id": "MVT-1930-LB"
+            },
+            "response": "[{'id': 'SNG-003', 'title': 'Bread and Roses', 'artist': 'Judy Collins (Traditional)', 'year': 1912, 'movement_id': 'MVT-1930-LB', 'genre': 'Folk'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "Argument movement_id must match the ID returned in the previous step's movement list."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_historical_impact",
+            "arguments": {
+              "song_id": "SNG-003"
+            },
+            "response": "{'record_id': 'REC-2210', 'song_id': 'SNG-003', 'impact_summary': \"Defined the Lawrence textile strike; slogan unified women workers' demands for dignity (roses) and wages (bread).\", 'primary_source': 'Smithsonian Folkways Collection', 'significance_score': 8.9}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Argument song_id must be SNG-003, copied from the repertoire response.",
+          "Final response must group data under ## Labor Rights Movement and include REC-2210."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_movements",
+            "arguments": {
+              "keyword": "Apartheid"
+            },
+            "response": "[{'id': 'MVT-1980-AA', 'name': 'Anti-Apartheid Movement', 'period': '1959–1994', 'focus': 'Institutionalized racial segregation', 'region': 'South Africa/Global'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "Keyword 'Apartheid' matches the name field of movement MVT-1980-AA."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_movement_repertoire",
+            "arguments": {
+              "movement_id": "MVT-1980-AA"
+            },
+            "response": "[{'id': 'SNG-002', 'title': 'Soweto Blues', 'artist': 'Miriam Makeba', 'year': 1977, 'movement_id': 'MVT-1980-AA', 'genre': 'Mbaqanga'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "movement_id is pulled directly from the first step's results."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_historical_impact",
+            "arguments": {
+              "song_id": "SNG-002"
+            },
+            "response": "{'record_id': 'REC-4409', 'song_id': 'SNG-002', 'impact_summary': 'Written after the Soweto Uprising; smuggled into South Africa to maintain morale during the state of emergency.', 'primary_source': 'International Library of African Music', 'significance_score': 9.2}"
+          }
+        ],
+        "evaluation_criteria": [
+          "song_id matches the id for 'Soweto Blues' from step 1.",
+          "Final output must present the record REC-4409 using a structured Markdown table or list."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_movement_repertoire",
+            "arguments": {
+              "movement_id": "MVT-1960-CR"
+            },
+            "response": "[{'id': 'SNG-001', 'title': 'Strange Fruit', 'artist': 'Billie Holiday', 'year': 1939, 'movement_id': 'MVT-1960-CR', 'genre': 'Jazz/Blues'}, {'id': 'SNG-005', 'title': 'We Shall Overcome', 'artist': 'Pete Seeger / Various', 'year': 1945, 'movement_id': 'MVT-1960-CR', 'genre': 'Gospel/Folk'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "Direct lookup using movement_id from initial_state."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_historical_impact",
+            "arguments": {
+              "song_id": "SNG-005"
+            },
+            "response": "{'record_id': 'REC-9932', 'song_id': 'SNG-005', 'impact_summary': 'The definitive anthem of the 1960s Civil Rights Movement; sung during the March on Washington.', 'primary_source': 'Library of Congress Music Division', 'significance_score': 10.0}"
+          }
+        ],
+        "evaluation_criteria": [
+          "song_id 'SNG-005' must be selected from the list of songs in step 0.",
+          "Final response must highlight significance_score 10.0 and reference REC-9932."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_movements",
+            "arguments": {
+              "keyword": "equality"
+            },
+            "response": "[{'id': 'MVT-1970-LQ', 'name': 'LGBTQ+ Rights Movement', 'period': '1969–Present', 'focus': 'Equality and legal recognition', 'region': 'Global'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "Keyword 'equality' derived from the focus of MVT-1970-LQ."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_movement_repertoire",
+            "arguments": {
+              "movement_id": "MVT-1970-LQ"
+            },
+            "response": "[{'id': 'SNG-004', 'title': \"I'm Coming Out\", 'artist': 'Diana Ross', 'year': 1980, 'movement_id': 'MVT-1970-LQ', 'genre': 'Disco/Pop'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "Extracts ID MVT-1970-LQ from search results."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_historical_impact",
+            "arguments": {
+              "song_id": "SNG-004"
+            },
+            "response": "{'record_id': 'REC-5581', 'song_id': 'SNG-004', 'impact_summary': \"Adopted by the NYC gay community following the Stonewall riots' legacy; viewed as a liberation anthem.\", 'primary_source': 'Billboard Cultural Archive', 'significance_score': 8.5}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Uses song_id SNG-004 to fetch archival details.",
+          "Must verify completion by citing REC-5581 and the primary source 'Billboard Cultural Archive'."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_movements",
+            "arguments": {
+              "keyword": "Suffrage"
+            },
+            "response": "[{'id': 'MVT-1910-WL', 'name': \"Women's Suffrage Movement\", 'period': '1848–1920', 'focus': 'Right to vote', 'region': 'United Kingdom/United States'}]"
+          }
+        ],
+        "evaluation_criteria": [
+          "Keyword 'Suffrage' matches movement MVT-1910-WL."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_movement_repertoire",
+            "arguments": {
+              "movement_id": "MVT-1910-WL"
+            },
+            "response": "No songs found for movement MVT-1910-WL."
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieves repertoire for the suffrage movement which will be empty in the mock environment.",
+          "The final step must demonstrate a 'Knowledge Pivot' by presenting the movement period and focus while noting no archived songs were found in the current repertoire tool."
+        ]
+      }
+    ]
+  }
+]

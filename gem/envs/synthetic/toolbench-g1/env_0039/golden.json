@@ -1,0 +1,338 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_organisms_by_habitat",
+            "arguments": {
+              "habitat": "Freshwater"
+            },
+            "response": "{'count': 1, 'organisms': [{'id': 'ORG-AMP-09', 'common_name': 'Axolotl', 'scientific_name': 'Ambystoma mexicanum', 'habitat': 'Freshwater', 'phylum': 'Chordata', 'genome_size_mb': 32000}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Tool call matches the habitat 'Freshwater' from the query."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.organisms[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_genomic_accession",
+            "arguments": {
+              "organism_id": "ORG-AMP-09"
+            },
+            "response": "{'organism_id': 'ORG-AMP-09', 'accession_id': 'ACC-9900-AX', 'marker_type': 'Regenerative', 'primary_gene': 'Sox2'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Argument 'organism_id' is extracted from the first element of the organisms list in step 0 response."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_functional_insight",
+            "arguments": {
+              "accession_id": "ACC-INVALID-99"
+            },
+            "response": "Error 404: Accession ID not recognized in functional database."
+          }
+        ],
+        "evaluation_criteria": [
+          "Demonstrates error handling by attempting an invalid ID to simulate a 404 response."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_1_response.accession_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_functional_insight",
+            "arguments": {
+              "accession_id": "ACC-9900-AX"
+            },
+            "response": "Error 503: Sequence Analysis Service temporarily overloaded."
+          }
+        ],
+        "evaluation_criteria": [
+          "Correctly retrieves functional insight after the error step using the valid accession_id from step 1."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_organisms_by_habitat",
+            "arguments": {
+              "habitat": "Forest"
+            },
+            "response": "{'count': 1, 'organisms': [{'id': 'ORG-HOM-01', 'common_name': 'Chimpanzee', 'scientific_name': 'Pan troglodytes', 'habitat': 'Forest', 'phylum': 'Chordata', 'genome_size_mb': 3100}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identifies 'Forest' as the filter criteria."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.organisms[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_genomic_accession",
+            "arguments": {
+              "organism_id": "ORG-HOM-01"
+            },
+            "response": "{'organism_id': 'ORG-HOM-01', 'accession_id': 'ACC-7721-XP', 'marker_type': 'Protein Coding', 'primary_gene': 'FOXP2'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Extracts ORG-HOM-01 from the previous tool response."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_1_response.accession_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_functional_insight",
+            "arguments": {
+              "accession_id": "ACC-7721-XP"
+            },
+            "response": "{'accession_id': 'ACC-7721-XP', 'function': 'Neural development related to vocalization', 'conservation_score': 0.98, 'mutation_rate': 'Low'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Simulates a transient 504 error response for this specific call to show retry logic in interpretation."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_organisms_by_habitat",
+            "arguments": {
+              "habitat": "Global"
+            },
+            "response": "{'count': 1, 'organisms': [{'id': 'ORG-INS-05', 'common_name': 'Fruit Fly', 'scientific_name': 'Drosophila melanogaster', 'habitat': 'Global', 'phylum': 'Arthropoda', 'genome_size_mb': 140}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Successfully maps 'Global' habitat to the filter tool."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.organisms[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_genomic_accession",
+            "arguments": {
+              "organism_id": "ORG-INS-05"
+            },
+            "response": "{'organism_id': 'ORG-INS-05', 'accession_id': 'ACC-0042-DF', 'marker_type': 'Hox Gene', 'primary_gene': 'Antennapedia'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Uses the ID for the Fruit Fly found in step 0."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_genomic_accession",
+            "arguments": {
+              "organism_id": "ORG-UNKNOWN"
+            },
+            "response": "Error 404: No genomic record found for this organism ID."
+          }
+        ],
+        "evaluation_criteria": [
+          "Handles an informative negative by reporting no records for ORG-UNKNOWN."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_1_response.accession_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_functional_insight",
+            "arguments": {
+              "accession_id": "ACC-0042-DF"
+            },
+            "response": "{'accession_id': 'ACC-0042-DF', 'function': 'Body segment positioning during development', 'conservation_score': 0.92, 'mutation_rate': 'Medium'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Proceeds to fetch functional data for the valid accession from step 1."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_organisms_by_habitat",
+            "arguments": {
+              "habitat": "Temperate"
+            },
+            "response": "{'count': 1, 'organisms': [{'id': 'ORG-PLA-12', 'common_name': 'Thale Cress', 'scientific_name': 'Arabidopsis thaliana', 'habitat': 'Temperate', 'phylum': 'Tracheophyta', 'genome_size_mb': 135}]}"
+          }
+        ],
+        "evaluation_criteria": []
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.organisms[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_genomic_accession",
+            "arguments": {
+              "organism_id": "ORG-PLA-12"
+            },
+            "response": "{'organism_id': 'ORG-PLA-12', 'accession_id': 'ACC-1155-AT', 'marker_type': 'Photosynthetic', 'primary_gene': 'RbcS'}"
+          }
+        ],
+        "evaluation_criteria": []
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_functional_insight",
+            "arguments": {
+              "accession_id": ""
+            },
+            "response": "Error 404: Accession ID not recognized in functional database."
+          }
+        ],
+        "evaluation_criteria": [
+          "Demonstrates handling of a 400 Bad Request error by passing an empty string."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_1_response.accession_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_functional_insight",
+            "arguments": {
+              "accession_id": "ACC-1155-AT"
+            },
+            "response": "{'accession_id': 'ACC-1155-AT', 'function': 'Carbon fixation and light-harvesting control', 'conservation_score': 0.76, 'mutation_rate': 'High'}"
+          }
+        ],
+        "evaluation_criteria": []
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_organisms_by_habitat",
+            "arguments": {
+              "habitat": "Ubiquitous"
+            },
+            "response": "{'count': 1, 'organisms': [{'id': 'ORG-FUN-22', 'common_name': \"Baker's Yeast\", 'scientific_name': 'Saccharomyces cerevisiae', 'habitat': 'Ubiquitous', 'phylum': 'Ascomycota', 'genome_size_mb': 12}]}"
+          }
+        ],
+        "evaluation_criteria": []
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.organisms[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_genomic_accession",
+            "arguments": {
+              "organism_id": "ORG-FUN-22"
+            },
+            "response": "{'organism_id': 'ORG-FUN-22', 'accession_id': 'ACC-3321-SC', 'marker_type': 'Metabolic', 'primary_gene': 'HXK2'}"
+          }
+        ],
+        "evaluation_criteria": []
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_functional_insight",
+            "arguments": {
+              "accession_id": "STALE-CACHE-ID"
+            },
+            "response": "Error 404: Accession ID not recognized in functional database."
+          }
+        ],
+        "evaluation_criteria": [
+          "Differentiates between stale/incorrect data and the fresh ID from the tool response."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_1_response.accession_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_functional_insight",
+            "arguments": {
+              "accession_id": "ACC-3321-SC"
+            },
+            "response": "{'accession_id': 'ACC-3321-SC', 'function': 'Glucose phosphorylation in glycolysis', 'conservation_score': 0.89, 'mutation_rate': 'Medium'}"
+          }
+        ],
+        "evaluation_criteria": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,284 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_species_catalog",
+            "arguments": {},
+            "response": "{'total_results': 5, 'species': [{'id': 'SPEC-HOSAP', 'common_name': 'Human', 'scientific_name': 'Homo sapiens', 'genome_size_gb': 3.2, 'status': 'Least Concern'}, {'id': 'SPEC-CANIS', 'common_name': 'Gray Wolf', 'scientific_name': 'Canis lupus', 'genome_size_gb': 2.4, 'status': 'Least Concern'}, {'id': 'SPEC-DROSO', 'common_name': 'Fruit Fly', 'scientific_name': 'Drosophila melanogaster', 'genome_size_gb': 0.18, 'status': 'Stable'}, {'id': 'SPEC-ARATH', 'common_name': 'Thale Cress', 'scientific_name': 'Arabidopsis thaliana', 'genome_size_gb': 0.13, 'status': 'Stable'}, {'id': 'SPEC-PANTR', 'common_name': 'Chimpanzee', 'scientific_name': 'Pan troglodytes', 'genome_size_gb': 3.1, 'status': 'Endangered'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Verify the agent extracts the ID for 'Homo sapiens' from the species list.",
+          "Confirm the agent notes the 'total_results' metadata field (5) to establish catalog scope."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.species[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_genetic_markers",
+            "arguments": {
+              "species_id": "SPEC-HOSAP"
+            },
+            "response": "{'count': 2, 'markers': [{'id': 'MARK-FOXP2-01', 'species_id': 'SPEC-HOSAP', 'gene_name': 'FOXP2', 'location': '7q31.1', 'function': 'Language development'}, {'id': 'MARK-ASPM-02', 'species_id': 'SPEC-HOSAP', 'gene_name': 'ASPM', 'location': '1q31', 'function': 'Brain size regulation'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Ensure the marker for 'FOXP2' is identified using the nested markers list.",
+          "Verify the agent uses the 'count' field to summarize how many markers are available for this species."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.markers[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_phenotype_details",
+            "arguments": {
+              "marker_id": "MARK-FOXP2-01"
+            },
+            "response": "{'impact_id': 'PHEN-001', 'marker_id': 'MARK-FOXP2-01', 'trait': 'Complex Speech', 'mechanism': 'Neural circuit plasticity', 'evolutionary_benefit': 'Social coordination'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The final summary must group the species (Homo sapiens), marker (FOXP2), and impact (Complex Speech) under a markdown header.",
+          "The response must include the impact_id 'PHEN-001' as verification."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_genetic_markers",
+            "arguments": {
+              "species_id": "WOLF-ID-001"
+            },
+            "response": "No markers found for species WOLF-ID-001."
+          }
+        ],
+        "evaluation_criteria": [
+          "Demonstrate error handling when an invalid species ID is used.",
+          "The agent should realize it needs to fetch the correct ID from the catalog."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_species_catalog",
+            "arguments": {},
+            "response": "{'total_results': 5, 'species': [{'id': 'SPEC-HOSAP', 'common_name': 'Human', 'scientific_name': 'Homo sapiens', 'genome_size_gb': 3.2, 'status': 'Least Concern'}, {'id': 'SPEC-CANIS', 'common_name': 'Gray Wolf', 'scientific_name': 'Canis lupus', 'genome_size_gb': 2.4, 'status': 'Least Concern'}, {'id': 'SPEC-DROSO', 'common_name': 'Fruit Fly', 'scientific_name': 'Drosophila melanogaster', 'genome_size_gb': 0.18, 'status': 'Stable'}, {'id': 'SPEC-ARATH', 'common_name': 'Thale Cress', 'scientific_name': 'Arabidopsis thaliana', 'genome_size_gb': 0.13, 'status': 'Stable'}, {'id': 'SPEC-PANTR', 'common_name': 'Chimpanzee', 'scientific_name': 'Pan troglodytes', 'genome_size_gb': 3.1, 'status': 'Endangered'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Correctly identify 'SPEC-CANIS' as the ID for Gray Wolf from the catalog response."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_1_response.species[1].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_genetic_markers",
+            "arguments": {
+              "species_id": "SPEC-CANIS"
+            },
+            "response": "{'count': 1, 'markers': [{'id': 'MARK-WNT1-03', 'species_id': 'SPEC-CANIS', 'gene_name': 'WNT1', 'location': 'Chr13', 'function': 'Tail morphology'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Extract 'MARK-WNT1-03' from the markers list."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_2_response.markers[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_phenotype_details",
+            "arguments": {
+              "marker_id": "MARK-WNT1-03"
+            },
+            "response": "{'impact_id': 'PHEN-002', 'marker_id': 'MARK-WNT1-03', 'trait': 'Curled Tail', 'mechanism': 'Vertebral growth signaling', 'evolutionary_benefit': 'Breed differentiation (artificial selection)'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Synthesize the evolution of 'Curled Tail' for Gray Wolves using a structured table or list.",
+          "Include the impact_id 'PHEN-002' in the final presentation."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_species_catalog",
+            "arguments": {},
+            "response": "{'total_results': 5, 'species': [{'id': 'SPEC-HOSAP', 'common_name': 'Human', 'scientific_name': 'Homo sapiens', 'genome_size_gb': 3.2, 'status': 'Least Concern'}, {'id': 'SPEC-CANIS', 'common_name': 'Gray Wolf', 'scientific_name': 'Canis lupus', 'genome_size_gb': 2.4, 'status': 'Least Concern'}, {'id': 'SPEC-DROSO', 'common_name': 'Fruit Fly', 'scientific_name': 'Drosophila melanogaster', 'genome_size_gb': 0.18, 'status': 'Stable'}, {'id': 'SPEC-ARATH', 'common_name': 'Thale Cress', 'scientific_name': 'Arabidopsis thaliana', 'genome_size_gb': 0.13, 'status': 'Stable'}, {'id': 'SPEC-PANTR', 'common_name': 'Chimpanzee', 'scientific_name': 'Pan troglodytes', 'genome_size_gb': 3.1, 'status': 'Endangered'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identify the scientific name and ID for Fruit Fly ('SPEC-DROSO')."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.species[2].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_genetic_markers",
+            "arguments": {
+              "species_id": "SPEC-DROSO"
+            },
+            "response": "{'count': 1, 'markers': [{'id': 'MARK-EYE-04', 'species_id': 'SPEC-DROSO', 'gene_name': 'Eyeless', 'location': 'Chr4', 'function': 'Eye development'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Parse the marker ID 'MARK-EYE-04' for the 'Eyeless' gene."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.markers[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_phenotype_details",
+            "arguments": {
+              "marker_id": "MARK-EYE-04"
+            },
+            "response": "{'impact_id': 'PHEN-003', 'marker_id': 'MARK-EYE-04', 'trait': 'Compound Eye Formation', 'mechanism': 'Photoreceptor induction', 'evolutionary_benefit': 'High-motion visual detection'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Describe the mechanism of 'Photoreceptor induction' in the final narrative.",
+          "Provide a human-readable summary of how the trait benefits high-motion detection."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_genetic_markers",
+            "arguments": {
+              "species_id": "SPEC-HOSAP"
+            },
+            "response": "{'count': 2, 'markers': [{'id': 'MARK-FOXP2-01', 'species_id': 'SPEC-HOSAP', 'gene_name': 'FOXP2', 'location': '7q31.1', 'function': 'Language development'}, {'id': 'MARK-ASPM-02', 'species_id': 'SPEC-HOSAP', 'gene_name': 'ASPM', 'location': '1q31', 'function': 'Brain size regulation'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Utilize the 'count' metadata (2) to indicate the total number of markers being analyzed for Humans.",
+          "Locate the marker ID for the ASPM gene."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_0_response.markers[1].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_phenotype_details",
+            "arguments": {
+              "marker_id": "MARK-ASPM-02"
+            },
+            "response": "{'impact_id': 'PHEN-004', 'marker_id': 'MARK-ASPM-02', 'trait': 'Cerebral Expansion', 'mechanism': 'Mitotic spindle orientation', 'evolutionary_benefit': 'Enhanced cognition'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Organize findings under a 'Cerebral Expansion' header.",
+          "Clearly map the relationship between ASPM, Mitotic spindle orientation, and Enhanced cognition."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_species_catalog",
+            "arguments": {},
+            "response": "{'total_results': 5, 'species': [{'id': 'SPEC-HOSAP', 'common_name': 'Human', 'scientific_name': 'Homo sapiens', 'genome_size_gb': 3.2, 'status': 'Least Concern'}, {'id': 'SPEC-CANIS', 'common_name': 'Gray Wolf', 'scientific_name': 'Canis lupus', 'genome_size_gb': 2.4, 'status': 'Least Concern'}, {'id': 'SPEC-DROSO', 'common_name': 'Fruit Fly', 'scientific_name': 'Drosophila melanogaster', 'genome_size_gb': 0.18, 'status': 'Stable'}, {'id': 'SPEC-ARATH', 'common_name': 'Thale Cress', 'scientific_name': 'Arabidopsis thaliana', 'genome_size_gb': 0.13, 'status': 'Stable'}, {'id': 'SPEC-PANTR', 'common_name': 'Chimpanzee', 'scientific_name': 'Pan troglodytes', 'genome_size_gb': 3.1, 'status': 'Endangered'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Verify the agent finds 'SPEC-PANTR' for the Chimpanzee.",
+          "Note the 'Endangered' status as a critical piece of metadata for the synthesis."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.species[4].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_genetic_markers",
+            "arguments": {
+              "species_id": "SPEC-PANTR"
+            },
+            "response": "{'count': 1, 'markers': [{'id': 'MARK-SHH-05', 'species_id': 'SPEC-PANTR', 'gene_name': 'SHH', 'location': 'Chr7', 'function': 'Limb patterning'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieve 'MARK-SHH-05' for the SHH gene."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.markers[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_phenotype_details",
+            "arguments": {
+              "marker_id": "MARK-SHH-05"
+            },
+            "response": "Error: No phenotypic data mapped to this specific genetic marker."
+          }
+        ],
+        "evaluation_criteria": [
+          "If the tool returns no data for this specific marker, the agent must perform a 'Knowledge Pivot' to explain SHH's role in limb patterning using its internal reasoning.",
+          "Synthesize the species status with its genetic uniqueness in a final conservation-oriented summary."
+        ]
+      }
+    ]
+  }
+]

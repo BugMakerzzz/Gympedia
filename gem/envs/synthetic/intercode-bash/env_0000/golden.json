@@ -1,0 +1,80 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "step_id": "node_1",
+        "arg_source": "filesystem",
+        "command": "find /workspace -name '*.txt' | sort",
+        "expected_output": "/workspace/metadata.txt"
+      },
+      {
+        "step_index": 1,
+        "step_id": "node_2",
+        "arg_source": "step_0_output",
+        "command": "cat /workspace/processing_config.json | jq .",
+        "expected_output": "{\n  \"filters\": [\n    \"*.txt\",\n    \"*.log\"\n  ],\n  \"transformations\": [\n    \"remove_empty_lines\",\n    \"extract_dates\"\n  ]\n}"
+      },
+      {
+        "step_index": 2,
+        "step_id": "node_4",
+        "arg_source": "step_0_output",
+        "command": "awk 'NF' /workspace/report1.txt",
+        "expected_output": ""
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "step_id": "node_1",
+        "arg_source": "filesystem",
+        "command": "find /workspace -name '*.log' | sort",
+        "expected_output": "/workspace/logfile.log"
+      },
+      {
+        "step_index": 1,
+        "step_id": "node_2",
+        "arg_source": "step_0_output",
+        "command": "cat /workspace/processing_config.json | jq .",
+        "expected_output": "{\n  \"filters\": [\n    \"*.txt\",\n    \"*.log\"\n  ],\n  \"transformations\": [\n    \"remove_empty_lines\",\n    \"extract_dates\"\n  ]\n}"
+      },
+      {
+        "step_index": 2,
+        "step_id": "node_4",
+        "arg_source": "step_0_output",
+        "command": "grep 'Processing' /workspace/logfile.log",
+        "expected_output": "[2023-10-01 12:15:00] Processing complete."
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "step_id": "node_1",
+        "arg_source": "filesystem",
+        "command": "find /workspace -name '*.json' | sort",
+        "expected_output": "/workspace/processing_config.json"
+      },
+      {
+        "step_index": 1,
+        "step_id": "node_2",
+        "arg_source": "step_0_output",
+        "command": "cat /workspace/processing_config.json | jq .",
+        "expected_output": "{\n  \"filters\": [\n    \"*.txt\",\n    \"*.log\"\n  ],\n  \"transformations\": [\n    \"remove_empty_lines\",\n    \"extract_dates\"\n  ]\n}"
+      },
+      {
+        "step_index": 2,
+        "step_id": "node_4",
+        "arg_source": "step_0_output",
+        "command": "jq . /workspace/data.json",
+        "expected_output": ""
+      }
+    ]
+  }
+]

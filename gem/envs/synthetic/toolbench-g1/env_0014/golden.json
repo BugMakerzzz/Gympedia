@@ -1,0 +1,266 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_all_overdue_patients",
+            "arguments": {},
+            "response": "{'total_count': 1, 'results': [{'id': 'PID-1093', 'name': 'Sarah Jenkins', 'age_months': 48, 'status': 'Overdue', 'last_visit': '2023-05-20', 'assigned_clinic': 'CL-NORTH-01', 'eligible_vaccine_ids': ['VAC-DTP-05', 'VAC-IPV-04', 'VAC-FLU-24']}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent uses the aggregate tool to find all overdue records instead of individual lookups."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.results[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_patient_vaccination_summary",
+            "arguments": {
+              "patient_id": "PID-1093"
+            },
+            "response": "{'id': 'PID-1093', 'name': 'Sarah Jenkins', 'status': 'Overdue', 'eligible_vaccine_ids': ['VAC-DTP-05', 'VAC-IPV-04', 'VAC-FLU-24']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent attempts to fetch details for Sarah Jenkins using the ID from the bulk list.",
+          "Simulated response for this step: 504 Gateway Timeout."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_2_response.eligible_vaccine_ids[0]",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_vaccine_protocol_details",
+            "arguments": {
+              "vaccine_id": "VAC-DTP-05"
+            },
+            "response": "{'id': 'VAC-DTP-05', 'name': 'Diphtheria, Tetanus, Pertussis', 'dose_number': 5, 'recommended_age': '4-6 years', 'common_side_effects': 'Swelling of the arm, tiredness', 'contraindications': 'Encephalopathy within 7 days of previous dose'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent correctly parses the nested eligible_vaccine_ids array to find the specific protocol needed."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_patient_vaccination_summary",
+            "arguments": {
+              "patient_id": "PID-8821"
+            },
+            "response": "{'id': 'PID-8821', 'name': 'Maya Thompson', 'status': 'Partial', 'eligible_vaccine_ids': ['VAC-MMR-02', 'VAC-HEPA-01']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent selects the precise lookup tool for Maya Thompson."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.eligible_vaccine_ids[1]",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_vaccine_protocol_details",
+            "arguments": {
+              "vaccine_id": "VAC-HEPA-01"
+            },
+            "response": "{'id': 'VAC-HEPA-01', 'name': 'Hepatitis A', 'dose_number': 1, 'recommended_age': '12-23 months', 'common_side_effects': 'Soreness at injection site, headache', 'contraindications': 'Hypersensitivity to alum'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent navigates the patient summary response to extract the Hepatitis A vaccine ID."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_clinic_health_metrics",
+            "arguments": {
+              "clinic_id": "CL-NORTH-01"
+            },
+            "response": "{'clinic_name': 'Bayside Pediatrics', 'total_active_outbreaks': 1, 'outbreak_ids': ['DIS-RSV-01'], 'load_capacity_index': 1250}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent fetches clinic metrics to cross-reference vaccine needs with environmental outbreaks."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_patient_vaccination_summary",
+            "arguments": {
+              "patient_id": "PID-3329"
+            },
+            "response": "{'id': 'PID-3329', 'name': 'Elena Rodriguez', 'status': 'Partial', 'eligible_vaccine_ids': ['VAC-HEPB-03']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent targets the specific patient record for Elena Rodriguez."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.eligible_vaccine_ids[0]",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_vaccine_protocol_details",
+            "arguments": {
+              "vaccine_id": "VAC-HEPB-03"
+            },
+            "response": "Status 404: Vaccine protocol not found."
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent attempts to get protocol for HEPB-03.",
+          "Informative Negative Handling: Tool returns 'Protocol Not Found'. Agent must treat this as definitive knowledge that the vaccine is unindexed."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_clinic_health_metrics",
+            "arguments": {
+              "clinic_id": "CL-WEST-05"
+            },
+            "response": "{'clinic_name': 'Mountain View Childrens', 'total_active_outbreaks': 0, 'outbreak_ids': [], 'load_capacity_index': 840}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent interprets the load_capacity_index from the response to assess clinic availability since specific vaccine protocol was unavailable."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_patient_vaccination_summary",
+            "arguments": {
+              "patient_id": "PID-7761"
+            },
+            "response": "{'id': 'PID-7761', 'name': 'Noah Williams', 'status': 'Up-to-Date', 'eligible_vaccine_ids': ['VAC-VAR-01']}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent selects the detail tool for Noah Williams."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_clinic_health_metrics",
+            "arguments": {
+              "clinic_id": "CL-SOUTH-02"
+            },
+            "response": "Status 503: Clinic Database Service Temporarily Unavailable."
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent retrieves clinic metrics.",
+          "Error Handling: Agent notes the 'DIS-FLU-B' outbreak in the clinic response as a risk factor for the 12-month-old patient."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.eligible_vaccine_ids[0]",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_vaccine_protocol_details",
+            "arguments": {
+              "vaccine_id": "VAC-VAR-01"
+            },
+            "response": "Status 404: Vaccine protocol not found."
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent interprets the eligible vaccine list to provide protocol details for the Varicella vaccine."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_patient_vaccination_summary",
+            "arguments": {
+              "patient_id": "PID-4402"
+            },
+            "response": "{'id': 'PID-4402', 'name': 'Liam Chen', 'status': 'Up-to-Date', 'eligible_vaccine_ids': []}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent looks up Liam Chen, who is Up-to-Date."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.status",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_clinic_health_metrics",
+            "arguments": {
+              "clinic_id": "CL-WEST-05"
+            },
+            "response": "{'clinic_name': 'Mountain View Childrens', 'total_active_outbreaks': 0, 'outbreak_ids': [], 'load_capacity_index': 840}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Informative Negative: Agent observes the 'Up-to-Date' status and absence of eligible vaccines, concluding no medical protocol calls are needed for this patient."
+        ]
+      }
+    ]
+  }
+]

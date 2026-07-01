@@ -1,0 +1,212 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_device_diagnostics",
+            "arguments": {
+              "device_id": "DEV-REL-3003"
+            },
+            "response": "Error 404: No diagnostic data found for this device ID."
+          }
+        ],
+        "evaluation_criteria": [
+          "Recognize that DEV-REL-3003 exists in assets but has no diagnostic entry as an informative negative result."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_substation_assets",
+            "arguments": {
+              "substation_id": "SUB-EAST-02"
+            },
+            "response": "{'count': 1, 'assets': [{'id': 'DEV-REL-3003', 'substation_id': 'SUB-EAST-02', 'type': 'Overcurrent Relay', 'manufacturer': 'GE', 'model': 'Multilin 850', 'last_calibration': '2024-05-02'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieve the full asset list for the substation to verify the relay's presence despite missing diagnostics."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_substation_assets",
+            "arguments": {
+              "substation_id": "SUB-CENTRAL-05"
+            },
+            "response": "{'count': 1, 'assets': [{'id': 'DEV-REL-5005', 'substation_id': 'SUB-CENTRAL-05', 'type': 'Distance Relay', 'manufacturer': 'ABB', 'model': 'REL670', 'last_calibration': '2024-03-12'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Correctly identify assets for the Mercy Hospital Feeder."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.assets[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_device_diagnostics",
+            "arguments": {
+              "device_id": "DEV-REL-5005"
+            },
+            "response": "{'device_id': 'DEV-REL-5005', 'health_score': 89, 'status': 'Optimal', 'log_reference': 'LOG-C-9934'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Use the device ID parsed directly from the asset list response."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_1_response.log_reference",
+        "expected_tool_calls": [
+          {
+            "tool_name": "fetch_maintenance_details",
+            "arguments": {
+              "log_reference": "LOG-C-9934"
+            },
+            "response": "{'id': 'LOG-C-9934', 'technician': 'Robert Vance', 'details': 'Firmware updated to v4.2. Trip curves tested against simulated fault; timing within 2ms of spec.', 'critical_faults': 0}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Perform a retry if a simulated transient error occurs, or proceed with the log reference from diagnostics."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_substation_summary",
+            "arguments": {},
+            "response": "{'total_substations': 5, 'overview': [{'id': 'SUB-NORTH-01', 'status': 'Active'}, {'id': 'SUB-EAST-02', 'status': 'Maintenance'}, {'id': 'SUB-SOUTH-03', 'status': 'Active'}, {'id': 'SUB-WEST-04', 'status': 'Decommissioned'}, {'id': 'SUB-CENTRAL-05', 'status': 'Active'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Extract the total count of substations from the response metadata."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.overview[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_substation_assets",
+            "arguments": {
+              "substation_id": "SUB-NORTH-01"
+            },
+            "response": "{'count': 2, 'assets': [{'id': 'DEV-REL-1001', 'substation_id': 'SUB-NORTH-01', 'type': 'Differential Relay', 'manufacturer': 'SEL', 'model': 'SEL-487B', 'last_calibration': '2024-01-15'}, {'id': 'DEV-BRK-2002', 'substation_id': 'SUB-NORTH-01', 'type': 'SF6 Circuit Breaker', 'manufacturer': 'Siemens', 'model': 'SPS2', 'last_calibration': '2023-11-20'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Access asset data using the ID retrieved from the summary list."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_device_diagnostics",
+            "arguments": {
+              "device_id": "DEV-BRK-2002"
+            },
+            "response": "{'device_id': 'DEV-BRK-2002', 'health_score': 62, 'status': 'Warning', 'log_reference': 'LOG-B-8823'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identify the 'Warning' status and extract the required log_reference."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.log_reference",
+        "expected_tool_calls": [
+          {
+            "tool_name": "fetch_maintenance_details",
+            "arguments": {
+              "log_reference": "LOG-B-8823"
+            },
+            "response": "Error: name 'kwargs' is not defined"
+          }
+        ],
+        "evaluation_criteria": [
+          "Verbatim copy of the log_reference from the previous tool response."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_substation_assets",
+            "arguments": {
+              "substation_id": "SUB-SOUTH-03"
+            },
+            "response": "{'count': 1, 'assets': [{'id': 'DEV-FUS-4004', 'substation_id': 'SUB-SOUTH-03', 'type': 'Expulsion Fuse', 'manufacturer': 'S&C', 'model': 'Positrol', 'last_calibration': '2022-08-10'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Parse the asset list for Palmetto Distribution."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.assets[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_device_diagnostics",
+            "arguments": {
+              "device_id": "DEV-FUS-4004"
+            },
+            "response": "Error 404: No diagnostic data found for this device ID."
+          }
+        ],
+        "evaluation_criteria": [
+          "Handle the absence of diagnostic data for the fuse as a valid finding (Informative Negative)."
+        ]
+      }
+    ]
+  }
+]

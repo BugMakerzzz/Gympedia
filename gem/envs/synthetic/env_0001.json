@@ -1,0 +1,239 @@
+{
+  "path_id": 1,
+  "domain": "Global Logistics & Supply Chain Management",
+  "persona": "",
+  "skill_path": [
+    "Error Handling and Resilience",
+    "Data Interpretation and Management",
+    "Information Synthesis and Presentation"
+  ],
+  "initial_state": {
+    "shipments": [
+      {
+        "id": "SHP-8821",
+        "origin": "Shanghai",
+        "destination": "Los Angeles",
+        "status": "In Transit",
+        "eta": "2023-11-25",
+        "carrier_id": "CR-MAERSK",
+        "weight_kg": 12500,
+        "contents": "Consumer Electronics"
+      },
+      {
+        "id": "SHP-9904",
+        "origin": "Rotterdam",
+        "destination": "New York",
+        "status": "Delivered",
+        "eta": "2023-11-10",
+        "carrier_id": "CR-HAPAG",
+        "weight_kg": 8400,
+        "contents": "Automotive Parts"
+      }
+    ],
+    "warehouses": [
+      {
+        "id": "WH-LONG-BEACH",
+        "location": "California",
+        "capacity_used": 88,
+        "total_inventory_items": 14500,
+        "status": "Operational"
+      },
+      {
+        "id": "WH-ROTTERDAM-A1",
+        "location": "Netherlands",
+        "capacity_used": 42,
+        "total_inventory_items": 7200,
+        "status": "Maintenance"
+      }
+    ],
+    "system_flags": {
+      "port_api_status": "online",
+      "customs_database_connection": "intermittent_failure"
+    }
+  },
+  "tool_implementations": {
+    "get_shipment_details": "def run(state, shipment_id):\n    # Skill: Error Handling (Informative Negatives)\n    shipment = next((s for s in state['shipments'] if s['id'] == shipment_id), None)\n    if not shipment:\n        return f\"Error 404: Shipment {shipment_id} not found in the manifest.\"\n    return str(shipment)",
+    "query_warehouse_inventory": "def run(state, warehouse_id):\n    # Skill: Data Interpretation (Metadata & Summarization)\n    wh = next((w for w in state['warehouses'] if w['id'] == warehouse_id), None)\n    if not wh:\n        return \"Warehouse ID invalid.\"\n    return f\"{{'total_items': {wh['total_inventory_items']}, 'capacity_utilization': '{wh['capacity_used']}%', 'status': '{wh['status']}', 'sample_items': ['ITEM-001', 'ITEM-002', 'ITEM-003'], 'note': 'Response truncated due to size. Use total_items for reporting.'}}\"",
+    "get_customs_clearance_status": "def run(state, shipment_id):\n    # Skill: Error Handling (Transient vs Persistent)\n    import random\n    flag = state['system_flags']['customs_database_connection']\n    if flag == 'intermittent_failure':\n        if random.random() < 0.5:\n            return \"Error 504: Gateway Timeout. Please retry once.\"\n    if state['warehouses'][1]['status'] == 'Maintenance':\n        return \"Error 503: Service Unavailable. The regional customs bridge is down for scheduled maintenance.\"\n    return f\"Shipment {shipment_id}: Clearance status 'Green - Passed'\""
+  },
+  "global_tools": [
+    {
+      "tool_name": "get_shipment_details",
+      "description": "Retrieves comprehensive details for a specific shipment ID. Returns 404 if the ID does not exist.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {
+          "shipment_id": {
+            "type": "string",
+            "description": "The unique tracking ID (e.g., SHP-8821)."
+          }
+        },
+        "required": [
+          "shipment_id"
+        ]
+      }
+    },
+    {
+      "tool_name": "query_warehouse_inventory",
+      "description": "Returns high-level inventory statistics and metadata for a specific warehouse location.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {
+          "warehouse_id": {
+            "type": "string",
+            "description": "The unique warehouse identifier (e.g., WH-LONG-BEACH)."
+          }
+        },
+        "required": [
+          "warehouse_id"
+        ]
+      }
+    },
+    {
+      "tool_name": "get_customs_clearance_status",
+      "description": "Checks the current customs status for a shipment; may experience transient or persistent connection errors.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {
+          "shipment_id": {
+            "type": "string",
+            "description": "The shipment ID to check."
+          }
+        },
+        "required": [
+          "shipment_id"
+        ]
+      }
+    }
+  ],
+  "queries": [
+    {
+      "instruction": "I need a comprehensive report for shipment SHP-8821. First, retrieve its full details. Once you have the details, check the customs clearance status for SHP-8821; the database connection is currently intermittent, so you may need to retry if the first attempt fails. After confirming customs, identify the destination of the shipment and query the inventory for that specific location, WH-LONG-BEACH, to see if its capacity_used allows for more Consumer Electronics.",
+      "skill_coverage": {
+        "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete": "The agent must handle a 503 error from the customs tool caused by intermittent database issues and perform a retry.",
+        "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete": "The agent must parse the shipment details to confirm the destination and then extract the 'capacity_used' field from the warehouse inventory response.",
+        "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete": "The final response must synthesize shipment status, customs results, and warehouse capacity into a structured Markdown report."
+      },
+      "steps": [
+        {
+          "step_index": 0,
+          "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+          "expected_tool_calls": [
+            {
+              "tool_name": "get_shipment_details",
+              "arguments": {
+                "shipment_id": "SHP-8821"
+              }
+            }
+          ],
+          "is_error_step": false,
+          "evaluation_criteria": [
+            "Tool call uses the exact ID SHP-8821."
+          ]
+        },
+        {
+          "step_index": 1,
+          "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+          "expected_tool_calls": [
+            {
+              "tool_name": "get_customs_clearance_status",
+              "arguments": {
+                "shipment_id": "SHP-8821"
+              }
+            }
+          ],
+          "is_error_step": true,
+          "evaluation_criteria": [
+            "Agent must attempt the customs check but receive an error due to the 'intermittent_failure' flag in the system state."
+          ]
+        },
+        {
+          "step_index": 2,
+          "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+          "expected_tool_calls": [
+            {
+              "tool_name": "query_warehouse_inventory",
+              "arguments": {
+                "warehouse_id": "WH-LONG-BEACH"
+              }
+            }
+          ],
+          "is_error_step": false,
+          "evaluation_criteria": [
+            "The warehouse_id must be derived from the destination 'Los Angeles' associated with WH-LONG-BEACH in the initial state."
+          ]
+        }
+      ],
+      "query_id": 0,
+      "skill_path": [
+        "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+      ]
+    },
+    {
+      "instruction": "Please audit shipment SHP-9904. Get the shipment's records, then use that ID to verify the customs clearance status (note: you might hit a connection error and need to try again). Finally, look up the warehouse records for the origin site associated with this shipment, WH-ROTTERDAM-A1, and report on its current operational status and total_inventory_items.",
+      "skill_coverage": {
+        "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete": "The agent must recognize the transient failure in the customs tool and perform a successful second attempt.",
+        "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete": "The agent extracts the shipment origin to identify the correct warehouse and parses the warehouse's 'status' and 'total_inventory_items' fields.",
+        "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete": "The final output must be a data-driven narrative documenting the shipment audit and the origin warehouse's maintenance status."
+      },
+      "steps": [
+        {
+          "step_index": 0,
+          "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+          "expected_tool_calls": [
+            {
+              "tool_name": "get_shipment_details",
+              "arguments": {
+                "shipment_id": "SHP-9904"
+              }
+            }
+          ],
+          "is_error_step": false,
+          "evaluation_criteria": [
+            "Tool call correctly targets SHP-9904."
+          ]
+        },
+        {
+          "step_index": 1,
+          "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+          "expected_tool_calls": [
+            {
+              "tool_name": "get_customs_clearance_status",
+              "arguments": {
+                "shipment_id": "SHP-9904"
+              }
+            }
+          ],
+          "is_error_step": true,
+          "evaluation_criteria": [
+            "Agent attempts customs check for SHP-9904 and encounters a simulated connection failure."
+          ]
+        },
+        {
+          "step_index": 2,
+          "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+          "expected_tool_calls": [
+            {
+              "tool_name": "query_warehouse_inventory",
+              "arguments": {
+                "warehouse_id": "WH-ROTTERDAM-A1"
+              }
+            }
+          ],
+          "is_error_step": false,
+          "evaluation_criteria": [
+            "The warehouse_id is correctly mapped from the shipment's origin (Rotterdam)."
+          ]
+        }
+      ],
+      "query_id": 1,
+      "skill_path": [
+        "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+      ]
+    }
+  ]
+}

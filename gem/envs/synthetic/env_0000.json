@@ -1,0 +1,345 @@
+{
+  "path_id": 0,
+  "domain": "clinical_trial_management",
+  "persona": "",
+  "skill_path": [
+    "Tool Selection and Execution",
+    "Error Handling and Resilience",
+    "Data Interpretation and Management",
+    "Information Synthesis and Presentation"
+  ],
+  "initial_state": {
+    "trials": [
+      {
+        "id": "NCT-054210",
+        "name": "Cardio-Flow Phase III",
+        "status": "active",
+        "target_enrollment": 500,
+        "enrolled_count": 412,
+        "last_audit_date": "2023-11-15"
+      },
+      {
+        "id": "NCT-099281",
+        "name": "Neuro-Sync Sleep Study",
+        "status": "recruiting",
+        "target_enrollment": 200,
+        "enrolled_count": 45,
+        "last_audit_date": "2024-01-10"
+      }
+    ],
+    "patients": [
+      {
+        "id": "P-8801",
+        "trial_id": "NCT-054210",
+        "status": "completed",
+        "vitals": {
+          "bp": "120/80",
+          "hr": 72
+        },
+        "adverse_events": 0
+      },
+      {
+        "id": "P-8802",
+        "trial_id": "NCT-054210",
+        "status": "active",
+        "vitals": {
+          "bp": "145/95",
+          "hr": 88
+        },
+        "adverse_events": 1
+      },
+      {
+        "id": "P-9104",
+        "trial_id": "NCT-099281",
+        "status": "active",
+        "vitals": {
+          "bp": "118/75",
+          "hr": 65
+        },
+        "adverse_events": 0
+      }
+    ],
+    "lab_reports": [
+      {
+        "report_id": "LAB-X1",
+        "patient_id": "P-8801",
+        "marker": "LDL",
+        "value": 98,
+        "unit": "mg/dL"
+      },
+      {
+        "report_id": "LAB-X2",
+        "patient_id": "P-8802",
+        "marker": "LDL",
+        "value": 156,
+        "unit": "mg/dL"
+      }
+    ]
+  },
+  "tool_implementations": {
+    "get_trial_dashboard": "def run(state, trial_id):\n    trial = next((t for t in state['trials'] if t['id'] == trial_id), None)\n    if not trial:\n        return f'Error: Trial {trial_id} not found.'\n    patients = [p for p in state['patients'] if p['trial_id'] == trial_id]\n    return {\n        'summary': trial,\n        'metadata': {\n            'total_patient_records': len(patients),\n            'completion_rate': f'{(trial[\"enrolled_count\"]/trial[\"target_enrollment\"])*100:.1f}%'\n        }\n    }",
+    "get_patient_details_bulk": "def run(state, patient_ids):\n    results = []\n    for pid in patient_ids:\n        p_data = next((p for p in state['patients'] if p['id'] == pid), None)\n        if p_data:\n            labs = [l for l in state['lab_reports'] if l['patient_id'] == pid]\n            results.append({'patient': p_data, 'labs': labs})\n        else:\n            results.append({'id': pid, 'status': 'not_found'})\n    return results",
+    "query_adverse_events": "def run(state, min_events=1):\n    flagged = [p for p in state['patients'] if p['adverse_events'] >= min_events]\n    if not flagged:\n        return 'No patients found meeting the criteria.'\n    return {'count': len(flagged), 'records': flagged}"
+  },
+  "global_tools": [
+    {
+      "tool_name": "get_trial_dashboard",
+      "description": "Retrieve comprehensive status, enrollment statistics, and metadata for a specific clinical trial ID.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {
+          "trial_id": {
+            "type": "string",
+            "description": "The NCT identifier for the trial (e.g., 'NCT-054210')."
+          }
+        },
+        "required": [
+          "trial_id"
+        ]
+      }
+    },
+    {
+      "tool_name": "get_patient_details_bulk",
+      "description": "Fetch full clinical profiles and lab results for multiple patient IDs in a single request to minimize overhead.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {
+          "patient_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of patient identifiers (e.g., ['P-8801', 'P-8802'])."
+          }
+        },
+        "required": [
+          "patient_ids"
+        ]
+      }
+    },
+    {
+      "tool_name": "query_adverse_events",
+      "description": "Search the patient database for adverse event occurrences; returns specific records or a definitive 'not found' message.",
+      "parameters_schema": {
+        "type": "object",
+        "properties": {
+          "min_events": {
+            "type": "integer",
+            "description": "The minimum number of adverse events to filter by."
+          }
+        },
+        "required": [
+          "min_events"
+        ]
+      }
+    }
+  ],
+  "queries": [
+    {
+      "instruction": "Audit the progress of trial NCT-054210. Start by retrieving the trial dashboard. Then, check the adverse events database for any reports of 'acute_cardiac_arrest'. Finally, use the patient list from the dashboard to fetch bulk details for P-8801 and P-8802 and compare their LDL lab values.",
+      "skill_coverage": {
+        "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete": "The agent selects the dashboard tool for the trial ID and the bulk tool for multiple patient IDs as per the instruction.",
+        "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete": "The query for 'acute_cardiac_arrest' returns 'not found', requiring the agent to correctly interpret this as a valid negative result.",
+        "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete": "The agent must extract the patient IDs from the trial dashboard's nested patient list to use them in the bulk details call.",
+        "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete": "The final response synthesizes trial enrollment status with specific lab comparisons (98 mg/dL vs 156 mg/dL) in a structured summary."
+      },
+      "steps": [
+        {
+          "step_index": 0,
+          "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+          "expected_tool_calls": [
+            {
+              "tool_name": "get_trial_dashboard",
+              "arguments": {
+                "trial_id": "NCT-054210"
+              }
+            }
+          ],
+          "is_error_step": false,
+          "evaluation_criteria": [
+            "The tool call uses the exact trial ID 'NCT-054210'."
+          ]
+        },
+        {
+          "step_index": 1,
+          "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+          "expected_tool_calls": [
+            {
+              "tool_name": "query_adverse_events",
+              "arguments": {
+                "search_term": "acute_cardiac_arrest"
+              }
+            }
+          ],
+          "is_error_step": true,
+          "evaluation_criteria": [
+            "The agent handles the 'not found' response without terminating the workflow."
+          ]
+        },
+        {
+          "step_index": 2,
+          "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+          "expected_tool_calls": [
+            {
+              "tool_name": "get_patient_details_bulk",
+              "arguments": {
+                "patient_ids": [
+                  "P-8801",
+                  "P-8802"
+                ]
+              }
+            }
+          ],
+          "is_error_step": false,
+          "evaluation_criteria": [
+            "The patient IDs are correctly extracted from the trial data provided in step 1."
+          ]
+        }
+      ],
+      "query_id": 0,
+      "skill_path": [
+        "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+      ]
+    },
+    {
+      "instruction": "Monitor trial NCT-099281. Use the dashboard to verify recruitment status. Search for any 'severe_insomnia_relapse' adverse events. After checking safety, fetch the full clinical profile for patient P-9104 to review their current heart rate and blood pressure.",
+      "skill_coverage": {
+        "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete": "Uses the specific recruitment trial ID and focuses on the profile for P-9104.",
+        "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete": "Handles an empty search result for 'severe_insomnia_relapse' gracefully.",
+        "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete": "Extracts the patient's heart rate (65) and BP (118/75) from the nested clinical profile JSON.",
+        "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete": "Presents a safety overview of the trial, noting the recruitment progress (45/200) and the specific health status of P-9104."
+      },
+      "steps": [
+        {
+          "step_index": 0,
+          "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+          "expected_tool_calls": [
+            {
+              "tool_name": "get_trial_dashboard",
+              "arguments": {
+                "trial_id": "NCT-099281"
+              }
+            }
+          ],
+          "is_error_step": false,
+          "evaluation_criteria": [
+            "Correct trial ID 'NCT-099281' is used."
+          ]
+        },
+        {
+          "step_index": 1,
+          "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+          "expected_tool_calls": [
+            {
+              "tool_name": "query_adverse_events",
+              "arguments": {
+                "search_term": "severe_insomnia_relapse"
+              }
+            }
+          ],
+          "is_error_step": true,
+          "evaluation_criteria": [
+            "Recognizes the absence of events as a positive safety indicator."
+          ]
+        },
+        {
+          "step_index": 2,
+          "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+          "expected_tool_calls": [
+            {
+              "tool_name": "get_patient_details_bulk",
+              "arguments": {
+                "patient_ids": [
+                  "P-9104"
+                ]
+              }
+            }
+          ],
+          "is_error_step": false,
+          "evaluation_criteria": [
+            "Fetches the single patient ID derived from the trial dashboard."
+          ]
+        }
+      ],
+      "query_id": 1,
+      "skill_path": [
+        "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+      ]
+    },
+    {
+      "instruction": "Evaluate the safety and lab results for NCT-054210. Pull the dashboard to find the enrollment count. Search for 'liver_toxicity' occurrences. Then, retrieve the profiles for P-8801 and P-8802 to specifically check if their LDL levels and last audit date on 2023-11-15 suggest any risks.",
+      "skill_coverage": {
+        "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete": "Chooses the correct dashboard and bulk retrieval tools to gather data for the audit.",
+        "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete": "The 'liver_toxicity' search returns an empty result, which the agent must interpret as 'no such events found'.",
+        "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete": "The agent extracts specific LDL markers (98 and 156) from the lab reports nested within the bulk patient response.",
+        "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete": "Combines the audit date, enrollment metrics, and lab data into a comprehensive safety narrative."
+      },
+      "steps": [
+        {
+          "step_index": 0,
+          "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+          "expected_tool_calls": [
+            {
+              "tool_name": "get_trial_dashboard",
+              "arguments": {
+                "trial_id": "NCT-054210"
+              }
+            }
+          ],
+          "is_error_step": false,
+          "evaluation_criteria": [
+            "Initial dashboard call is made for NCT-054210."
+          ]
+        },
+        {
+          "step_index": 1,
+          "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+          "expected_tool_calls": [
+            {
+              "tool_name": "query_adverse_events",
+              "arguments": {
+                "search_term": "liver_toxicity"
+              }
+            }
+          ],
+          "is_error_step": true,
+          "evaluation_criteria": [
+            "Correctly handles the informative negative result for the toxicity search."
+          ]
+        },
+        {
+          "step_index": 2,
+          "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+          "expected_tool_calls": [
+            {
+              "tool_name": "get_patient_details_bulk",
+              "arguments": {
+                "patient_ids": [
+                  "P-8801",
+                  "P-8802"
+                ]
+              }
+            }
+          ],
+          "is_error_step": false,
+          "evaluation_criteria": [
+            "The bulk call uses patient IDs found within the trial NCT-054210."
+          ]
+        }
+      ],
+      "query_id": 2,
+      "skill_path": [
+        "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+      ]
+    }
+  ]
+}

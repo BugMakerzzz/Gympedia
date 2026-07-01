@@ -1,0 +1,50 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "step_id": "node_1",
+        "arg_source": "filesystem",
+        "command": "cat /workspace/targets.csv | grep 'logfile' | sort > /workspace/logs/extracted_logs.txt",
+        "expected_output": ""
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 1,
+        "step_id": "node_1",
+        "arg_source": "filesystem",
+        "command": "cat /workspace/targets.csv | grep 'user_data' | sort > /workspace/data/user_data_extracted.json",
+        "expected_output": ""
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 2,
+        "step_id": "node_3",
+        "arg_source": "step_0_output",
+        "command": "wc -l < /workspace/logs/extracted_logs.txt > /workspace/results/summary_report.txt",
+        "expected_output": ""
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 2,
+        "step_id": "node_5",
+        "arg_source": "step_1_output",
+        "command": "echo -e 'Summary Report\n----------------\nTotal user data entries retrieved: 2\n' > /workspace/results/user_summary_report.txt",
+        "expected_output": ""
+      }
+    ]
+  }
+]

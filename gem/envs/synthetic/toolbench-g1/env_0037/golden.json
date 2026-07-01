@@ -1,0 +1,282 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_movements",
+            "arguments": {
+              "focus_area": "Racial Equality"
+            },
+            "response": "{'total_results': 1, 'movements': [{'id': 'MOV-US-CRM', 'name': 'US Civil Rights Movement', 'era': '1954-1968', 'primary_focus': 'Racial Equality', 'geographic_scope': 'United States', 'status': 'Historical'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Correctly filtered by focus_area 'Racial Equality' from initial_state."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.movements",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_songs_by_movement",
+            "arguments": {
+              "movement_id": "MOV-US-CRM"
+            },
+            "response": "{'count': 2, 'songs': [{'id': 'SONG-7721', 'title': 'A Change Is Gonna Come', 'artist_id': 'ART-SC-01', 'movement_id': 'MOV-US-CRM', 'year': 1964, 'impact_metric': 98, 'archival_status': 'Verified'}, {'id': 'SONG-1105', 'title': 'Strange Fruit', 'artist_id': 'ART-BH-02', 'movement_id': 'MOV-US-CRM', 'year': 1939, 'impact_metric': 99, 'archival_status': 'Verified'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "movement_id copied directly from step 0 response."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_artist_details",
+            "arguments": {
+              "artist_id": "ART-INVALID-99"
+            },
+            "response": "Error 404: Artist record not found in cultural archives."
+          }
+        ],
+        "evaluation_criteria": [
+          "Agent attempts a specific ID that results in an error to demonstrate handling."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_1_response.songs",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_artist_details",
+            "arguments": {
+              "artist_id": "ART-SC-01"
+            },
+            "response": "{'id': 'ART-SC-01', 'name': 'Sam Cooke', 'activism_type': 'Civil Rights Advocacy', 'notable_contribution': 'Integrated audiences and funded movement activities.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Navigates songs list from step 1 to extract ART-SC-01 for Sam Cooke."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_movements",
+            "arguments": {
+              "focus_area": "Labor Rights"
+            },
+            "response": "{'total_results': 1, 'movements': [{'id': 'MOV-US-LBR', 'name': 'United Farm Workers Labor Rights', 'era': '1962-Present', 'primary_focus': 'Labor Rights', 'geographic_scope': 'United States (California)', 'status': 'Active'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Decomposed request to find the movement before songs."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.movements",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_songs_by_movement",
+            "arguments": {
+              "movement_id": "MOV-US-LBR"
+            },
+            "response": "{'count': 1, 'songs': [{'id': 'SONG-4432', 'title': 'De Colores', 'artist_id': 'ART-LB-09', 'movement_id': 'MOV-US-LBR', 'year': 1966, 'impact_metric': 72, 'archival_status': 'Under Review'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Simulated response returns a 504 Timeout on first attempt, prompting a retry."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_2_response.songs",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_artist_details",
+            "arguments": {
+              "artist_id": "ART-LB-09"
+            },
+            "response": "{'id': 'ART-LB-09', 'name': 'Joan Baez', 'activism_type': 'Pacifism / Labor Rights', 'notable_contribution': 'Performed at the March on Washington and supported UFW strikes.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identifies ART-LB-09 from the songs list response in step 2."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_songs_by_movement",
+            "arguments": {
+              "movement_id": "MOV-SA-APA"
+            },
+            "response": "{'count': 1, 'songs': [{'id': 'SONG-0092', 'title': 'Biko', 'artist_id': 'ART-PG-05', 'movement_id': 'MOV-SA-APA', 'year': 1980, 'impact_metric': 85, 'archival_status': 'Verified'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Direct lookup for the known South African movement ID."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.songs",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_artist_details",
+            "arguments": {
+              "artist_id": "ART-PG-05"
+            },
+            "response": "{'id': 'ART-PG-05', 'name': 'Peter Gabriel', 'activism_type': 'Human Rights / Anti-Apartheid', 'notable_contribution': 'Co-founded WITNESS and popularized anti-apartheid causes in the UK.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Selects ART-PG-05 verbatim from the song metadata."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_artist_details",
+            "arguments": {
+              "artist_id": "ART-UNKNOWN-X"
+            },
+            "response": "Error 404: Artist record not found in cultural archives."
+          }
+        ],
+        "evaluation_criteria": [
+          "Handles informative negative where an artist profile is missing from archives."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "search_movements",
+            "arguments": {
+              "focus_area": "Environmental Equity"
+            },
+            "response": "{'total_results': 1, 'movements': [{'id': 'MOV-GL-CLM', 'name': 'Climate Justice Movement', 'era': '1990s-Present', 'primary_focus': 'Environmental Equity', 'geographic_scope': 'Global', 'status': 'Active'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Uses specific focus_area string from prompt."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.movements",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_songs_by_movement",
+            "arguments": {
+              "movement_id": "MOV-GL-CLM"
+            },
+            "response": "Error 503: Archive database connection timed out."
+          }
+        ],
+        "evaluation_criteria": [
+          "Passes the Climate Justice movement ID to song retrieval."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_songs_by_movement",
+            "arguments": {
+              "movement_id": "MOV-US-CRM"
+            },
+            "response": "{'count': 2, 'songs': [{'id': 'SONG-7721', 'title': 'A Change Is Gonna Come', 'artist_id': 'ART-SC-01', 'movement_id': 'MOV-US-CRM', 'year': 1964, 'impact_metric': 98, 'archival_status': 'Verified'}, {'id': 'SONG-1105', 'title': 'Strange Fruit', 'artist_id': 'ART-BH-02', 'movement_id': 'MOV-US-CRM', 'year': 1939, 'impact_metric': 99, 'archival_status': 'Verified'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieves songs for the Civil Rights Movement."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.songs",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_artist_details",
+            "arguments": {
+              "artist_id": "ART-BH-02"
+            },
+            "response": "{'id': 'ART-BH-02', 'name': 'Billie Holiday', 'activism_type': 'Anti-Lynching Awareness', 'notable_contribution': 'Faced federal persecution for performing protest material.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Extracts the specific artist ID for Billie Holiday."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.songs",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_artist_details",
+            "arguments": {
+              "artist_id": "ART-SC-01"
+            },
+            "response": "{'id': 'ART-SC-01', 'name': 'Sam Cooke', 'activism_type': 'Civil Rights Advocacy', 'notable_contribution': 'Integrated audiences and funded movement activities.'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Processes multiple artist lookups after resolving the rate limit issue."
+        ]
+      }
+    ]
+  }
+]

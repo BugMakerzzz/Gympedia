@@ -1,0 +1,8 @@
+requests==2.25.1
+sentence_transformers>=2.7.0,<3.0.0
+huggingface_hub>=0.34.0,<1.0.0
+tqdm==4.64.1
+nltk==3.6.5
+googletrans==4.0.2
+selenium
+bs4

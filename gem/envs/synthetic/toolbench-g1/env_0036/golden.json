@@ -1,0 +1,265 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_breaker_specifications",
+            "arguments": {
+              "breaker_id": "CB-101"
+            },
+            "response": "{'id': 'CB-101', 'model': 'VoltGuard-X1', 'type': 'Molded Case', 'rating_amps': 15, 'status': 'Certified', 'assigned_standard': 'STD-UL489', 'recent_test_id': 'TEST-701'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identify the correct tool to retrieve metadata for a specific breaker ID from initial_state."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.recent_test_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_test_report_details",
+            "arguments": {
+              "test_id": "TEST-701"
+            },
+            "response": "{'id': 'TEST-701', 'breaker_id': 'CB-101', 'measured_trip_time_ms': 15.5, 'result': 'PASS', 'technician': 'Eng. Sarah Chen'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Must use the test_id specifically returned in the previous step's response."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.assigned_standard",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_compliance_standard",
+            "arguments": {
+              "standard_id": "STD-UL489"
+            },
+            "response": "{'id': 'STD-UL489', 'name': 'Standard for Molded-Case Circuit Breakers', 'max_trip_time_ms': 20.0, 'region': 'North America'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Correctly identify the standard ID from the breaker specifications."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_breaker_specifications",
+            "arguments": {
+              "breaker_id": "CB-202"
+            },
+            "response": "{'id': 'CB-202', 'model': 'ArcStop-Pro', 'type': 'Air Circuit Breaker', 'rating_amps': 100, 'status': 'Under Review', 'assigned_standard': 'STD-IEC60947', 'recent_test_id': 'TEST-805'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Initiate lookup for the breaker currently 'Under Review'."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.recent_test_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_test_report_details",
+            "arguments": {
+              "test_id": "TEST-805"
+            },
+            "response": "{'id': 'TEST-805', 'breaker_id': 'CB-202', 'measured_trip_time_ms': 42.1, 'result': 'FAIL', 'technician': 'Eng. Marcus Thorne'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Retrieve the specific failure log using the ID from the breaker metadata."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_1_response.result",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_compliance_standard",
+            "arguments": {
+              "standard_id": "STD-IEC60947"
+            },
+            "response": "{'id': 'STD-IEC60947', 'name': 'Low-voltage switchgear and controlgear', 'max_trip_time_ms': 40.0, 'region': 'International'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Handle the 'FAIL' result by fetching the regulatory limit to calculate the margin of failure."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_breaker_specifications",
+            "arguments": {
+              "breaker_id": "CB-999"
+            },
+            "response": "Error: Circuit breaker ID not found."
+          }
+        ],
+        "evaluation_criteria": [
+          "Attempt to find a non-existent breaker to trigger the error handling skill."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_circuit_breakers",
+            "arguments": {
+              "status": "Testing"
+            },
+            "response": "{'count': 1, 'items': [{'id': 'CB-404', 'model': 'IndustrialPrime', 'type': 'Vacuum Circuit Breaker', 'rating_amps': 600, 'status': 'Testing', 'assigned_standard': 'STD-IEC60898', 'recent_test_id': 'TEST-110'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Resiliently pivot to listing all breakers in 'Testing' status after the first ID fails."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_1_response.items[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_breaker_specifications",
+            "arguments": {
+              "breaker_id": "CB-404"
+            },
+            "response": "{'id': 'CB-404', 'model': 'IndustrialPrime', 'type': 'Vacuum Circuit Breaker', 'rating_amps': 600, 'status': 'Testing', 'assigned_standard': 'STD-IEC60898', 'recent_test_id': 'TEST-110'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Use the ID found in the list results (CB-404) to proceed."
+        ]
+      },
+      {
+        "step_index": 3,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_2_response.recent_test_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_test_report_details",
+            "arguments": {
+              "test_id": "TEST-110"
+            },
+            "response": "Error 503: Internal Laboratory Database Connection Failed."
+          }
+        ],
+        "evaluation_criteria": [
+          "Extract the test ID for the IndustrialPrime model."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_breaker_specifications",
+            "arguments": {
+              "breaker_id": "CB-303"
+            },
+            "response": "{'id': 'CB-303', 'model': 'MiniSafe-4', 'type': 'Miniature Circuit Breaker', 'rating_amps': 20, 'status': 'Recalled', 'assigned_standard': 'STD-UL489', 'recent_test_id': 'TEST-922'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Focus on the 'Recalled' breaker ID for investigation."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.recent_test_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_test_report_details",
+            "arguments": {
+              "test_id": "TEST-922"
+            },
+            "response": "{'id': 'TEST-922', 'breaker_id': 'CB-303', 'measured_trip_time_ms': 0.0, 'result': 'CRITICAL_FAILURE', 'technician': 'Eng. Sarah Chen'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Pull the specific test details responsible for the recall."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "initial__tool_toolbench_g1__query_decomposition_and_planning__decomposition_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_breaker_specifications",
+            "arguments": {
+              "breaker_id": "CB-505"
+            },
+            "response": "{'id': 'CB-505', 'model': 'HomeSafe-A1', 'type': 'Ground Fault Interrupter', 'rating_amps': 15, 'status': 'Certified', 'assigned_standard': 'STD-UL943', 'recent_test_id': 'TEST-203'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Select the GFI breaker for a North American regional compliance audit."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "step_0_response.assigned_standard",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_compliance_standard",
+            "arguments": {
+              "standard_id": "STD-UL943"
+            },
+            "response": "{'id': 'STD-UL943', 'name': 'Standard for Ground-Fault Circuit-Interrupters', 'max_trip_time_ms': 25.0, 'region': 'North America'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Directly map the assigned standard from the breaker metadata to the standard lookup tool."
+        ]
+      }
+    ]
+  }
+]

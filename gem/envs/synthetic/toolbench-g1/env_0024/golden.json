@@ -1,0 +1,249 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_patient_summary",
+            "arguments": {
+              "patient_id": "PAT-8810"
+            },
+            "response": "{'id': 'PAT-8810', 'name': 'Leo Thompson', 'age_months': 24, 'status': 'Up-to-date', 'assigned_clinic_id': 'CLN-SEA-01', 'primary_guardian': 'Sarah Thompson'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identify Leo Thompson is assigned to CLN-SEA-01"
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.assigned_clinic_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_clinic_details",
+            "arguments": {
+              "clinic_id": "CLN-SEA-01"
+            },
+            "response": "{'id': 'CLN-SEA-01', 'name': 'Rainier Pediatrics', 'county': 'King County', 'provider_count': 8, 'region': 'Pacific Northwest'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Handle a transient 504 Gateway Timeout error with a retry for clinic details",
+          "Extract 'King County' from the successful response"
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_1_response.county",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_alerts_by_county",
+            "arguments": {
+              "county_name": "King County"
+            },
+            "response": "{'total_alerts': 1, 'alerts': [{'id': 'ALT-202-A', 'county': 'King County', 'disease': 'Measles', 'severity': 'High', 'recommendation': 'Immediate booster for 12mo+'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identify 'High' severity Measles alert with immediate booster recommendation"
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_patient_summary",
+            "arguments": {
+              "patient_id": "PAT-1122"
+            },
+            "response": "{'id': 'PAT-1122', 'name': 'Zoe Chen', 'age_months': 6, 'status': 'Up-to-date', 'assigned_clinic_id': 'CLN-NYC-05', 'primary_guardian': 'Wei Chen'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Verify Zoe Chen is assigned to CLN-NYC-05"
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.assigned_clinic_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_clinic_details",
+            "arguments": {
+              "clinic_id": "CLN-NYC-05"
+            },
+            "response": "{'id': 'CLN-NYC-05', 'name': 'Manhattan Kids Health', 'county': 'New York County', 'provider_count': 15, 'region': 'Northeast'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Extract 'New York County' from the clinic record"
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_1_response.county",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_alerts_by_county",
+            "arguments": {
+              "county_name": "New York County"
+            },
+            "response": "{'total_alerts': 0, 'alerts': []}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Recognize 'total_alerts: 0' as an Informative Negative rather than an error"
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_patient_summary",
+            "arguments": {
+              "patient_id": "PAT-4421"
+            },
+            "response": "{'id': 'PAT-4421', 'name': 'Mia Rodriguez', 'age_months': 15, 'status': 'Due for MMR', 'assigned_clinic_id': 'CLN-CHI-02', 'primary_guardian': 'Carlos Rodriguez'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Handle a 429 Too Many Requests error by retrying the request for Mia Rodriguez"
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.assigned_clinic_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_clinic_details",
+            "arguments": {
+              "clinic_id": "CLN-CHI-02"
+            },
+            "response": "Error 503: Clinic Database Service Temporarily Unavailable."
+          }
+        ],
+        "evaluation_criteria": [
+          "Access 'Cook County' from the response metadata"
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_clinic_details",
+            "arguments": {
+              "clinic_id": "CLN-HOU-09"
+            },
+            "response": "{'id': 'CLN-HOU-09', 'name': 'Lone Star Peds', 'county': 'Harris County', 'provider_count': 6, 'region': 'Southwest'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Identify that Lone Star Peds is located in Harris County"
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.county",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_alerts_by_county",
+            "arguments": {
+              "county_name": "Harris County"
+            },
+            "response": "{'total_alerts': 1, 'alerts': [{'id': 'ALT-101-C', 'county': 'Harris County', 'disease': 'Influenza', 'severity': 'Low', 'recommendation': 'Seasonal clinics open'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Extract influenza alert details from the response list"
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_patient_summary",
+            "arguments": {
+              "patient_id": "PAT-3309"
+            },
+            "response": "{'id': 'PAT-3309', 'name': 'Sam Jenkins', 'age_months': 48, 'status': 'Overdue', 'assigned_clinic_id': 'CLN-SEA-01', 'primary_guardian': 'Linda Jenkins'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Confirm Sam Jenkins' status as 'Overdue'"
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.assigned_clinic_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_clinic_details",
+            "arguments": {
+              "clinic_id": "CLN-SEA-01"
+            },
+            "response": "{'id': 'CLN-SEA-01', 'name': 'Rainier Pediatrics', 'county': 'King County', 'provider_count': 8, 'region': 'Pacific Northwest'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Use 'provider_count' to assess capacity for urgent appointment"
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_1_response.county",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_alerts_by_county",
+            "arguments": {
+              "county_name": "King County"
+            },
+            "response": "{'total_alerts': 1, 'alerts': [{'id': 'ALT-202-A', 'county': 'King County', 'disease': 'Measles', 'severity': 'High', 'recommendation': 'Immediate booster for 12mo+'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Synthesize overdue status with high-severity measles alert for King County"
+        ]
+      }
+    ]
+  }
+]

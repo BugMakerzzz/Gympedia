@@ -1,0 +1,37 @@
+[
+  {
+    "query_id": 0,
+    "instruction": "I'm researching human evolution. Could you look up the species 'Human' and provide details about their evolutionary ancestry as well as information on the FOXP2 gene?",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 1,
+    "instruction": "I'd like to know more about the evolutionary history of Finches. Can you find their species information and then give me the details on their ancestral clade?",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 2,
+    "instruction": "Can you find information about the Axolotl and provide the functional details for its associated regeneration gene?",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 3,
+    "instruction": "Please look up Chimpanzees and provide information about the FOXP2 gene associated with them.",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  },
+  {
+    "query_id": 4,
+    "instruction": "Could you provide a comprehensive overview of Gorillas, specifically looking for information on their ancestry and the MYH16 gene?",
+    "skill_path": [
+      "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete"
+    ]
+  }
+]

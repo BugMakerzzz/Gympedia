@@ -1,0 +1,17 @@
+diff --git a/config.yaml b/config.yaml
+index 1db5fc8..230d1ff 100644
+--- a/config.yaml
++++ b/config.yaml
+@@ -74,9 +74,9 @@ agents:
+ llm_profiles:
+   openai:
+     provider: "openai"
+-    base_url: ""
+-    model: "oss-120b"
+-    backtest_report_model: "oss-120b"
++    base_url: "https://api.openai.com/v1/"
++    model: "gpt-4o"
++    backtest_report_model: "gpt-4o"
+     auth_required: true
+     timeout_sec: 360  # Increased timeout for deepseek (was 60)
+     retry:

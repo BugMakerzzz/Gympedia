@@ -1,0 +1,265 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_passages_by_grade",
+            "arguments": {
+              "grade_level": "1"
+            },
+            "response": "{'total_results': 0, 'passages': []}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Recognize that an empty list for grade level '1' is an informative negative, not a tool failure."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_passages_by_grade",
+            "arguments": {
+              "grade_level": "2"
+            },
+            "response": "{'total_results': 2, 'passages': [{'id': 'TXT-201', 'title': 'The Brave Little Ant', 'grade_level': '2', 'word_count': 250, 'lexile_score': '450L', 'theme': 'Perseverance'}, {'id': 'TXT-203', 'title': 'A Day in the Life of a Firefighter', 'grade_level': '2', 'word_count': 310, 'lexile_score': '480L', 'theme': 'Community Helpers'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Use the 'total_results' metadata field to immediately identify the count of passages found for grade 2."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.passages[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_assessment_details",
+            "arguments": {
+              "passage_id": "TXT-201"
+            },
+            "response": "{'id': 'ASM-901', 'passage_id': 'TXT-201', 'question_count': 5, 'standard_code': 'CCSS.ELA-LITERACY.RL.2.1', 'difficulty': 'Easy'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Synthesize the passage title from step 1 and assessment metadata from step 2 into a structured Markdown profile for TXT-201."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_assessment_details",
+            "arguments": {
+              "passage_id": "TXT-202"
+            },
+            "response": "{'id': 'ASM-902', 'passage_id': 'TXT-202', 'question_count': 8, 'standard_code': 'CCSS.ELA-LITERACY.RI.3.1', 'difficulty': 'Medium'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Simulate a transient 504 error response and perform exactly one retry for the same passage_id."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.standard_code",
+        "expected_tool_calls": [
+          {
+            "tool_name": "fetch_standard_definition",
+            "arguments": {
+              "standard_code": "CCSS.ELA-LITERACY.RI.3.1"
+            },
+            "response": "{'code': 'CCSS.ELA-LITERACY.RI.3.1', 'description': 'Ask and answer questions to demonstrate understanding of a text, referring explicitly to the text as the basis for the answers.', 'domain': 'Reading Informational Text'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Parse the standard_code from the assessment response and retrieve its definition."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "fetch_standard_definition",
+            "arguments": {
+              "standard_code": "CCSS.ELA-LITERACY.RL.4.3"
+            },
+            "response": "Informative: No definition found for the provided standard code."
+          }
+        ],
+        "evaluation_criteria": [
+          "Differentiate that standard RL.4.3 is missing from the database definitions (informative negative) and report it clearly."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_passages_by_grade",
+            "arguments": {
+              "grade_level": "4"
+            },
+            "response": "{'total_results': 1, 'passages': [{'id': 'TXT-205', 'title': 'The Midnight Ride', 'grade_level': '4', 'word_count': 600, 'lexile_score': '750L', 'theme': 'History'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Extract the Lexile score and ID for the grade 4 passage from the response list."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.passages[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_assessment_details",
+            "arguments": {
+              "passage_id": "TXT-205"
+            },
+            "response": "{'id': 'ASM-905', 'passage_id': 'TXT-205', 'question_count': 10, 'standard_code': 'CCSS.ELA-LITERACY.RL.4.3', 'difficulty': 'Medium'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Generate a data-driven report for 'The Midnight Ride' noting that while assessment details exist, the standard definition is unavailable."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_passages_by_grade",
+            "arguments": {
+              "grade_level": "5"
+            },
+            "response": "{'total_results': 1, 'passages': [{'id': 'TXT-204', 'title': 'Understanding Photosynthesis', 'grade_level': '5', 'word_count': 850, 'lexile_score': '920L', 'theme': 'Science'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Handle a simulated 429 Too Many Requests error by waiting and retrying the request for grade 5 passages."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.passages[0].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_assessment_details",
+            "arguments": {
+              "passage_id": "TXT-204"
+            },
+            "response": "{'id': 'ASM-904', 'passage_id': 'TXT-204', 'question_count': 12, 'standard_code': 'CCSS.ELA-LITERACY.RI.5.2', 'difficulty': 'Hard'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Interpret the nested assessment object to identify the question count and difficulty for the photosynthesis text."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.standard_code",
+        "expected_tool_calls": [
+          {
+            "tool_name": "fetch_standard_definition",
+            "arguments": {
+              "standard_code": "CCSS.ELA-LITERACY.RI.5.2"
+            },
+            "response": "Error 503: Standard repository service is temporarily overloaded. Please retry."
+          }
+        ],
+        "evaluation_criteria": [
+          "Present a consolidated Markdown table containing the passage ID, question count, and the full text of standard RI.5.2."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_passages_by_grade",
+            "arguments": {
+              "grade_level": "6"
+            },
+            "response": "{'total_results': 0, 'passages': []}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Correctly identify that no passages exist for grade 6 based on environment-priority reasoning."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_passages_by_grade",
+            "arguments": {
+              "grade_level": "2"
+            },
+            "response": "{'total_results': 2, 'passages': [{'id': 'TXT-201', 'title': 'The Brave Little Ant', 'grade_level': '2', 'word_count': 250, 'lexile_score': '450L', 'theme': 'Perseverance'}, {'id': 'TXT-203', 'title': 'A Day in the Life of a Firefighter', 'grade_level': '2', 'word_count': 310, 'lexile_score': '480L', 'theme': 'Community Helpers'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Provide a summary statistic using the 'total_results' metadata field rather than enumerating every passage title initially."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "data_interpretation_complete__tool_toolbench_g1__information_synthesis_and_presentation__task_complete",
+        "arg_source": "step_1_response.passages[1].id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_assessment_details",
+            "arguments": {
+              "passage_id": "TXT-203"
+            },
+            "response": "{'id': 'ASM-903', 'passage_id': 'TXT-203', 'question_count': 5, 'standard_code': 'CCSS.ELA-LITERACY.RI.2.4', 'difficulty': 'Easy'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "Synthesize a report for 'A Day in the Life of a Firefighter' including its ID (TXT-203) as concrete evidence."
+        ]
+      }
+    ]
+  }
+]

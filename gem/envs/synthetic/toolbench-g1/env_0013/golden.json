@@ -1,0 +1,259 @@
+[
+  {
+    "query_id": 0,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_by_id",
+            "arguments": {
+              "class_id": "QR-C17"
+            },
+            "response": "{'class_id': 'QR-C17', 'name': 'C17 Class', 'propulsion': 'Steam', 'manufacturer': 'Evans, Anderson and Phelan', 'first_year': 1920, 'spec_id': 'TECH-C17-ST', 'status': 'Preserved'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent uses the specific class_id from the initial state to fetch locomotive details."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_engineering_details",
+            "arguments": {
+              "spec_id": "TECH-C17-WRONG"
+            },
+            "response": "Error 404: Specification ID not found in historical archives."
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent attempts a call with an incorrect spec_id to demonstrate handling of invalid parameters or potential errors."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.spec_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_engineering_details",
+            "arguments": {
+              "spec_id": "TECH-C17-ST"
+            },
+            "response": "{'spec_id': 'TECH-C17-ST', 'gauge': '1067mm', 'tractive_effort_lbf': 17312, 'boiler_pressure_psi': 160, 'wheel_arrangement': '4-8-0'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent recovers from the error by using the correct spec_id found in the response from step 0."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 1,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "list_locomotive_fleet",
+            "arguments": {},
+            "response": "{'total_classes': 5, 'classes': [{'class_id': 'QR-C17', 'name': 'C17 Class', 'propulsion': 'Steam', 'manufacturer': 'Evans, Anderson and Phelan', 'first_year': 1920, 'spec_id': 'TECH-C17-ST', 'status': 'Preserved'}, {'class_id': 'QR-PB15', 'name': 'PB15 Class', 'propulsion': 'Steam', 'manufacturer': 'Walkers Limited', 'first_year': 1899, 'spec_id': 'TECH-PB15-ST', 'status': 'Static Display'}, {'class_id': 'QR-DEL2100', 'name': '2100 Class', 'propulsion': 'Diesel-Electric', 'manufacturer': 'Clyde Engineering', 'first_year': 1970, 'spec_id': 'TECH-2100-DE', 'status': 'Operational'}, {'class_id': 'QR-B13', 'name': 'B13 Class', 'propulsion': 'Steam', 'manufacturer': 'Dübs and Co', 'first_year': 1883, 'spec_id': 'TECH-B13-ST', 'status': 'Scrapped'}, {'class_id': 'QR-DEL1200', 'name': '1200 Class', 'propulsion': 'Diesel-Electric', 'manufacturer': 'English Electric', 'first_year': 1953, 'spec_id': 'TECH-1200-DE', 'status': 'Preserved'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent uses the aggregate tool to get an overview of all classes."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_by_id",
+            "arguments": {
+              "class_id": "QR-9999"
+            },
+            "response": "Information: No record found for ID QR-9999."
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent demonstrates handling a 'not found' response for a non-existent class."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_0_response.classes[2].spec_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_engineering_details",
+            "arguments": {
+              "spec_id": "TECH-2100-DE"
+            },
+            "response": "Error 504: Gateway Timeout - Specification database busy."
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent correctly parses the list from step 0 to find the spec_id for the 2100 Class."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_by_id",
+            "arguments": {
+              "class_id": "QR-B13"
+            },
+            "response": "{'class_id': 'QR-B13', 'name': 'B13 Class', 'propulsion': 'Steam', 'manufacturer': 'Dübs and Co', 'first_year': 1883, 'spec_id': 'TECH-B13-ST', 'status': 'Scrapped'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent targets the historical B13 Class class specifically."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.spec_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_engineering_details",
+            "arguments": {
+              "spec_id": "TECH-B13-ST"
+            },
+            "response": "Error 404: Specification ID not found in historical archives."
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent attempts to find technical details, even though this class is marked as 'Scrapped' in initial knowledge."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "query_railway_lines",
+            "arguments": {},
+            "response": "{'count': 3, 'lines': [{'line_id': 'LINE-MAIN', 'name': 'Main Line', 'origin': 'Ipswich', 'destination': 'Toowoomba', 'opened_year': 1867, 'notable_feature': 'Little Liverpool Range Tunnels'}, {'line_id': 'LINE-NCL', 'name': 'North Coast Line', 'origin': 'Brisbane', 'destination': 'Cairns', 'opened_year': 1924, 'notable_feature': 'Longest coastal route in QLD'}, {'line_id': 'LINE-WESTERN', 'name': 'Western Line', 'origin': 'Toowoomba', 'destination': 'Cunnamulla', 'opened_year': 1868, 'notable_feature': 'Gateway to the outback'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent shifts focus to mapping historical context when specific technical data is absent."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "query_railway_lines",
+            "arguments": {},
+            "response": "{'count': 3, 'lines': [{'line_id': 'LINE-MAIN', 'name': 'Main Line', 'origin': 'Ipswich', 'destination': 'Toowoomba', 'opened_year': 1867, 'notable_feature': 'Little Liverpool Range Tunnels'}, {'line_id': 'LINE-NCL', 'name': 'North Coast Line', 'origin': 'Brisbane', 'destination': 'Cairns', 'opened_year': 1924, 'notable_feature': 'Longest coastal route in QLD'}, {'line_id': 'LINE-WESTERN', 'name': 'Western Line', 'origin': 'Toowoomba', 'destination': 'Cunnamulla', 'opened_year': 1868, 'notable_feature': 'Gateway to the outback'}]}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent retrieves all lines to find the North Coast Line's origin and destination."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_by_id",
+            "arguments": {
+              "class_id": "QR-PB15"
+            },
+            "response": "{'class_id': 'QR-PB15', 'name': 'PB15 Class', 'propulsion': 'Steam', 'manufacturer': 'Walkers Limited', 'first_year': 1899, 'spec_id': 'TECH-PB15-ST', 'status': 'Static Display'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent fetches details for the PB15 class."
+        ]
+      },
+      {
+        "step_index": 2,
+        "skill_id": "error_handling_complete__tool_toolbench_g1__data_interpretation_and_management__data_interpretation_complete",
+        "arg_source": "step_1_response.spec_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_engineering_details",
+            "arguments": {
+              "spec_id": "TECH-PB15-ST"
+            },
+            "response": "{'spec_id': 'TECH-PB15-ST', 'gauge': '1067mm', 'tractive_effort_lbf': 12297, 'boiler_pressure_psi': 160, 'wheel_arrangement': '4-6-0'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent pulls specific mechanical specs for the PB15 using the ID from step 1."
+        ]
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "steps": [
+      {
+        "step_index": 0,
+        "skill_id": "decomposition_complete__tool_toolbench_g1__tool_selection_and_execution__tool_selection_complete",
+        "arg_source": "initial_state",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_locomotive_by_id",
+            "arguments": {
+              "class_id": "QR-DEL1200"
+            },
+            "response": "{'class_id': 'QR-DEL1200', 'name': '1200 Class', 'propulsion': 'Diesel-Electric', 'manufacturer': 'English Electric', 'first_year': 1953, 'spec_id': 'TECH-1200-DE', 'status': 'Preserved'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent targets the 1200 Class diesel locomotive."
+        ]
+      },
+      {
+        "step_index": 1,
+        "skill_id": "tool_selection_complete__tool_toolbench_g1__error_handling_and_resilience__error_handling_complete",
+        "arg_source": "step_0_response.spec_id",
+        "expected_tool_calls": [
+          {
+            "tool_name": "get_engineering_details",
+            "arguments": {
+              "spec_id": "TECH-1200-DE"
+            },
+            "response": "{'spec_id': 'TECH-1200-DE', 'gauge': '1067mm', 'power_output_hp': 1290, 'engine_type': 'EE 12SVT', 'wheel_arrangement': 'Co-Co'}"
+          }
+        ],
+        "evaluation_criteria": [
+          "The agent uses the spec_id returned by the locomotive lookup."
+        ]
+      }
+    ]
+  }
+]

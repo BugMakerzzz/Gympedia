@@ -1,0 +1,29 @@
+diff --git a/engine/openai_engine.py b/engine/openai_engine.py
+index 574679a..f81f7f3 100644
+--- a/engine/openai_engine.py
++++ b/engine/openai_engine.py
+@@ -2,6 +2,9 @@ from openai import OpenAI, APIConnectionError, APITimeoutError, RateLimitError,
+ 
+ import backoff
+ 
++OPENAI_BASE_URL = "https://api.openai.com/v1/"
++OPENAI_API_KEY = ""
++
+ @backoff.on_exception(backoff.expo, (APIConnectionError, APITimeoutError, RateLimitError, InternalServerError))
+ def openai_chat_engine(client, engine, msg, temperature, top_p):
+     if engine.startswith("gpt"):
+@@ -25,7 +28,13 @@ def openai_chat_engine(client, engine, msg, temperature, top_p):
+ class OpenaiEngine():
+ 
+     def __init__(self, llm_engine_name):
+-        self.client = OpenAI(max_retries=10, timeout=120.0)
++        self.client = OpenAI(
++            base_url=OPENAI_BASE_URL,
++            api_key=OPENAI_API_KEY,
++            default_headers={"x-foo": "true"},
++            max_retries=10,
++            timeout=120.0,
++        )
+         self.llm_engine_name = llm_engine_name
+ 
+     def respond(self, user_input, temperature, top_p):
